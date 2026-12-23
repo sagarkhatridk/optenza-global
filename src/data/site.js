@@ -13,7 +13,9 @@ export const site = {
     'An export house rooted in India, connecting international businesses with materials and packaging made by nature, not by plastic.',
 
   // Preview URL until the final domain is decided (D10). Canonicals are built from this one value.
-  url: 'https://optenzaglobal.actoelevate.com',
+  url: 'https://optenza-global.actoelevate.com',
+  // Logo supplied by Optenza (23 Dec 2026, D3). Master: brand/optenza-logo.png; web files: npm run logo.
+  logo: '/brand/logo.png',
   // false = every page carries noindex. Switch only on Sagar's approval (Phase 9).
   indexable: false,
 

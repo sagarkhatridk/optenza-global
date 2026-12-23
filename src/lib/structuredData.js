@@ -1,5 +1,5 @@
 // JSON-LD for each pre-rendered page (WEBSITE-BLUEPRINT §13). Used only at build time by scripts/prerender.mjs.
-// Rules: facts from site.js and the catalogue data only. No logo, address, contact or sameAs until they are
+// Rules: facts from site.js and the catalogue data only. No address, contact or sameAs until they are
 // confirmed (D6, D10), no Product offers or reviews (none exist), no FAQPage.
 import { site } from '../data/site.js'
 import { getCatalogue, getCategory, catalogueBase, cataloguePath, categoryPath } from '../data/catalogues/index.js'
@@ -15,6 +15,7 @@ function organization() {
     url: abs('/'),
     description: site.shortDescription,
     slogan: site.promise,
+    logo: site.url + site.logo,
   }
   if (site.contact.email) org.email = site.contact.email
   return org

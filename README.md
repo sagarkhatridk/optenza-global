@@ -30,6 +30,7 @@ React 19 · Vite 7 · React Router 7 · Tailwind CSS 4 (`@tailwindcss/vite`), in
 npm install
 npm run dev        # dev server; the design-system page is at /_styleguide (dev only)
 npm run build      # client build + SSR build + pre-render of every route into dist/
+npm run logo       # regenerate logo files and favicons from brand/optenza-logo.png
 npm run og         # regenerate share images (public/og) from page data and photos
 npm run preview    # serve dist/ like GitHub Pages (per-route index.html, real 404) at http://localhost:4318
 npm run images     # assets-src/images/* → public/images/*.avif|webp + src/assets/images/manifest.json
@@ -66,12 +67,13 @@ Use `npm run preview`, not `vite preview`. Vite's preview answers every unknown 
 
 ## Deploy (only when asked)
 
-`.github/workflows/deploy.yml` is the playbook workflow without the `cp index.html 404.html` step, because the pre-render writes a real `404.html`. The planned preview URL is `https://optenzaglobal.actoelevate.com`, served `noindex`. See `actoelevate-playbook/deploy.md`.
+`.github/workflows/deploy.yml` is the playbook workflow without the `cp index.html 404.html` step, because the pre-render writes a real `404.html`. The planned preview URL is `https://optenza-global.actoelevate.com`, served `noindex`. See `actoelevate-playbook/deploy.md`.
 
 ## Folder map
 
 ```
-scripts/        prerender.mjs, serve.mjs, images.mjs, og.mjs, contrast.mjs, check-catalogue.mjs
+brand/          optenza-logo.png (master logo supplied by Optenza; keep in git)
+scripts/        prerender.mjs, serve.mjs, images.mjs, og.mjs, logo.mjs, contrast.mjs, check-catalogue.mjs
 src/data/       site.js (facts), brand.js (supplied texts), regulations.js (sourced), pages.js (routes + metadata), applications.js, certifications.js (quoted, scoped), countries.js (ISO list, generated once),
                 catalogues/ (index.js registry + one folder per catalogue, e.g. zerocircle/catalogue.js)
 src/lib/        format.js (sizes, units, "On request", enquiry links), images.js (photo lookup), enquiry.js (form options, validation, submit adapter)

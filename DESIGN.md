@@ -78,6 +78,6 @@ Text at reduced opacity on dark backgrounds (e.g. `text-ivory/75` in the footer)
 | `Footer` | Graphite, so it stays distinct from forest bands. Shows contact details only when `site.contact` has them; otherwise links to the enquiry form. |
 | `RouteEffects` | On client navigation: updates title, description, canonical and OG tags, scrolls, and focuses the H1 (`data-route-focus`). |
 | `Button` | Variants `primary`, `secondary`, `light`, `ghostLight`; at least 44 px tall; optional arrow. |
-| `Wordmark` | **Placeholder** typographic wordmark until the real logo arrives (D3). The favicon is a placeholder too. |
+| `Wordmark` | Optenza's logo (`brand/optenza-logo.png` → `npm run logo`). `tone="dark"` is the original navy and gold for light backgrounds; `tone="light"` turns the navy ivory for the footer and menu. 36 px tall on phones, 44 px from `md`. The favicon is the G-and-ring emblem. |
 | `Picture` | AVIF/WebP `<picture>` from the image manifest, with explicit dimensions; lazy unless `priority`. |
 | `primitives` | `Container`, `Label`, `Rule`, `Chip`, `Swatch` (always labelled with text), `PageIntro`. |

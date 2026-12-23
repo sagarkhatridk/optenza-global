@@ -33,5 +33,5 @@ Not used: p.2 (granules) and p.3 (a bowl, which is not in the catalogue range an
 
 ## Brand marks
 
-- **Wordmark and favicon:** placeholders made for this project, not Optenza's logo (D3).
+- **Logo and favicon:** Optenza Global's own logo, supplied by Sagar on 23 Dec 2026 (`brand/optenza-logo.png`). The light version for dark backgrounds and the emblem favicons are made from it by `scripts/logo.mjs`, without redrawing.
 - **Certification logos:** not used (decided 23 Dec 2026).

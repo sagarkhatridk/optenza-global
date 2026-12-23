@@ -212,7 +212,7 @@ The contrast ratios are estimates. Phase 1 measures each one and adjusts colours
 - Any placeholder that shows packaging is captioned "Illustrative".
 - Product drawings are ours.
 
-**Logo:** unknown (D3). If none exists, Phase 1 uses a typographic wordmark ("OPTENZA" in display caps + "GLOBAL" in spaced small caps) as a **placeholder**, clearly not a final logo.
+**Logo:** supplied 23 Dec 2026 (D3 resolved): a navy G-and-ring emblem with a gold ring, "Optenza" in navy and "Global" in gold. Master in `brand/`, web files from `npm run logo`; a light version (navy → ivory) is used on dark bands. *Before that:* if none existed, Phase 1 uses a typographic wordmark ("OPTENZA" in display caps + "GLOBAL" in spaced small caps) as a **placeholder**, clearly not a final logo.
 
 ## 9. Catalogue architecture
 
@@ -326,7 +326,7 @@ optenza-global/
 
 **Code splitting:** the catalogue, sustainability and contact pages are lazy route chunks. Pre-rendered HTML means no blank screen while they load. Preload the chunk when a user hovers or focuses its link.
 
-**Deployment:** the playbook's GitHub Pages workflow. Planned preview URL: `https://optenzaglobal.actoelevate.com`, set to **`noindex`** until approval and until the final domain is decided (D10). Canonical URLs are set from a single `SITE_URL` setting so switching domains is one change. **No commits, pushes or deploys until Sagar asks.**
+**Deployment:** the playbook's GitHub Pages workflow. Planned preview URL: `https://optenza-global.actoelevate.com`, set to **`noindex`** until approval and until the final domain is decided (D10). Canonical URLs are set from a single `SITE_URL` setting so switching domains is one change. **No commits, pushes or deploys until Sagar asks.**
 
 ## 11. Motion direction
 
@@ -418,7 +418,7 @@ Nothing below is invented on the site. Until confirmed, each shows neutral text 
 |---|---|---|---|
 | **D1** | **Written confirmation of the channel-partner status:** exact wording, territory (which countries or regions?), exclusive or not, and how Optenza relates to existing Zerocircle distributors (e.g. Eco-Dispo, Netherlands) | It is the site's central trust claim | Phase 3 (launch copy) |
 | **D2** | **Permission from Zerocircle** to use its name and wordmark, product names, catalogue photos and the catalogue PDF. *23 Dec: Sagar confirmed Optenza may use Zerocircle's photos as an authorised partner; the catalogue photos and three photos from zerocircle.in are now on the site, credited (the written confirmation should cover both sources). Still recommended: written confirmation before launch. The wordmark and PDF download are still not used.* | Photos in use | Launch |
-| **D3** | Optenza logo / wordmark files and any brand colours already in use | Identity | Phase 1 (a placeholder wordmark lets work start) |
+| **D3** | ~~Optenza logo / wordmark files~~ **Resolved 23 Dec:** logo supplied (PNG). Still open: a vector (SVG/AI/PDF) master, and whether navy + gold are official brand colours | Identity | Phase 1 |
 | **D4** | A downloadable catalogue: may Optenza share the Zerocircle PDF (which lists Zerocircle's own sales emails), or will a partner version or Optenza spec sheet be made? | Channel conflict, file size | Phase 4 |
 | **D5** | **How enquiries should arrive:** business email for v1 mailto; later a form service or serverless function (which one, and who owns the account) | The site's main conversion | Phase 6 |
 | **D6** | **Public contact details:** business email (on Optenza's domain), phone/WhatsApp (if wanted), legal entity name, registered address, IEC/GSTIN (if they want to publish) | Buyer trust (MARKET-RESEARCH §5) | Phase 6 / 9 |
@@ -624,7 +624,7 @@ The order differs from the brief in one way: **catalogue data and architecture m
 > **Result (23 Dec).**
 > - **Metadata:**
 >   - Every page has a unique title and description, a canonical URL, `og:locale en_GB`, Twitter tags, and its own 1200×630 share image (`npm run og`; 15 JPEGs of 36–91 KB, photos credited on the image).
->   - JSON-LD is pre-rendered from `src/lib/structuredData.js`: `Organization` on every page (name, URL, description, slogan; no logo, address or contact until D3/D6), `WebSite` on home, `BreadcrumbList` and `ItemList` on the catalogue and category pages.
+>   - JSON-LD is pre-rendered from `src/lib/structuredData.js`: `Organization` on every page (name, URL, description, slogan, and the logo since 23 Dec; no address or contact until D6), `WebSite` on home, `BreadcrumbList` and `ItemList` on the catalogue and category pages.
 > - **JSON-LD checks:** checked by script (it parses, positions are in order, every URL resolves, every product anchor exists). It has *not* been run through Google's Rich Results Test, which needs the site online. Do this after the first deploy.
 > - **Sitemap:** still generated only when `site.indexable` is true (Phase 9).
 > - **Keyword check (D12):** skipped, because target markets are not decided.

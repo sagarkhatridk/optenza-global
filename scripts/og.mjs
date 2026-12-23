@@ -1,7 +1,7 @@
 // Generates the 1200×630 share images (Open Graph) into public/og/, one per page, from page data and the
 // optimised photos in public/images/. Run `npm run og` after changing titles, catalogues or photos, then build.
 // Renders with the installed Chrome (or Edge) through playwright-core; no browser download needed.
-// Photos are Zerocircle's (see CREDITS.md), so each image with a photo carries "Photo: Zerocircle".
+// The logo comes from public/brand (npm run logo). Photos are Zerocircle's (see CREDITS.md), so each image with a photo carries "Photo: Zerocircle".
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -61,8 +61,7 @@ function html({ eyebrow, heading, image }) {
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; background: #f4f0e6; color: #1e3a2f; font-family: Hanken; display: flex; overflow: hidden; }
 .text { flex: 1; padding: 64px 56px 56px 72px; display: flex; flex-direction: column; }
-.mark { font-family: Newsreader; font-size: 34px; letter-spacing: .18em; line-height: 1; }
-.mark small { display: block; font-family: Hanken; font-size: 12px; letter-spacing: .5em; margin-top: 8px; color: #4f5853; }
+.logo { height: 56px; width: auto; align-self: flex-start; }
 .mid { margin-top: auto; margin-bottom: auto; }
 .eyebrow { font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: #2f5e57; font-weight: 500; }
 h1 { font-family: Newsreader; font-weight: 400; font-size: ${heading.length > 34 ? 62 : 74}px; line-height: 1.04; letter-spacing: -.01em; margin-top: 22px; }
@@ -73,7 +72,7 @@ h1 { font-family: Newsreader; font-weight: 400; font-size: ${heading.length > 34
 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #1e3a2f; }
 </style></head><body>
 <div class="text">
-  <div class="mark">OPTENZA<small>GLOBAL</small></div>
+  <img class="logo" src="${pathToFileURL(path.join(root, 'public/brand/logo.png')).href}" alt="">
   <div class="mid"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(heading)}</h1></div>
   <div class="foot">${esc(site.name)}${eyebrow === site.partnerStatement ? '' : ' · ' + esc(site.partnerStatement)}</div>
 </div>
