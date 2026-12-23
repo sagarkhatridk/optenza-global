@@ -178,6 +178,8 @@ A short intro, then the form (§7), then "What happens next" (neutral until conf
 
 **Direction: "Natural material, scientific precision."** Think of a well-made material sample book: warm uncoated paper, precise rules and labels, product photography in daylight. It must not use Zerocircle's teal-and-light-serif look, and it must avoid the usual leaf icons and bright green.
 
+**Changed 23 Dec 2026 (Sagar):** the house palette now follows the supplied logo: navy #0B2545 and gold #D9A43A on the same sand backgrounds, with kraft unchanged. Each catalogue has its own accent colour (Catalogue 01: sea-glass), and the water stays blue. Current values and contrast are in DESIGN.md. Earlier on 23 Dec Sagar had kept green after previewing ocean blue, before the logo arrived. The table below is the original proposal.
+
 **Palette (proposal; contrast to be measured in Phase 1):**
 
 | Token | Hex | Role | Text use |

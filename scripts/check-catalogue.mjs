@@ -8,8 +8,21 @@ const SHAPES = ['tuck-box', 'long-box', 'lidded-box', 'tray', 'tray-plus', 'clam
 const errors = []
 const err = (where, msg) => errors.push(`${where}: ${msg}`)
 
+// WCAG contrast, for the per-catalogue accent (house colours: see src/styles/index.css).
+const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0)
+const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) }
+const HOUSE = { ivory: '#f4f0e6', paper: '#fbf9f4', band: '#0b2545' }
+
 for (const c of catalogues) {
   const ids = new Set()
+  const hex = /^#[0-9a-f]{6}$/i
+  if (!hex.test(c.accent?.color ?? '') || !hex.test(c.accent?.deep ?? '')) err(c.id, 'accent needs color and deep as #rrggbb')
+  else {
+    for (const bg of ['ivory', 'paper']) if (contrast(c.accent.deep, HOUSE[bg]) < 4.5) err(c.id, `accent.deep is ${contrast(c.accent.deep, HOUSE[bg]).toFixed(2)}:1 on ${bg} (needs 4.5)`)
+    if (contrast(c.accent.color, HOUSE.band) < 4.5) err(c.id, `accent.color is ${contrast(c.accent.color, HOUSE.band).toFixed(2)}:1 on the navy band (needs 4.5)`)
+    console.log(`Accent ${c.accent.color} / ${c.accent.deep}: deep on ivory ${contrast(c.accent.deep, HOUSE.ivory).toFixed(2)}:1, color on navy ${contrast(c.accent.color, HOUSE.band).toFixed(2)}:1`)
+  }
   if (!c.id || !/^[a-z0-9-]+$/.test(c.id)) err(c.id, 'catalogue id must be a lowercase slug')
   for (const id of c.certifications) if (!certificationById[id]) err(c.id, `unknown certification ${id}`)
   const catIds = new Set()

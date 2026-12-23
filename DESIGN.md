@@ -6,16 +6,22 @@ Tokens live in `src/styles/index.css` (`@theme`). A live reference is at `/_styl
 
 ## Colour
 
+**House palette from the logo (23 Dec 2026, Sagar's request).** Navy and gold are sampled from the supplied logo (about #0A2446 and #C98A10), on the same warm sand backgrounds, with kraft kept for the real paper finish. The token names `forest` and `seaglass` are kept from the first palette, so no component had to change; rename them (`navy`, `gold`) once the palette is final. The previous palette was forest #1E3A2F, graphite #1C211F, muted #4F5853, sea-glass #8DB3A8 / #2F5E57.
+
+**Catalogue accents.** Each catalogue sets `accent: { color, deep }` in its data. `accentStyle()` overrides `seaglass`/`seaglass-deep` on that catalogue's pages and cards, so Catalogue 01 shows sea-glass (seaweed) while house pages show gold. `npm run check:data` requires `deep` ≥ 4.5:1 on ivory and paper, and `color` ≥ 4.5:1 on the navy band. Suggested accents for planned catalogues: spirulina `#7cc0bd` / `#1d5f66`, natural preservatives `#d6a65a` / `#7a5418` (measured against the old palette; re-run `check:data` when added).
+
+**Water.** The hero water and footer waves stay blue whatever the accent: `--water-shallow`, `--water-deep`, `--hero-a/b/c`, `--color-wave-haze`, `--color-wave-mid` in index.css. The effects and line drawings read these and the tokens, never fixed values.
+
 | Token | Hex | Role |
 |---|---|---|
 | `ivory` | #F4F0E6 | Page background |
 | `paper` | #FBF9F4 | Cards, panels |
-| `graphite` | #1C211F | Body text; footer background |
-| `muted` | #4F5853 | Secondary text, leads (added in Phase 1) |
-| `forest` | #1E3A2F | Headings, primary buttons, dark bands |
-| `forest-hover` | #2A4D3F | Primary button hover |
-| `seaglass` | #8DB3A8 | Accents; text only on forest or graphite |
-| `seaglass-deep` | #2F5E57 | Links, accent labels |
+| `graphite` | #121A26 | Navy-black: body text; footer background |
+| `muted` | #4B5566 | Secondary text, leads |
+| `forest` | #0B2545 | **Logo navy**: headings, primary buttons, dark bands |
+| `forest-hover` | #163A66 | Primary button hover |
+| `seaglass` | #D9A43A | **Logo gold**: house accent; text only on navy or graphite |
+| `seaglass-deep` | #8A5D0C | Deep gold: accent labels and small accent text on light |
 | `kraft` | #BF9A68 | Kraft swatch, rules; never text |
 | `kraft-deep` | #7A5A2E | Kraft-toned label text (added in Phase 1) |
 | `line` / `line-strong` | graphite at 16% / 32% | Hairlines, borders |
@@ -24,20 +30,21 @@ Tokens live in `src/styles/index.css` (`@theme`). A live reference is at `/_styl
 
 | Foreground | Background | Use | Ratio | Needed | Result |
 |---|---|---|---|---|---|
-| graphite | ivory | body text | 14.34:1 | 4.5:1 | pass |
-| graphite | paper | body text on cards | 15.51:1 | 4.5:1 | pass |
-| muted | ivory | secondary text | 6.47:1 | 4.5:1 | pass |
-| muted | paper | secondary text on cards | 6.99:1 | 4.5:1 | pass |
-| forest | ivory | headings, buttons | 10.85:1 | 4.5:1 | pass |
-| seaglass-deep | ivory | links, small accent text | 6.45:1 | 4.5:1 | pass |
-| seaglass-deep | paper | links on cards | 6.98:1 | 4.5:1 | pass |
+| graphite | ivory | body text | 15.36:1 | 4.5:1 | pass |
+| graphite | paper | body text on cards | 16.61:1 | 4.5:1 | pass |
+| muted | ivory | secondary text | 6.61:1 | 4.5:1 | pass |
+| muted | paper | secondary text on cards | 7.15:1 | 4.5:1 | pass |
+| forest (navy) | ivory | headings, buttons | 13.52:1 | 4.5:1 | pass |
+| seaglass-deep (deep gold) | ivory | small accent text | 5.05:1 | 4.5:1 | pass |
+| seaglass-deep (deep gold) | paper | accent text on cards | 5.47:1 | 4.5:1 | pass |
 | kraft-deep | ivory | kraft label text | 5.54:1 | 4.5:1 | pass |
-| ivory | forest | text on dark bands | 10.85:1 | 4.5:1 | pass |
-| ivory | graphite | text on graphite | 14.34:1 | 4.5:1 | pass |
-| seaglass | forest | accent text on dark | 5.38:1 | 3:1 (large) | pass (also ≥ 4.5 for small text) |
-| seaglass | graphite | labels / focus on dark | 7.11:1 | 3:1 | pass |
-| forest | paper | focus ring on light | 11.73:1 | 3:1 | pass |
-| seaglass | ivory | decoration only | 2.02:1 | — | never text |
+| ivory | forest (navy) | text on dark bands | 13.52:1 | 4.5:1 | pass |
+| ivory | graphite | text on graphite | 15.36:1 | 4.5:1 | pass |
+| seaglass (gold) | forest (navy) | labels on dark | 6.83:1 | 4.5:1 | pass |
+| seaglass (gold) | graphite | labels / focus on dark | 7.76:1 | 3:1 | pass |
+| forest (navy) | paper | focus ring on light | 14.62:1 | 3:1 | pass |
+| Catalogue 01 sea-glass | navy band | catalogue labels on dark | 6.70:1 | 4.5:1 | pass |
+| seaglass (gold) | ivory | decoration only | 1.98:1 | — | never text |
 | kraft | ivory | decoration only | 2.30:1 | — | never text |
 
 Text at reduced opacity on dark backgrounds (e.g. `text-ivory/75` in the footer) is not in this table. Phase 8's axe audit checks it on the rendered pages.

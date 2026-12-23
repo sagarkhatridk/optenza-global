@@ -8,11 +8,17 @@ import { useEffect, useRef } from 'react'
 // amp is a share of the canvas height, so the crest never clips at full swell on any band height:
 // amp × 1.35 (second sine) × MAX_SWELL stays below the layer's resting line (offset + 0.3).
 const LAYERS = [
-  { color: 'rgba(141, 179, 168, 0.32)', amp: 0.13, len: 520, speed: 0.42, offset: 0.12, phase: 1.3 }, // sea-glass haze, back
-  { color: 'rgba(47, 94, 87, 0.65)', amp: 0.105, len: 330, speed: -0.6, offset: 0.26, phase: 4.1 }, // sea-glass deep
-  { color: 'rgba(30, 58, 47, 0.88)', amp: 0.09, len: 260, speed: 0.75, offset: 0.36, phase: 2.2 }, // forest
-  { color: '#1c211f', amp: 0.08, len: 300, speed: 0.95, offset: 0.46, phase: 0 }, // graphite, front = footer colour
+  { token: 'wave-haze', alpha: 0.32, amp: 0.13, len: 520, speed: 0.42, offset: 0.12, phase: 1.3 }, // haze, back
+  { token: 'wave-mid', alpha: 0.65, amp: 0.105, len: 330, speed: -0.6, offset: 0.26, phase: 4.1 },
+  { token: 'forest', alpha: 0.88, amp: 0.09, len: 260, speed: 0.75, offset: 0.36, phase: 2.2 }, // band colour
+  { token: 'graphite', alpha: 1, amp: 0.08, len: 300, speed: 0.95, offset: 0.46, phase: 0 }, // front = footer colour
 ]
+// Colours come from the palette in index.css (--color-<token>), so a palette change needs no edit here.
+const tokenRgba = (token, alpha) => {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(`--color-${token}`).trim()
+  const n = parseInt(hex.slice(1), 16)
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`
+}
 const MAX_SWELL = 2.2
 
 export default function WaterSurface({ className = '' }) {
@@ -44,6 +50,8 @@ export default function WaterSurface({ className = '' }) {
       swell = Math.min(MAX_SWELL, swell + dy / 260)
     }
 
+    const fills = LAYERS.map((L) => tokenRgba(L.token, L.alpha))
+    const crest = tokenRgba('wave-haze', 0.8)
     const draw = (t) => {
       ctx.clearRect(0, 0, w, h)
       LAYERS.forEach((L, i) => {
@@ -57,12 +65,12 @@ export default function WaterSurface({ className = '' }) {
         for (let x = 0; x <= w + 8; x += 8) ctx.lineTo(x, y(x))
         ctx.lineTo(w, h)
         ctx.closePath()
-        ctx.fillStyle = L.color
+        ctx.fillStyle = fills[i]
         ctx.fill()
         if (i === LAYERS.length - 1) {
           ctx.beginPath()
           for (let x = 0; x <= w + 8; x += 8) (x ? ctx.lineTo : ctx.moveTo).call(ctx, x, y(x))
-          ctx.strokeStyle = 'rgba(141, 179, 168, 0.8)'
+          ctx.strokeStyle = crest
           ctx.lineWidth = 1.5
           ctx.stroke()
         }

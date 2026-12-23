@@ -117,7 +117,7 @@ export default function ProductDrawing({ shape, dimensions, finish = 'white', cl
 
   return (
     <svg viewBox={vb.map(n).join(' ')} className={`product-drawing ${className}`} aria-hidden="true" focusable="false">
-      <g stroke="#1e3a2f" strokeWidth="1.1" strokeLinejoin="round">
+      <g style={{ stroke: 'var(--color-forest)' }} strokeWidth="1.1" strokeLinejoin="round">
         {fills.map((f, i) => (
           <path key={i} d={f.d} fill={f.fill} fillRule={f.rule} vectorEffect="non-scaling-stroke" />
         ))}

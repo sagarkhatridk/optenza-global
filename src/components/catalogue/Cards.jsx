@@ -3,7 +3,7 @@ import ProductDrawing from './ProductDrawing'
 import Picture from '../ui/Picture'
 import Icon from '../ui/Icon'
 import { Label } from '../ui/primitives'
-import { cataloguePath, categoryPath, catalogueStats } from '../../data/catalogues/index.js'
+import { accentStyle, cataloguePath, categoryPath, catalogueStats } from '../../data/catalogues/index.js'
 import { image, categoryImage } from '../../lib/images'
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
@@ -15,6 +15,7 @@ export function CategoryCard({ catalogue, category, index }) {
   return (
     <Link
       to={categoryPath(catalogue, category)}
+      style={accentStyle(catalogue)}
       className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-paper transition-colors duration-200 ease-soft hover:border-forest"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-ivory">
@@ -57,6 +58,7 @@ export function CatalogueCard({ catalogue }) {
   return (
     <Link
       to={cataloguePath(catalogue)}
+      style={accentStyle(catalogue)}
       className="group grid overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-200 ease-soft hover:border-forest md:grid-cols-12"
     >
       <div className="p-6 md:col-span-7 md:p-10">

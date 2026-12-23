@@ -8,6 +8,10 @@ export const catalogueBase = '/catalogues'
 export const cataloguePath = (c) => `${catalogueBase}/${c.id}`
 export const categoryPath = (c, cat) => `${cataloguePath(c)}/${cat.id}`
 
+/** Inline style that gives a catalogue's pages and cards its accent colour (overrides the seaglass tokens there). */
+export const accentStyle = (c) =>
+  c?.accent ? { '--color-seaglass': c.accent.color, '--color-seaglass-deep': c.accent.deep } : undefined
+
 /** Computed counts: never type these numbers into copy. */
 export function catalogueStats(c) {
   const products = c.categories.flatMap((cat) => cat.products)

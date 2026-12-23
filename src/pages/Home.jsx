@@ -53,7 +53,7 @@ export default function Home() {
       {/* 1. Hero: our water-light shader behind the content; the CSS gradient is the no-WebGL/no-JS fallback. */}
       <section
         aria-labelledby="hero-title"
-        className="relative isolate -mt-18 overflow-hidden pt-18 bg-[linear-gradient(160deg,#eceee8_0%,#dfe9e4_55%,#cfe0da_100%)]"
+        className="relative isolate -mt-18 overflow-hidden pt-18 bg-[linear-gradient(160deg,var(--hero-a)_0%,var(--hero-b)_55%,var(--hero-c)_100%)]"
       >
         <WaterCaustics className="absolute inset-0 -z-10 h-full w-full" />
         <Container className="grid gap-10 pt-14 pb-16 md:grid-cols-12 md:items-center md:pt-20 md:pb-24">

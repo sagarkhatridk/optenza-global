@@ -3,11 +3,11 @@
 const colours = {
   ivory: '#F4F0E6',
   paper: '#FBF9F4',
-  graphite: '#1C211F',
-  forest: '#1E3A2F',
-  muted: '#4F5853',
-  seaglass: '#8DB3A8',
-  'seaglass-deep': '#2F5E57',
+  graphite: '#121A26',
+  forest: '#0B2545', // logo navy (token name kept from the first palette)
+  muted: '#4B5566',
+  seaglass: '#D9A43A', // logo gold
+  'seaglass-deep': '#8A5D0C', // deep gold
   kraft: '#BF9A68',
   'kraft-deep': '#7A5A2E',
 }

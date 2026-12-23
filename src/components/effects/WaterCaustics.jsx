@@ -13,6 +13,8 @@ precision mediump float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec3 uRipple; // xy = position in shader space, z = strength 0..1
+uniform vec3 uShallow; // --water-shallow (index.css)
+uniform vec3 uDeep;    // --water-deep
 float web(vec2 q, float t) {
   float c = 0.0;
   for (int i = 0; i < 4; i++) {
@@ -31,8 +33,8 @@ void main() {
   float t = uTime * 0.42;
   float k = smoothstep(0.12, 0.62, web(p, t) * 0.8 + web(p * 1.3 + 2.7, t * 1.15) * 0.55);
   float glow = smoothstep(0.05, 0.5, web(p * 0.7 - 1.3, t * 0.8)); // broad soft light under the sharp web
-  vec3 shallow = vec3(0.84, 0.90, 0.875);     // pale sea-glass over sand
-  vec3 deep = vec3(0.60, 0.76, 0.73);         // deeper sea-glass toward the lower right
+  vec3 shallow = uShallow;                     // pale water over sand
+  vec3 deep = uDeep;                           // deeper water toward the lower right
   vec3 light = vec3(1.0, 1.0, 0.985);         // caustic highlight
   vec3 base = mix(shallow, deep, clamp((1.0 - uv.y) * 0.55 + uv.x * 0.45 - 0.2, 0.0, 1.0));
   base = mix(base * 0.94, base, glow);          // gentle troughs between the light bands
@@ -94,6 +96,11 @@ function animate(gl, prog, canvas) {
   const uRes = gl.getUniformLocation(prog, 'uRes')
   const uTime = gl.getUniformLocation(prog, 'uTime')
   const uRipple = gl.getUniformLocation(prog, 'uRipple')
+  const css = getComputedStyle(document.documentElement)
+  for (const [name, v] of [['uShallow', '--water-shallow'], ['uDeep', '--water-deep']]) {
+    const n = parseInt(css.getPropertyValue(v).trim().slice(1), 16)
+    gl.uniform3f(gl.getUniformLocation(prog, name), ((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255)
+  }
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const SCALE = 0.5

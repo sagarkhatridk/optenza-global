@@ -15,7 +15,7 @@ function slab(z, h, col, className) {
   const front = [[0, W, z], [L, W, z], [L, W, z + h], [0, W, z + h]]
   const right = [[L, 0, z], [L, W, z], [L, W, z + h], [L, 0, z + h]]
   return (
-    <g className={className} stroke="#1e3a2f" strokeWidth="1" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
+    <g className={className} style={{ stroke: 'var(--color-forest)' }} strokeWidth="1" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
       <path d={d(front)} fill={col.front} vectorEffect="non-scaling-stroke" />
       <path d={d(right)} fill={col.right} vectorEffect="non-scaling-stroke" />
       <path d={d(top)} fill={col.top} vectorEffect="non-scaling-stroke" />
@@ -32,8 +32,8 @@ function Marker({ at, n }) {
   const y = ay
   return (
     <g className="layer-mark">
-      <line x1={ax} y1={ay} x2={x - 2.4} y2={y} stroke="#1e3a2f" strokeWidth="0.35" />
-      <circle cx={x} cy={y} r="2.4" fill="#1e3a2f" />
+      <line x1={ax} y1={ay} x2={x - 2.4} y2={y} style={{ stroke: 'var(--color-forest)' }} strokeWidth="0.35" />
+      <circle cx={x} cy={y} r="2.4" style={{ fill: 'var(--color-forest)' }} />
       <text x={x} y={y + 1.05} textAnchor="middle" fontSize="3" fill="#f4f0e6" fontFamily="Hanken Grotesk, sans-serif" fontWeight="600">
         {n}
       </text>
@@ -61,7 +61,7 @@ export default function LayerDiagram({ className = '' }) {
     >
       {slab(0, 3, board)}
       {guides.map(([a, b], i) => (
-        <line key={i} className="layer-guide" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#1e3a2f" strokeOpacity="0.45" strokeDasharray="1.2 1.2" strokeWidth="0.35" />
+        <line key={i} className="layer-guide" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ stroke: 'var(--color-forest)' }} strokeOpacity="0.45" strokeDasharray="1.2 1.2" strokeWidth="0.35" />
       ))}
       {slab(3 + lift, 1, coat, 'layer-coat')}
       <Marker at={[L, W * 0.6, 3 + lift + 0.5]} n="1" />

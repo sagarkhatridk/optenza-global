@@ -27,6 +27,10 @@ export const zerocircle = {
   material:
     'Zerocircle replaces plastic linings with a coating made from seaweed and other natural polymers. Applied to paper and paperboard, it resists oil, grease, moisture and heat, without PFAS, and runs on existing converting lines.',
   customisation: 'Customisable for your needs',
+  // This catalogue's accent (labels, section lines, card details on its own pages and cards). The house colours
+  // (navy, gold, sand) never change per catalogue. `deep` is for small text on ivory/paper (≥ 4.5:1) and `color` for
+  // labels on the navy band (≥ 4.5:1); npm run check:data measures both. Sea-glass: seaweed.
+  accent: { color: '#8db3a8', deep: '#2f5e57' },
   // Photos from the catalogue PDF, used as Optenza is an authorised partner (Sagar, 23 Dec 2026; CREDITS.md).
   // Names refer to src/assets/images/manifest.json. Category photos are found by convention: cat-<category id>.
   images: { cover: 'zc-cover', material: 'zc-coating-brush' },

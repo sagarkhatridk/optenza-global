@@ -4,22 +4,25 @@
   Optenza Global design tokens. Rationale and measured contrast: DESIGN.md.
   Text colours: graphite, muted, forest, seaglass-deep, kraft-deep (on ivory/paper); ivory (on forest/graphite).
   seaglass and kraft are for decoration, swatches and rules only: never body text on light backgrounds.
+  House palette from the Optenza logo (23 Dec 2026): `forest` now holds the logo's navy and `seaglass`/`seaglass-deep`
+  its gold. The token names are kept from the first palette so no component changes; rename once the palette is final.
+  Each catalogue overrides seaglass/seaglass-deep with its own accent on its own pages (accentStyle in catalogues/index.js).
 */
 @theme {
   --color-*: initial;
   --color-ivory: #f4f0e6;
   --color-paper: #fbf9f4;
-  --color-graphite: #1c211f;
-  --color-muted: #4f5853;
-  --color-forest: #1e3a2f;
-  --color-forest-hover: #2a4d3f;
-  --color-seaglass: #8db3a8;
-  --color-seaglass-deep: #2f5e57;
+  --color-graphite: #121a26; /* navy-black: body text, footer */
+  --color-muted: #4b5566;
+  --color-forest: #0b2545; /* logo navy: headings, buttons, dark bands */
+  --color-forest-hover: #163a66;
+  --color-seaglass: #d9a43a; /* logo gold: accents; text only on navy or graphite */
+  --color-seaglass-deep: #8a5d0c; /* deep gold: small accent text on light */
   --color-kraft: #bf9a68;
   --color-kraft-deep: #7a5a2e;
   --color-error: #9b2c1f; /* form errors: 6.7:1 on ivory */
-  --color-line: rgb(28 33 31 / 0.16);
-  --color-line-strong: rgb(28 33 31 / 0.32);
+  --color-line: rgb(18 26 38 / 0.16);
+  --color-line-strong: rgb(18 26 38 / 0.32);
   --color-white: #ffffff;
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -48,6 +51,18 @@
   --ease-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
   --container-page: 84rem;
   --container-prose: 40rem;
+}
+
+/* Colours used outside the tokens: the water in the home hero (gradient fallback and shader) and the footer waves.
+   Water stays blue whatever the accent, so these are separate from the gold. */
+:root {
+  --water-shallow: #d6e4ee;
+  --water-deep: #9dbfd8;
+  --hero-a: #edeee9;
+  --hero-b: #dfe8ee;
+  --hero-c: #cddfeb;
+  --color-wave-haze: #6f97c0;
+  --color-wave-mid: #1f4f80;
 }
 
 @layer base {
@@ -136,7 +151,7 @@
   select.field-control {
     appearance: none;
     padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%231e3a2f' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%230b2545' stroke-width='1.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
     background-size: 0.8rem;

@@ -39,12 +39,12 @@ const STATIC = {
 function spec(p) {
   if (p.kind === 'catalogue') {
     const c = getCatalogue(p.catalogueId)
-    return { eyebrow: `Catalogue ${c.number} · ${c.partner.name}`, heading: c.title, image: 'zc-cover' }
+    return { eyebrow: `Catalogue ${c.number} · ${c.partner.name}`, heading: c.title, image: c.images.cover, accent: c.accent.deep }
   }
   if (p.kind === 'category') {
     const c = getCatalogue(p.catalogueId)
     const cat = getCategory(p.catalogueId, p.categoryId)
-    return { eyebrow: `Catalogue ${c.number} · ${c.partner.name}`, heading: cat.name, image: `cat-${cat.id}` }
+    return { eyebrow: `Catalogue ${c.number} · ${c.partner.name}`, heading: cat.name, image: `cat-${cat.id}`, accent: c.accent.deep }
   }
   return STATIC[p.path]
 }
@@ -52,24 +52,24 @@ function spec(p) {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const font = (f) => pathToFileURL(path.join(root, 'public/fonts', f)).href
 
-function html({ eyebrow, heading, image }) {
+function html({ eyebrow, heading, image, accent = '#8a5d0c' }) {
   const src = image ? photo(image) : null
   if (image && !src) throw new Error(`no optimised photo for ${image}; run npm run images`)
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><style>
 @font-face { font-family: Newsreader; src: url('${font('newsreader-latin-wght-normal.woff2')}'); font-weight: 200 800; }
 @font-face { font-family: Hanken; src: url('${font('hanken-grotesk-latin-wght-normal.woff2')}'); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; background: #f4f0e6; color: #1e3a2f; font-family: Hanken; display: flex; overflow: hidden; }
+body { width: 1200px; height: 630px; background: #f4f0e6; color: #0b2545; font-family: Hanken; display: flex; overflow: hidden; }
 .text { flex: 1; padding: 64px 56px 56px 72px; display: flex; flex-direction: column; }
 .logo { height: 56px; width: auto; align-self: flex-start; }
 .mid { margin-top: auto; margin-bottom: auto; }
-.eyebrow { font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: #2f5e57; font-weight: 500; }
+.eyebrow { font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: ${accent}; font-weight: 500; }
 h1 { font-family: Newsreader; font-weight: 400; font-size: ${heading.length > 34 ? 62 : 74}px; line-height: 1.04; letter-spacing: -.01em; margin-top: 22px; }
-.foot { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #4f5853; border-top: 1px solid rgb(28 33 31 / .16); padding-top: 20px; }
+.foot { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #4b5566; border-top: 1px solid rgb(18 26 31 / .16); padding-top: 20px; }
 .photo { width: ${src ? 470 : 0}px; position: relative; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo span { position: absolute; right: 14px; bottom: 12px; font-size: 13px; color: #fff; background: rgb(28 33 31 / .55); padding: 3px 8px; border-radius: 4px; }
-.band { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #1e3a2f; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #0b2545; }
 </style></head><body>
 <div class="text">
   <img class="logo" src="${pathToFileURL(path.join(root, 'public/brand/logo.png')).href}" alt="">

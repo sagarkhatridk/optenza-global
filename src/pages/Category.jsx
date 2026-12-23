@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { catalogueBase, cataloguePath, categoryPath, getCatalogue } from '../data/catalogues/index.js'
+import { accentStyle, catalogueBase, cataloguePath, categoryPath, getCatalogue } from '../data/catalogues/index.js'
 import { applicationById } from '../data/applications'
 import Breadcrumbs from '../components/catalogue/Breadcrumbs'
 import ProductDrawing from '../components/catalogue/ProductDrawing'
@@ -23,7 +23,7 @@ export default function Category({ catalogueId, categoryId }) {
   const photo = categoryImage(cat)
 
   return (
-    <>
+    <div style={accentStyle(c)}>
       <Container className="pt-10 pb-12 md:pt-14 md:pb-16">
         <Breadcrumbs
           items={[
@@ -143,6 +143,6 @@ export default function Category({ catalogueId, categoryId }) {
         text="Tell us which sizes and finishes you need, your quantities and destination. We'll confirm details and options."
         to={enquiryHref(c.id, cat.id)}
       />
-    </>
+    </div>
   )
 }
