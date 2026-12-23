@@ -1,0 +1,598 @@
+{
+  "cat-coated-food-boxes": {
+    "width": 1080,
+    "height": 1080,
+    "alt": "Kraft Zerocircle food boxes holding pastries",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "cat-coated-food-boxes-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-food-boxes-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-food-boxes-800.avif"
+        },
+        {
+          "w": 1080,
+          "file": "cat-coated-food-boxes-1080.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "cat-coated-food-boxes-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-food-boxes-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-food-boxes-800.webp"
+        },
+        {
+          "w": 1080,
+          "file": "cat-coated-food-boxes-1080.webp"
+        }
+      ]
+    }
+  },
+  "cat-coated-paperboards": {
+    "width": 1286,
+    "height": 1286,
+    "alt": "A hand fanning out white and kraft paperboard sheets",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "cat-coated-paperboards-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-paperboards-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-paperboards-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-paperboards-1200.avif"
+        },
+        {
+          "w": 1286,
+          "file": "cat-coated-paperboards-1286.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "cat-coated-paperboards-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-paperboards-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-paperboards-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-paperboards-1200.webp"
+        },
+        {
+          "w": 1286,
+          "file": "cat-coated-paperboards-1286.webp"
+        }
+      ]
+    }
+  },
+  "cat-coated-trays-plus": {
+    "width": 1492,
+    "height": 996,
+    "alt": "A white tray with a separate compartment for a dip",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "cat-coated-trays-plus-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-trays-plus-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-trays-plus-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-trays-plus-1200.avif"
+        },
+        {
+          "w": 1492,
+          "file": "cat-coated-trays-plus-1492.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "cat-coated-trays-plus-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-trays-plus-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-trays-plus-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-trays-plus-1200.webp"
+        },
+        {
+          "w": 1492,
+          "file": "cat-coated-trays-plus-1492.webp"
+        }
+      ]
+    }
+  },
+  "cat-coated-trays": {
+    "width": 1386,
+    "height": 2076,
+    "alt": "White coated trays holding tacos",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "cat-coated-trays-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-trays-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-trays-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-trays-1200.avif"
+        },
+        {
+          "w": 1386,
+          "file": "cat-coated-trays-1386.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "cat-coated-trays-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-trays-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-trays-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-trays-1200.webp"
+        },
+        {
+          "w": 1386,
+          "file": "cat-coated-trays-1386.webp"
+        }
+      ]
+    }
+  },
+  "cat-coated-wrap": {
+    "width": 1600,
+    "height": 1066,
+    "alt": "Hands holding kraft and white coated wrap rolled into cones",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "cat-coated-wrap-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-wrap-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-wrap-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-wrap-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "cat-coated-wrap-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "cat-coated-wrap-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "cat-coated-wrap-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "cat-coated-wrap-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "cat-coated-wrap-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "cat-coated-wrap-1600.webp"
+        }
+      ]
+    }
+  },
+  "cat-hamburger-boxes": {
+    "width": 1239,
+    "height": 1857,
+    "alt": "A white clamshell box open around a burger",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "cat-hamburger-boxes-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "cat-hamburger-boxes-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "cat-hamburger-boxes-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "cat-hamburger-boxes-1200.avif"
+        },
+        {
+          "w": 1239,
+          "file": "cat-hamburger-boxes-1239.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "cat-hamburger-boxes-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "cat-hamburger-boxes-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "cat-hamburger-boxes-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "cat-hamburger-boxes-1200.webp"
+        },
+        {
+          "w": 1239,
+          "file": "cat-hamburger-boxes-1239.webp"
+        }
+      ]
+    }
+  },
+  "zc-box-stack": {
+    "width": 1600,
+    "height": 1020,
+    "alt": "White and kraft Zerocircle takeaway boxes stacked against a tree trunk outdoors",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "zc-box-stack-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "zc-box-stack-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "zc-box-stack-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "zc-box-stack-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "zc-box-stack-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "zc-box-stack-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "zc-box-stack-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "zc-box-stack-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "zc-box-stack-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "zc-box-stack-1600.webp"
+        }
+      ]
+    }
+  },
+  "zc-coating-brush": {
+    "width": 1293,
+    "height": 863,
+    "alt": "A brush spreading coating across a flat kraft box blank with a window",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "zc-coating-brush-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "zc-coating-brush-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "zc-coating-brush-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "zc-coating-brush-1200.avif"
+        },
+        {
+          "w": 1293,
+          "file": "zc-coating-brush-1293.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "zc-coating-brush-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "zc-coating-brush-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "zc-coating-brush-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "zc-coating-brush-1200.webp"
+        },
+        {
+          "w": 1293,
+          "file": "zc-coating-brush-1293.webp"
+        }
+      ]
+    }
+  },
+  "zc-cover-wide": {
+    "width": 1315,
+    "height": 986,
+    "alt": "A kraft Zerocircle tray filled with red and green berries, resting on a log outdoors",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "zc-cover-wide-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "zc-cover-wide-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "zc-cover-wide-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "zc-cover-wide-1200.avif"
+        },
+        {
+          "w": 1315,
+          "file": "zc-cover-wide-1315.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "zc-cover-wide-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "zc-cover-wide-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "zc-cover-wide-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "zc-cover-wide-1200.webp"
+        },
+        {
+          "w": 1315,
+          "file": "zc-cover-wide-1315.webp"
+        }
+      ]
+    }
+  },
+  "zc-cover": {
+    "width": 1315,
+    "height": 1754,
+    "alt": "A kraft Zerocircle tray filled with red and green berries, resting on a log outdoors",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "zc-cover-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "zc-cover-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "zc-cover-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "zc-cover-1200.avif"
+        },
+        {
+          "w": 1315,
+          "file": "zc-cover-1315.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "zc-cover-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "zc-cover-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "zc-cover-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "zc-cover-1200.webp"
+        },
+        {
+          "w": 1315,
+          "file": "zc-cover-1315.webp"
+        }
+      ]
+    }
+  },
+  "zc-polymer-pour": {
+    "width": 1600,
+    "height": 877,
+    "alt": "A gloved hand pouring pale polymer granules from a glass beaker",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "zc-polymer-pour-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "zc-polymer-pour-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "zc-polymer-pour-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "zc-polymer-pour-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "zc-polymer-pour-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "zc-polymer-pour-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "zc-polymer-pour-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "zc-polymer-pour-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "zc-polymer-pour-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "zc-polymer-pour-1600.webp"
+        }
+      ]
+    }
+  },
+  "zc-seaweed-polymer": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Dried red seaweed beside a glass dish of pale polymer granules",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "zc-seaweed-polymer-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "zc-seaweed-polymer-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "zc-seaweed-polymer-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "zc-seaweed-polymer-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "zc-seaweed-polymer-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "zc-seaweed-polymer-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "zc-seaweed-polymer-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "zc-seaweed-polymer-1200.webp"
+        }
+      ]
+    }
+  }
+}

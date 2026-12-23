@@ -1,0 +1,318 @@
+@import 'tailwindcss';
+
+/*
+  Optenza Global design tokens. Rationale and measured contrast: DESIGN.md.
+  Text colours: graphite, muted, forest, seaglass-deep, kraft-deep (on ivory/paper); ivory (on forest/graphite).
+  seaglass and kraft are for decoration, swatches and rules only: never body text on light backgrounds.
+*/
+@theme {
+  --color-*: initial;
+  --color-ivory: #f4f0e6;
+  --color-paper: #fbf9f4;
+  --color-graphite: #1c211f;
+  --color-muted: #4f5853;
+  --color-forest: #1e3a2f;
+  --color-forest-hover: #2a4d3f;
+  --color-seaglass: #8db3a8;
+  --color-seaglass-deep: #2f5e57;
+  --color-kraft: #bf9a68;
+  --color-kraft-deep: #7a5a2e;
+  --color-error: #9b2c1f; /* form errors: 6.7:1 on ivory */
+  --color-line: rgb(28 33 31 / 0.16);
+  --color-line-strong: rgb(28 33 31 / 0.32);
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* Fluid display sizes (360 px → 1440 px). */
+  --text-display-xl: clamp(2.6rem, 1.55rem + 4.6vw, 5.75rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-l: clamp(2.1rem, 1.45rem + 2.9vw, 4rem);
+  --text-display-l--line-height: 1.06;
+  --text-display-l--letter-spacing: -0.015em;
+  --text-display-m: clamp(1.7rem, 1.35rem + 1.55vw, 2.75rem);
+  --text-display-m--line-height: 1.12;
+  --text-display-m--letter-spacing: -0.01em;
+  --text-display-s: clamp(1.35rem, 1.2rem + 0.65vw, 1.75rem);
+  --text-display-s--line-height: 1.2;
+  --text-lead: clamp(1.075rem, 1rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.14em;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --container-page: 84rem;
+  --container-prose: 40rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-forest);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-seaglass);
+    color: var(--color-graphite);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-seaglass);
+  }
+  /* The H1 receives focus after a route change; it shouldn't show a ring for that. */
+  [data-route-focus]:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .page-x {
+    padding-inline: clamp(1.25rem, 0.6rem + 2.9vw, 3rem);
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .link {
+    color: var(--color-seaglass-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 200ms var(--ease-soft);
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  /* Form controls. Borders use muted (7:1 on ivory) so the field outline meets the 3:1 non-text minimum. */
+  .field-control {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--color-muted);
+    border-radius: 0.5rem;
+    background: var(--color-paper);
+    color: var(--color-graphite);
+    padding: 0.75rem 0.9rem;
+    font: inherit;
+    line-height: 1.4;
+  }
+  .field-control:focus-visible {
+    outline-offset: 1px;
+    border-color: var(--color-forest);
+  }
+  .field-control[aria-invalid='true'] {
+    border: 2px solid var(--color-error);
+  }
+  select.field-control {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%231e3a2f' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 0.8rem;
+  }
+  .field-check {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    accent-color: var(--color-forest);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Motion (Phase 7) ─────────────────────────────────────────────────────────────────────────────────────────────
+   CSS-first, no JavaScript: scroll-driven animations (animation-timeline: view()) where the browser supports them,
+   a static page everywhere else. Nothing is ever hidden without them, so content stays visible with JS off, in
+   unsupported browsers, in print and under reduced motion (the whole block is skipped then).
+   Hooks: data-reveal (rise), data-reveal="image" (clip from below), data-rule (a line drawn along the section's top
+   edge), data-parallax (image drifts ≤ 6 % inside its frame), .layer-* (LayerDiagram assembly), .hero-word/.hero-media. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Hero: on load, transform only (the text and the LCP image are painted from the first frame). */
+  .hero-word {
+    display: inline-block;
+    animation: hero-word 560ms var(--ease-soft) both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+  .hero-media img {
+    animation: hero-settle 900ms var(--ease-soft) both;
+  }
+
+  /* Client navigation: the new page fades in (never the first, pre-rendered page). */
+  .page-enter {
+    animation: page-in 320ms var(--ease-soft) both;
+  }
+
+  /* White/Kraft toggle: fills cross-fade. */
+  .product-drawing path {
+    transition: fill 250ms var(--ease-soft);
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 180px;
+    }
+    [data-reveal]:nth-child(2) { animation-range: entry 40px entry 220px; }
+    [data-reveal]:nth-child(3) { animation-range: entry 80px entry 260px; }
+    /* An anchor jump aligns the element's transformed box; if it is still mid-rise the heading would then slide
+       24px up under the header. The jump target (and the reveal around it) stays at rest. */
+    [data-reveal]:target,
+    [data-reveal]:has(:target) {
+      animation: none;
+    }
+    [data-reveal='image'] {
+      animation-name: reveal-image;
+      animation-range: entry 0px entry 320px;
+    }
+    [data-reveal='image'] img {
+      animation: reveal-image-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 320px;
+    }
+
+    [data-rule] {
+      position: relative;
+    }
+    [data-rule]::before {
+      content: '';
+      position: absolute;
+      inset: -1px 0 auto 0;
+      height: 2px;
+      background: var(--color-seaglass);
+      transform-origin: left;
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0px cover 35%;
+      pointer-events: none;
+    }
+
+    [data-parallax] img {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .layer-diagram {
+      view-timeline: --layers block;
+    }
+    .layer-coat,
+    .layer-guide,
+    .layer-mark {
+      animation-timeline: --layers;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    .layer-coat {
+      animation-name: layer-drop;
+      animation-range: entry 20% cover 45%;
+    }
+    .layer-guide {
+      animation-name: fade-in;
+      animation-range: cover 30% cover 45%;
+    }
+    .layer-mark {
+      animation-name: fade-in;
+      animation-range: cover 38% cover 50%;
+    }
+  }
+}
+
+/* Header states (unlayered, so they win over the header's Tailwind utilities). */
+.site-header {
+  transition: transform 300ms var(--ease-soft), background-color 300ms var(--ease-soft), border-color 300ms var(--ease-soft);
+}
+.site-header[data-hidden]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.site-header[data-overlay]:not([data-scrolled]) {
+  background-color: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+
+@keyframes hero-word {
+  from { transform: translateY(0.35em); }
+}
+@keyframes hero-settle {
+  from { transform: scale(1.06); }
+}
+/* Movement only, no fade: scroll-linked progress can stop part-way (text near the bottom edge while the visitor
+   pauses), and faded text there would fail contrast. */
+@keyframes reveal-rise {
+  from { transform: translateY(24px); }
+}
+@keyframes reveal-image {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes reveal-image-scale {
+  from { transform: scale(1.04); }
+}
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+}
+@keyframes parallax {
+  from { transform: scale(1.12) translateY(-5%); }
+  to { transform: scale(1.12) translateY(5%); }
+}
+@keyframes layer-drop {
+  from { transform: translateY(-10px); opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}

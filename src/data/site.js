@@ -1,0 +1,31 @@
+// Business facts. Rule: only facts supplied by Sagar or confirmed public information.
+// Anything unconfirmed is null, and components show neutral text instead (never "TODO").
+// Open questions are listed in WEBSITE-BLUEPRINT.md §15 (decision ids in comments).
+
+export const site = {
+  name: 'Optenza Global',
+  // Fixed brand elements: exact wording, do not edit (CONTENT-STRATEGY §1).
+  brandLine: 'Optenza Global: Where Optimum Sustainability Meets Natural Potency.',
+  promise: 'Where Optimum Sustainability Meets Natural Potency.',
+  partnerStatement: 'Authorized Channel Partner of Zerocircle',
+
+  shortDescription:
+    'An export house rooted in India, connecting international businesses with materials and packaging made by nature, not by plastic.',
+
+  // Preview URL until the final domain is decided (D10). Canonicals are built from this one value.
+  url: 'https://optenzaglobal.actoelevate.com',
+  // false = every page carries noindex. Switch only on Sagar's approval (Phase 9).
+  indexable: false,
+
+  contact: {
+    email: null, // D6
+    phone: null, // D6
+    whatsapp: null, // D6
+    address: null, // D6
+  },
+  legal: {
+    entityName: null, // D6
+    iec: null, // D6
+    gstin: null, // D6
+  },
+}

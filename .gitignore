@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+Thumbs.db
+# Source photos are kept out of git until their licence or permission is recorded in CREDITS.md.
+assets-src/
+# The 14 MB Zerocircle catalogue stays local: it is Zerocircle's document (see CATALOGUE-ANALYSIS §10).
+*.pdf

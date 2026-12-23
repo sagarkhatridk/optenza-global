@@ -1,0 +1,163 @@
+// Catalogue 01: Zerocircle seaweed-powered packaging.
+// Source: "Zerocircle Catalogue New.pdf" (Product Catalogue 2026). Every product records its page (`source`).
+// Data conflicts are listed in CATALOGUE-ANALYSIS.md §6. A product's `dataFlags` names the conflicts that
+// affect it; the flagged values are stored as null here, and the site shows "On request" for them (decision D7,
+// 23 Dec 2026: keep all 27 products, hide only the flagged numbers). Never re-enter a flagged value without
+// Zerocircle's confirmation.
+//
+// Fields: dimensions are outer L × W × H in cm as printed; unitsPerCarton as printed; skus { white, kraft }
+// (null = not shown: the board codes appear to name supplier mills, C7). `shape` picks our own line drawing.
+
+const WK = ['white', 'kraft']
+
+export const zerocircle = {
+  id: 'zerocircle',
+  number: '01',
+  title: 'Seaweed-Powered Packaging',
+  partner: {
+    name: 'Zerocircle',
+    relationship: 'Authorized Channel Partner of Zerocircle',
+    url: 'https://zerocircle.in/',
+  },
+  // First-offering definition, word for word (CONTENT-STRATEGY §1.4). Do not edit.
+  definition:
+    'As an Authorized Channel Partner for Zerocircle, we bring 100% plastic-free, PFAS-free, and home-compostable food packaging to international foodservice brands—proving that ocean-safe materials can match the durability of conventional packaging.',
+  summary:
+    'Food boxes, burger boxes, trays, wrap and paperboard coated with Zerocircle’s seaweed-based coating instead of plastic. Every product comes in white and kraft.',
+  material:
+    'Zerocircle replaces plastic linings with a coating made from seaweed and other natural polymers. Applied to paper and paperboard, it resists oil, grease, moisture and heat, without PFAS, and runs on existing converting lines.',
+  customisation: 'Customisable for your needs',
+  // Photos from the catalogue PDF, used as Optenza is an authorised partner (Sagar, 23 Dec 2026; CREDITS.md).
+  // Names refer to src/assets/images/manifest.json. Category photos are found by convention: cat-<category id>.
+  images: { cover: 'zc-cover', material: 'zc-coating-brush' },
+  // Material-level claims from catalogue p.4. Shown on the catalogue page with their scope; not on category
+  // pages, because the catalogue does not say which products each one covers (CATALOGUE-ANALYSIS §5, D9).
+  certifications: ['tuv-home', 'wur-plastic-free', 'intertek-food', 'intertek-recycle', 'fsc'],
+  download: null, // D4
+  productPages: false,
+  seo: {
+    title: 'Seaweed-powered food packaging · Zerocircle · Optenza Global',
+    description:
+      'Plastic-free, PFAS-free, home-compostable food boxes, burger boxes, trays, wrap and paperboard in white and kraft. Enquire with Optenza Global.',
+  },
+
+  categories: [
+    {
+      id: 'coated-food-boxes',
+      name: 'Coated Food Boxes',
+      lead: 'Boxes for food on the move, from pastries and desserts to full meals. Built to hold shape and presentation from kitchen to customer.',
+      madeFor: ['cafes-bakeries', 'delivery-takeaway'],
+      shape: 'tuck-box',
+      seo: {
+        title: 'Coated food boxes, white & kraft · Optenza Global',
+        description:
+          'Seaweed-coated paper food boxes for pastries, desserts and meals, in white and kraft and customisable. From the Zerocircle range.',
+      },
+      products: [
+        { id: 'pastrybox-lock', name: 'ZC Nativ PastryBox', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-SL-W', kraft: 'ZC-PB-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
+        { id: 'pastrybox-flex', name: 'ZC Nativ PastryBox', option: 'Flex', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-CL-W', kraft: 'ZC-PB-CL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
+        { id: 'dessertpack-lock', name: 'ZC Nativ DessertPack', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-DR-SL-W', kraft: 'ZC-DR-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C3', 'C9'] },
+        { id: 'dessertpack-flex', name: 'ZC Nativ DessertPack', option: 'Flex', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-DR-CL-W', kraft: 'ZC-DR-CL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C3', 'C9'] },
+        // C2: printed as 9 × 28 × 6.5 cm, identical to the WrapPack; held back until confirmed.
+        { id: 'mealpack-db', name: 'ZC Nativ MealPack', option: null, dimensions: null, unitsPerCarton: 500, skus: { white: 'ZC-DB-W', kraft: 'ZC-DB-K' }, finishes: WK, shape: 'long-box', source: 5, dataFlags: ['C2'] },
+        { id: 'wrappack', name: 'ZC Nativ WrapPack', option: null, dimensions: [9, 28, 6.5], unitsPerCarton: 500, skus: { white: 'ZC-RB-W', kraft: 'ZC-RB-K' }, finishes: WK, shape: 'long-box', source: 5, dataFlags: [] },
+        { id: 'mealpack-pt', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 17, 6], unitsPerCarton: 500, skus: { white: 'ZC-PT-W', kraft: 'ZC-PT-K' }, finishes: WK, shape: 'tray', source: 6, dataFlags: ['C2'] },
+        { id: 'mealpack-cb', name: 'ZC Nativ MealPack', option: null, dimensions: [10.5, 16, 7.3], unitsPerCarton: 500, skus: { white: 'ZC-CB-W', kraft: 'ZC-CB-K' }, finishes: WK, shape: 'tuck-box', source: 6, dataFlags: ['C2'] },
+        { id: 'mealpack-mb-s', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 17, 6.5], unitsPerCarton: 300, skus: { white: 'ZC-MB-S-W', kraft: 'ZC-MB-S-K' }, finishes: WK, shape: 'lidded-box', source: 6, dataFlags: ['C2'] },
+        { id: 'mealpack-mb-m', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 21, 6], unitsPerCarton: 300, skus: { white: 'ZC-MB-M-W', kraft: 'ZC-MB-M-K' }, finishes: WK, shape: 'lidded-box', source: 6, dataFlags: ['C2'] },
+        { id: 'sw-pack', name: 'ZC Nativ SW Pack', option: null, dimensions: [11, 4.5, 12.5], unitsPerCarton: 300, skus: { white: 'ZC-SW-W', kraft: 'ZC-SW-K' }, finishes: WK, shape: 'wedge', source: 6, dataFlags: [] },
+      ],
+    },
+    {
+      id: 'hamburger-boxes',
+      name: 'Hamburger Boxes',
+      lead: 'Clamshells for hot, saucy, loaded burgers, made for takeaway, delivery and quick service.',
+      madeFor: ['quick-service', 'delivery-takeaway'],
+      shape: 'clamshell',
+      seo: {
+        title: 'Coated burger clamshells, white & kraft · Optenza Global',
+        description:
+          'Seaweed-coated paper hamburger clamshells in three sizes, white and kraft, for takeaway, delivery and quick service. From the Zerocircle range.',
+      },
+      products: [
+        // C1: all three sizes are printed as 9.8 × 9.8 × 7.1 cm; sizes held back until confirmed.
+        { id: 'clamshell-s', name: 'ZC Nativ Clamshell', option: 'S', dimensions: null, unitsPerCarton: 500, skus: { white: 'ZC-HBB-S-W', kraft: 'ZC-HBB-S-K' }, finishes: WK, shape: 'clamshell', source: 7, dataFlags: ['C1'] },
+        { id: 'clamshell-m', name: 'ZC Nativ Clamshell', option: 'M', dimensions: null, unitsPerCarton: 500, skus: { white: 'ZC-HBB-M-W', kraft: 'ZC-HBB-M-K' }, finishes: WK, shape: 'clamshell', source: 7, dataFlags: ['C1'] },
+        { id: 'clamshell-l', name: 'ZC Nativ Clamshell', option: 'L', dimensions: null, unitsPerCarton: 500, skus: { white: 'ZC-HBB-L-W', kraft: 'ZC-HBB-L-K' }, finishes: WK, shape: 'clamshell', source: 7, dataFlags: ['C1'] },
+      ],
+    },
+    {
+      id: 'coated-trays',
+      name: 'Coated Trays',
+      lead: 'Open trays for snacks, sides and single meals, from counter to customer.',
+      madeFor: ['snacks-sides-dips', 'quick-service'],
+      shape: 'tray',
+      seo: {
+        title: 'Coated food trays, white & kraft · Optenza Global',
+        description:
+          'Seaweed-coated paper trays for snacks, sides and single meals, in white and kraft and customisable. From the Zerocircle range.',
+      },
+      products: [
+        { id: 'tray-series-5', name: 'ZC Nativ Tray', option: 'Series 5', dimensions: [8.5, 10.5, 3.5], unitsPerCarton: 8000, skus: { white: 'ZC-A5-W', kraft: 'ZC-A5-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: [] },
+        { id: 'tray-series-7', name: 'ZC Nativ Tray', option: 'Series 7', dimensions: [5, 13, 3.5], unitsPerCarton: 4100, skus: { white: 'ZC-A7-W', kraft: 'ZC-A7-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: [] },
+        { id: 'tray-series-9', name: 'ZC Nativ Tray', option: 'Series 9', dimensions: [8.5, 13.5, 3.5], unitsPerCarton: 3000, skus: { white: 'ZC-A9-W', kraft: 'ZC-A9-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: [] },
+        { id: 'tray-series-14', name: 'ZC Nativ Tray', option: 'Series 14', dimensions: [10.5, 17, 3.5], unitsPerCarton: 2100, skus: { white: 'ZC-A14-W', kraft: 'ZC-A14-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: [] },
+        // C4: printed as 18.5 × 3.3 × 3 cm (3.3 cm wide is implausible); held back until confirmed.
+        { id: 'tray-series-16', name: 'ZC Nativ Tray', option: 'Series 16', dimensions: null, unitsPerCarton: 4000, skus: { white: 'ZC-A16-W', kraft: 'ZC-A16-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: ['C4'] },
+        { id: 'tray-series-50', name: 'ZC Nativ Tray', option: 'Series 50', dimensions: [13, 18, 4], unitsPerCarton: 1700, skus: { white: 'ZC-A50-W', kraft: 'ZC-A50-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: [] },
+      ],
+    },
+    {
+      id: 'coated-trays-plus',
+      name: 'Coated Trays+',
+      lead: 'Trays with a built-in compartment for dips and sauces, keeping flavours separate and servings tidy.',
+      madeFor: ['snacks-sides-dips', 'quick-service'],
+      shape: 'tray-plus',
+      seo: {
+        title: 'Coated snack trays with dip compartment · Optenza Global',
+        description:
+          'Seaweed-coated paper trays with a built-in space for dips and sauces, in white and kraft. From the Zerocircle range.',
+      },
+      products: [
+        { id: 'tray-plus-series-7', name: 'ZC Nativ Tray+', option: 'Series 7', dimensions: [9.2, 16, 4.8], unitsPerCarton: 2600, skus: { white: 'ZC-A7+1-W', kraft: 'ZC-A7+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
+        { id: 'tray-plus-series-9', name: 'ZC Nativ Tray+', option: 'Series 9', dimensions: [10, 19, 4.8], unitsPerCarton: 2500, skus: { white: 'ZC-A9+1-W', kraft: 'ZC-A9+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
+        { id: 'tray-plus-series-14', name: 'ZC Nativ Tray+', option: 'Series 14', dimensions: [12, 19, 4.8], unitsPerCarton: 2100, skus: { white: 'ZC-A14+1-W', kraft: 'ZC-A14+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
+      ],
+    },
+    {
+      id: 'coated-wrap',
+      name: 'Coated Wrap',
+      lead: 'Grease-resistant wrapping paper for wraps, rolls and handheld food, with no added plastic layer.',
+      madeFor: ['wraps-handhelds', 'delivery-takeaway'],
+      shape: 'sheets',
+      seo: {
+        title: 'Grease-resistant coated wrapping paper · Optenza Global',
+        description:
+          'Seaweed-coated, grease-resistant wrapping paper in rolls and sheets, white and kraft, for wraps and handheld food. From the Zerocircle range.',
+      },
+      products: [
+        // C5: the catalogue gives no size, roll width or carton quantity.
+        { id: 'wrap-40-rolls', name: 'ZC Nativ Wrap 40', option: 'Rolls', dimensions: null, unitsPerCarton: null, skus: { white: 'ZC-CP-W40-R', kraft: 'ZC-CP-K40-R' }, finishes: WK, shape: 'roll', source: 10, dataFlags: ['C5'] },
+        { id: 'wrap-40-sheets', name: 'ZC Nativ Wrap 40', option: 'Sheets', dimensions: null, unitsPerCarton: null, skus: { white: 'ZC-CP-W40-S', kraft: 'ZC-CP-K40-S' }, finishes: WK, shape: 'sheets', source: 10, dataFlags: ['C5'] },
+      ],
+    },
+    {
+      id: 'coated-paperboards',
+      name: 'Coated Paperboards',
+      lead: 'Seaweed-coated board in white and kraft for converters making food packaging. Supplied in rolls up to 108 cm wide.',
+      madeFor: ['converters'],
+      shape: 'roll',
+      seo: {
+        title: 'Seaweed-coated paperboard rolls for converters · Optenza Global',
+        description:
+          'Oil- and grease-resistant coated paperboard in white and kraft, in rolls up to 108 cm wide, for food packaging converters. From the Zerocircle range.',
+      },
+      products: [
+        // C6: the finish dots on p.11 contradict the codes; the finish here follows the codes (K… / W…).
+        // C7: codes not shown. C8: "250–325" has no unit in the catalogue.
+        { id: 'board-kraft', name: 'ZC Nativ Board', option: 'Series 250–325, kraft', format: 'Rolls, up to 108 cm wide', dimensions: null, unitsPerCarton: null, skus: null, finishes: ['kraft'], shape: 'roll', source: 11, dataFlags: ['C6', 'C7', 'C8'] },
+        { id: 'board-white', name: 'ZC Nativ Board', option: 'Series 250–325, white', format: 'Rolls, up to 108 cm wide', dimensions: null, unitsPerCarton: null, skus: null, finishes: ['white'], shape: 'roll', source: 11, dataFlags: ['C6', 'C7', 'C8'] },
+      ],
+    },
+  ],
+}
