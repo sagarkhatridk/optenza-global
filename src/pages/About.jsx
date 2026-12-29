@@ -2,7 +2,6 @@ import { site } from '../data/site'
 import { pages } from '../data/pages'
 import { nameIdeals, belief, rootedInIndia, philosophy } from '../data/brand'
 import { catalogues, cataloguePath } from '../data/catalogues/index.js'
-import Icon from '../components/ui/Icon'
 import { Container, Label } from '../components/ui/primitives'
 import NameIdeals from '../components/sections/NameIdeals'
 import EnquiryCta from '../components/sections/EnquiryCta'
@@ -11,11 +10,11 @@ import { image } from '../lib/images'
 
 // About page (WEBSITE-BLUEPRINT §6.2, CONTENT-STRATEGY §5–6). Supplied texts come from data/brand.js, word for
 // word. Everything else is draft copy listed in COPY-REGISTER.md. Deliberately absent (decided 23 Dec): team,
-// founders, dates, offices, facilities. The partnership panel states only what the Zerocircle catalogue supports;
+// founders, dates, offices, facilities. The partnership panel states only what the manufacturer's catalogue supports;
+// it does not name the manufacturer: the name appears only in the footer (Sagar, 29 Dec 2026).
 // the services Optenza offers (samples, MOQ, shipping…) wait for decision D11, the partner territory for D1.
 const catalogue = catalogues[0]
-const partner = catalogue.partner
-const materialPhoto = image('zc-seaweed-polymer') // Zerocircle website (Sagar, 23 Dec); see CREDITS.md
+const materialPhoto = image('zc-seaweed-polymer') // manufacturer's website photo (Sagar, 23 Dec); see CREDITS.md
 
 // Who does what. Each row is backed by the catalogue (pp.2–4, 12) or by the partner statement itself.
 const roles = [
@@ -89,25 +88,24 @@ export default function About() {
         </Block>
       </Container>
 
-      {/* Partnership panel: target of the home page's "About the partnership" link */}
-      <section id="partnership" aria-labelledby="partnership-title" className="border-t border-line bg-paper">
+      {/* Partnership panel (#partnership): who does what, without naming the manufacturer */}
+      <section id="partnership" aria-labelledby="partnership-title" className="band-tide wave-top">
         <Container className="py-16 md:py-24">
           <div className="grid gap-10 md:grid-cols-12 md:items-center">
             <div className="md:col-span-7">
-              <Label>Our first partner</Label>
+              <Label>The partnership</Label>
               <h2 id="partnership-title" className="mt-4 max-w-3xl text-display-l">
-                {site.partnerStatement}
+                Who does what.
               </h2>
               <p className="mt-6 max-w-prose text-lead text-muted">
-                Zerocircle develops plastic-free materials from seaweed and other natural polymers, and coated paper
-                packaging made with them. Optenza Global brings Zerocircle&rsquo;s food packaging range to international
+                Our manufacturing partner develops plastic-free materials from seaweed and other natural polymers, and
+                coated paper packaging made with them. Optenza Global brings this food packaging range to international
                 buyers.
               </p>
             </div>
             {materialPhoto ? (
               <figure data-parallax className="md:col-span-5">
                 <Picture image={materialPhoto} sizes="(min-width: 768px) 30rem, 92vw" className="block overflow-hidden rounded-lg" imgClassName="aspect-[4/3] w-full object-cover" />
-                <figcaption className="mt-3 text-xs text-muted">Photo: {partner.name}</figcaption>
               </figure>
             ) : null}
           </div>
@@ -117,7 +115,7 @@ export default function About() {
             <thead>
               <tr className="border-b border-line-strong">
                 <th scope="col" className="label w-1/2 pr-4 pb-3 text-kraft-deep">
-                  {partner.name}
+                  Manufacturing partner
                 </th>
                 <th scope="col" className="label w-1/2 pb-3 pl-4 text-seaglass-deep">
                   {site.name}
@@ -134,16 +132,9 @@ export default function About() {
             </tbody>
           </table>
 
-          <div className="mt-10">
-            <a href={partner.url} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
-              Zerocircle&rsquo;s website
-              <Icon name="arrowUpRight" size={16} />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
           <p className="mt-8 text-sm text-muted">
-            The materials, products and certifications described here are Zerocircle&rsquo;s. Zerocircle and ZC Nativ
-            product names are trademarks of their owner.
+            The materials, products and certifications described here belong to our manufacturing partner. Optenza Global
+            does not manufacture them.
           </p>
         </Container>
       </section>

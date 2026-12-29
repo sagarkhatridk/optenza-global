@@ -1,5 +1,4 @@
 import { certifications, ownClaims } from '../data/certifications'
-import { catalogues } from '../data/catalogues/index.js'
 import { site } from '../data/site'
 import { Container, Label, PageIntro } from '../components/ui/primitives'
 import EnquiryCta from '../components/sections/EnquiryCta'
@@ -8,7 +7,8 @@ import { enquiryHref } from '../lib/format'
 // Certifications (WEBSITE-BLUEPRINT §6.8, CATALOGUE-ANALYSIS §5). One card per claim with issuer, scope, the
 // catalogue's own words, what the catalogue does not say, and the evidence status. Text only: no logos (decided
 // 23 Dec 2026). "SUPD Exempt" (catalogue p.4) is left out until there is evidence of what it rests on (D9).
-const partner = catalogues[0].partner.name
+// The manufacturer is not named on the page: the name appears only in the footer (Sagar, 29 Dec 2026). Catalogue
+// page numbers stay in the data for checking and are not shown.
 
 
 function Row({ term, children }) {
@@ -26,7 +26,7 @@ export default function Certifications() {
       <PageIntro
         label="Certifications"
         title="Certifications and verification."
-        lead={`${partner}'s materials carry third-party certifications. Each card shows who issued it, what it applies to, and what the catalogue does not say, so you know exactly what is covered.`}
+        lead="The materials in this range carry third-party certifications. Each card shows who issued it, what it applies to, and what the catalogue does not say, so you know exactly what is covered."
       />
 
       <Container as="section" aria-labelledby="certs-title" className="pb-16 md:pb-24">
@@ -48,11 +48,8 @@ export default function Certifications() {
                     {c.issuerNote ? <span className="mt-1 block text-sm text-muted">{c.issuerNote}</span> : null}
                   </Row>
                   <Row term="Applies to">{c.appliesTo}</Row>
-                  <Row term="In the catalogue">
+                  <Row term="The claim">
                     <blockquote>&ldquo;{c.quote}&rdquo;</blockquote>
-                    <span className="mt-1 block text-xs text-muted">
-                      {partner} catalogue 2026, page {c.page}
-                    </span>
                   </Row>
                   {c.caveat ? <Row term="Good to know">{c.caveat}</Row> : null}
                   <Row term="Not stated">
@@ -63,7 +60,7 @@ export default function Certifications() {
                     </ul>
                   </Row>
                   <Row term="Evidence">
-                    {c.verified ? 'Certificate reviewed.' : `Certificate details are being confirmed with ${partner}.`}
+                    {c.verified ? 'Certificate reviewed.' : 'Certificate details are being confirmed with the manufacturer.'}
                   </Row>
                 </dl>
               </article>
@@ -72,9 +69,9 @@ export default function Certifications() {
         </ul>
       </Container>
 
-      <section aria-labelledby="own-title" className="border-t border-line">
+      <section aria-labelledby="own-title" className="band-tide wave-top">
         <Container className="py-16 md:py-24">
-          <Label>Stated by {partner}</Label>
+          <Label>Stated by the manufacturer</Label>
           <h2 id="own-title" className="mt-4 max-w-3xl text-display-l">
             Claims without a named certifier.
           </h2>
@@ -84,17 +81,14 @@ export default function Certifications() {
                 <h3 className="text-display-m md:col-span-4">{c.claim}</h3>
                 <div className="md:col-span-8">
                   <blockquote>&ldquo;{c.quote}&rdquo;</blockquote>
-                  <p className="mt-1 text-xs text-muted">
-                    {partner} catalogue 2026, page {c.page}
-                  </p>
                   <p className="mt-4 text-sm text-muted">{c.note}</p>
                 </div>
               </li>
             ))}
           </ul>
           <p className="mt-12 max-w-prose text-sm text-muted">
-            Certifications are held by {partner}. {site.name} is an {site.partnerStatement} and does not manufacture
-            these products. Certification marks are not shown on this site.
+            Certifications are held by the manufacturer. {site.name} does not manufacture these products.
+            Certification marks are not shown on this site.
           </p>
         </Container>
       </section>

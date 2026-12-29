@@ -20,7 +20,7 @@ export default function Applications() {
       <PageIntro
         label="Applications"
         title="Made for the pace of foodservice."
-        lead={`Where each part of Catalogue ${catalogue.number} fits, in the words of the Zerocircle catalogue.`}
+        lead={`Where each part of the range fits.`}
       >
         <nav aria-label="Applications on this page" className="mt-10">
           <ul className="flex flex-wrap gap-2">
@@ -40,7 +40,7 @@ export default function Applications() {
         const photo = image(a.image) ?? (cats[0] ? categoryImage(cats[0]) : null)
         const flip = i % 2 === 1
         return (
-          <section key={a.id} id={a.id} data-rule aria-labelledby={`${a.id}-title`} className="border-t border-line">
+          <section key={a.id} id={a.id} data-rule={flip ? undefined : ''} aria-labelledby={`${a.id}-title`} className={flip ? 'band-sand wave-top' : 'border-t border-line'}>
             <Container className="grid gap-10 py-16 md:grid-cols-12 md:items-center md:py-24">
               {photo ? (
                 <figure data-reveal="image" className={`md:col-span-5 ${flip ? 'md:order-2 md:col-start-8' : ''}`}>
@@ -50,7 +50,6 @@ export default function Applications() {
                     className="block overflow-hidden rounded-lg"
                     imgClassName="aspect-[4/3] w-full object-cover"
                   />
-                  <figcaption className="mt-3 text-xs text-muted">Photo: {catalogue.partner.name}</figcaption>
                 </figure>
               ) : null}
               <div data-reveal className={`md:col-span-6 ${flip ? 'md:order-1' : 'md:col-start-7'}`}>
@@ -59,15 +58,11 @@ export default function Applications() {
                   {a.name}
                 </h2>
                 <div className="mt-6 space-y-4">
+                  {/* Catalogue wording, shown without a source line; q.page stays in the data for checking. */}
                   {a.quotes.map((q) => (
-                    <figure key={q.text}>
-                      <blockquote className="text-lead text-muted">
-                        <p>&ldquo;{q.text}&rdquo;</p>
-                      </blockquote>
-                      <figcaption className="mt-1 text-xs text-muted">
-                        {catalogue.partner.name} catalogue, page {q.page}
-                      </figcaption>
-                    </figure>
+                    <p key={q.text} className="text-lead text-muted">
+                      {q.text}
+                    </p>
                   ))}
                 </div>
                 {cats.length ? (

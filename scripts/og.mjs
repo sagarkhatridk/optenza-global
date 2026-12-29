@@ -1,7 +1,7 @@
 // Generates the 1200×630 share images (Open Graph) into public/og/, one per page, from page data and the
 // optimised photos in public/images/. Run `npm run og` after changing titles, catalogues or photos, then build.
 // Renders with the installed Chrome (or Edge) through playwright-core; no browser download needed.
-// The logo comes from public/brand (npm run logo). Photos are Zerocircle's (see CREDITS.md), so each image with a photo carries "Photo: Zerocircle".
+// The logo comes from public/brand (npm run logo). Photos are Zerocircle's (see CREDITS.md), credited once in the footer of the site, not on each image (29 Dec 2026).
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -26,7 +26,7 @@ const photo = (name) => {
 }
 
 const STATIC = {
-  '/': { eyebrow: site.partnerStatement, heading: site.promise, image: 'zc-cover' },
+  '/': { eyebrow: 'Export house · India', heading: site.promise, image: 'zc-cover' },
   '/catalogues': { eyebrow: 'Catalogues', heading: 'Materials and packaging made by nature', image: 'zc-cover' },
   '/sustainability': { eyebrow: 'Sustainability', heading: 'Seaweed coating and PFAS-free packaging', image: 'zc-seaweed-polymer' },
   '/applications': { eyebrow: 'Applications', heading: 'Packaging by application', image: 'zc-box-stack' },
@@ -39,12 +39,12 @@ const STATIC = {
 function spec(p) {
   if (p.kind === 'catalogue') {
     const c = getCatalogue(p.catalogueId)
-    return { eyebrow: `Catalogue ${c.number} · ${c.partner.name}`, heading: c.title, image: c.images.cover, accent: c.accent.deep }
+    return { eyebrow: `Catalogue ${c.number}`, heading: c.title, image: c.images.cover, accent: c.accent.deep }
   }
   if (p.kind === 'category') {
     const c = getCatalogue(p.catalogueId)
     const cat = getCategory(p.catalogueId, p.categoryId)
-    return { eyebrow: `Catalogue ${c.number} · ${c.partner.name}`, heading: cat.name, image: `cat-${cat.id}`, accent: c.accent.deep }
+    return { eyebrow: `Catalogue ${c.number}`, heading: cat.name, image: `cat-${cat.id}`, accent: c.accent.deep }
   }
   return STATIC[p.path]
 }
@@ -59,7 +59,7 @@ function html({ eyebrow, heading, image, accent = '#8a5d0c' }) {
 @font-face { font-family: Newsreader; src: url('${font('newsreader-latin-wght-normal.woff2')}'); font-weight: 200 800; }
 @font-face { font-family: Hanken; src: url('${font('hanken-grotesk-latin-wght-normal.woff2')}'); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; background: #f4f0e6; color: #0b2545; font-family: Hanken; display: flex; overflow: hidden; }
+body { width: 1200px; height: 630px; background: #ffffff; color: #0b2545; font-family: Hanken; display: flex; overflow: hidden; }
 .text { flex: 1; padding: 64px 56px 56px 72px; display: flex; flex-direction: column; }
 .logo { height: 56px; width: auto; align-self: flex-start; }
 .mid { margin-top: auto; margin-bottom: auto; }
@@ -74,9 +74,9 @@ h1 { font-family: Newsreader; font-weight: 400; font-size: ${heading.length > 34
 <div class="text">
   <img class="logo" src="${pathToFileURL(path.join(root, 'public/brand/logo.png')).href}" alt="">
   <div class="mid"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(heading)}</h1></div>
-  <div class="foot">${esc(site.name)}${eyebrow === site.partnerStatement ? '' : ' · ' + esc(site.partnerStatement)}</div>
+  <div class="foot">${esc(site.name)}</div>
 </div>
-${src ? `<div class="photo"><img src="${src}" alt=""><span>Photo: Zerocircle</span></div>` : ''}
+${src ? `<div class="photo"><img src="${src}" alt=""></div>` : ''}
 <div class="band"></div>
 </body></html>`
 }

@@ -1,5 +1,5 @@
 // Certification and material claims, worded with the exact scope the source gives (CATALOGUE-ANALYSIS §5).
-// All are held by Zerocircle, not Optenza. Text only: no logos (decided 23 Dec 2026).
+// All are held by the manufacturer (Zerocircle), not Optenza. Text only: no logos (decided 23 Dec 2026).
 // `quote` is the catalogue's own sentence (p.4, word for word); `notStated` lists what the catalogue does not say,
 // so buyers see the real scope. `verified` turns true only when the certificate itself has been seen (D9); until
 // then the page says the details are being confirmed.
@@ -22,7 +22,7 @@ export const certifications = [
     id: 'wur-plastic-free',
     claim: 'Plastic-free',
     issuer: 'Wageningen University & Research (WUR)',
-    appliesTo: 'The Zerocircle material',
+    appliesTo: 'The coated material',
     quote:
       'Developed without conventional plastics or synthetic polymer additives, the material supports packaging choices that move fully beyond plastic-lined formats.',
     notStated: ['whether this is a certificate, a test report or an assessment', 'the date and scope'],
@@ -33,7 +33,7 @@ export const certifications = [
     id: 'intertek-food',
     claim: 'Food contact safety',
     issuer: 'Intertek',
-    appliesTo: 'The Zerocircle material',
+    appliesTo: 'The coated material',
     quote:
       'Suitable for direct contact with food, the material performs safely across everyday serving conditions in takeaway, delivery, and food service environments.',
     notStated: ['which standard it was tested against', 'which products', 'which conditions (for example hot or fatty food)'],
@@ -44,7 +44,7 @@ export const certifications = [
     id: 'intertek-recycle',
     claim: 'Recyclability assessment',
     issuer: 'Intertek',
-    appliesTo: 'The Zerocircle material',
+    appliesTo: 'The coated material',
     quote:
       'Designed to work within existing paper recycling systems, the material supports disposal through familiar recovery streams already in place.',
     caveat: 'Acceptance depends on local collection.',
@@ -66,14 +66,14 @@ export const certifications = [
   },
 ]
 
-// Claims Zerocircle makes in its own name, with no certifier named in the catalogue.
+// Claims the manufacturer makes in its own name, with no certifier named in the catalogue.
 export const ownClaims = [
   {
     id: 'pfas-free',
     claim: 'PFAS-free',
     quote: 'Keep your business future ready for ever-changing regulations with our 100% PFAS-free range.',
     page: 3,
-    note: 'Zerocircle’s own statement. The catalogue names no test report.',
+    note: 'The manufacturer’s own statement. The catalogue names no test report.',
   },
 ]
 

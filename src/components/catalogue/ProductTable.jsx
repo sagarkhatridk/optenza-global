@@ -7,10 +7,10 @@ import { formatDimensions, formatUnits, enquiryHref, ON_REQUEST } from '../../li
 
 // Products of one category, one responsive list for every screen size (a table-like grid from md up, stacked
 // cards below), so each product has exactly one id and deep links work everywhere:
-//   /catalogues/zerocircle/coated-trays#tray-series-9  → opens that product's panel and moves focus to it.
+//   /catalogues/seaweed-packaging/coated-trays#tray-series-9  → opens that product's panel and moves focus to it.
 // Each row shows the catalogue data; "Details" opens a panel with a larger drawing, a white/kraft toggle, the size
-// order, the code per finish (values already in the row are not repeated), the
-// source page and an enquiry button. Without JavaScript the rows still show every value; panels stay closed.
+// order, the code per finish (values already in the row are not repeated) and an enquiry button. The catalogue
+// page each product comes from stays in the data (p.source) for checking, but is not shown (Sagar, 29 Dec 2026). Without JavaScript the rows still show every value; panels stay closed.
 
 function Skus({ skus }) {
   if (!skus) return <span className="text-muted">{ON_REQUEST}</span>
@@ -65,7 +65,7 @@ function FinishToggle({ name, value, onChange, finishes }) {
   )
 }
 
-function Panel({ p, catalogueId, categoryId, catalogueName, id }) {
+function Panel({ p, catalogueId, categoryId, id }) {
   const [finish, setFinish] = useState(p.finishes[0])
   const pending = (p.dataFlags ?? []).some((f) => ['C1', 'C2', 'C4', 'C5', 'C6', 'C7'].includes(f)) || !p.dimensions
   return (
@@ -103,14 +103,10 @@ function Panel({ p, catalogueId, categoryId, catalogueName, id }) {
               <dd>{ON_REQUEST}</dd>
             </>
           ) : null}
-          <dt className="text-muted">Source</dt>
-          <dd>
-            {catalogueName}, page {p.source}
-          </dd>
         </dl>
         {pending ? (
           <p className="mt-5 max-w-prose text-sm text-muted">
-            Some details for this product are being confirmed with Zerocircle. Ask us for the current specification.
+            Some details for this product are being confirmed with the manufacturer. Ask us for the current specification.
           </p>
         ) : null}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -223,7 +219,7 @@ export default function ProductTable({ category, catalogue }) {
               </div>
               <div id={panelId} role="region" aria-labelledby={nameId} hidden={!isOpen}>
                 {isOpen ? (
-                  <Panel p={p} id={`${uid}-${p.id}`} catalogueId={catalogue.id} categoryId={category.id} catalogueName={`${catalogue.partner.name} catalogue 2026`} />
+                  <Panel p={p} id={`${uid}-${p.id}`} catalogueId={catalogue.id} categoryId={category.id} />
                 ) : null}
               </div>
             </li>

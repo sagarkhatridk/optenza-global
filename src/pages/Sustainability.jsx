@@ -10,11 +10,11 @@ import LayerDiagram from '../components/sections/LayerDiagram'
 import EnquiryCta from '../components/sections/EnquiryCta'
 import { image } from '../lib/images'
 
-// Sustainability (WEBSITE-BLUEPRINT §6.7, CONTENT-STRATEGY §9). Zerocircle's statements are quoted word for word
-// with their catalogue page (checked by verify-quotes); our own lines are listed in COPY-REGISTER.md.
+// Sustainability (WEBSITE-BLUEPRINT §6.7, CONTENT-STRATEGY §9). The manufacturer's statements are quoted word for
+// word (checked by verify-quotes against the page kept in the data) and attributed to "the manufacturer's catalogue"
+// without its name or page: the name appears only in the footer (Sagar, 29 Dec 2026). Our own lines: COPY-REGISTER.md.
 // Deliberately absent: CO2 figures, "ocean-safe", "biodegrades in X weeks", marine degradation claims.
 const catalogue = catalogues[0]
-const partner = catalogue.partner.name
 const seaweed = image('zc-seaweed-polymer')
 const coating = image(catalogue.images?.material)
 const properties = ['Oil & grease resistance', 'Moisture resistance', 'Heat resistance', 'PFAS-free']
@@ -27,9 +27,11 @@ const quotes = {
     text: 'Most food packaging still relies on invisible plastic layers and synthetic coatings that are difficult to recycle and increasingly restricted by regulation.',
     page: 2,
   },
+  // Catalogue p.2 names the manufacturer, so this one is our paraphrase, shown without quotation marks.
   polymers: {
-    text: 'Zerocircle develops next-generation materials from seaweed and other natural polymers to replace these fossil-based inputs with high-performance, plastic-free alternatives.',
+    text: 'Our manufacturing partner develops next-generation materials from seaweed and other natural polymers to replace these fossil-based inputs with high-performance, plastic-free alternatives.',
     page: 2,
+    paraphrase: true,
   },
   pfas: {
     text: 'High-performance barriers in packaging has long relied on PFAS, a class of persistent chemicals known to migrate into food and remain in the environment.',
@@ -38,21 +40,19 @@ const quotes = {
 }
 
 function Quote({ q, className = '' }) {
+  if (q.paraphrase) {
+    return <p className={`border-l-2 border-seaglass pl-5 font-display text-display-s text-graphite ${className}`}>{q.text}</p>
+  }
   return (
-    <figure className={className}>
-      <blockquote className="border-l-2 border-seaglass pl-5 font-display text-display-s text-graphite">
-        <p>&ldquo;{q.text}&rdquo;</p>
-      </blockquote>
-      <figcaption className="mt-3 pl-5 text-xs text-muted">
-        {partner} catalogue 2026, page {q.page}
-      </figcaption>
-    </figure>
+    <blockquote className={`border-l-2 border-seaglass pl-5 font-display text-display-s text-graphite ${className}`}>
+      <p>&ldquo;{q.text}&rdquo;</p>
+    </blockquote>
   )
 }
 
 function Section({ anchor, id, label, title, children, tone = '' }) {
   return (
-    <section id={anchor} data-rule aria-labelledby={id} className={`border-t border-line ${tone}`}>
+    <section id={anchor} data-rule={tone ? undefined : ''} aria-labelledby={id} className={tone ? `${tone} wave-top` : 'border-t border-line'}>
       <Container className="py-16 md:py-24">
         <Label>{label}</Label>
         <h2 id={id} className="mt-4 max-w-3xl text-display-l">
@@ -91,7 +91,7 @@ export default function Sustainability() {
         </nav>
       </PageIntro>
 
-      <section id="problem" data-rule aria-labelledby="problem-title" className="border-t border-line bg-paper">
+      <section id="problem" aria-labelledby="problem-title" className="band-tide wave-top">
         <Container className="py-16 md:py-24">
           <Label>The problem</Label>
           <h2 id="problem-title" className="mt-4 max-w-3xl text-display-l">
@@ -116,13 +116,12 @@ export default function Sustainability() {
             {seaweed ? (
               <figure data-parallax className="md:col-span-5">
                 <Picture image={seaweed} sizes="(min-width: 768px) 30rem, 92vw" className="block overflow-hidden rounded-lg" imgClassName="aspect-[4/3] w-full object-cover" />
-                <figcaption className="mt-3 text-xs text-muted">Photo: {partner}</figcaption>
               </figure>
             ) : null}
           </div>
       </Section>
 
-      <Section anchor="coating" id="coating-title" label="The coating" title="A seaweed-based layer, in place of plastic." tone="bg-paper">
+      <Section anchor="coating" id="coating-title" label="The coating" title="A seaweed-based layer, in place of plastic." tone="band-sand">
           <div className="mt-8 grid gap-12 md:grid-cols-12 md:items-center">
             <div className="md:col-span-6">
               <p className="text-lead text-muted">{catalogue.material}</p>
@@ -136,7 +135,6 @@ export default function Sustainability() {
               {coating ? (
                 <figure data-reveal="image" className="mt-10">
                   <Picture image={coating} sizes="(min-width: 768px) 36rem, 92vw" className="block overflow-hidden rounded-lg" imgClassName="aspect-[16/9] w-full object-cover" />
-                  <figcaption className="mt-3 text-xs text-muted">Photo: {partner}</figcaption>
                 </figure>
               ) : null}
             </div>
@@ -150,7 +148,7 @@ export default function Sustainability() {
           </div>
       </Section>
 
-      <Section anchor="pfas" id="pfas-title" label="PFAS-free" title="PFAS-free, in Zerocircle’s words.">
+      <Section anchor="pfas" id="pfas-title" label="PFAS-free" title="PFAS-free, as the manufacturer states it.">
           <div className="mt-8 grid gap-10 md:grid-cols-2">
             <Quote q={quotes.pfas} />
             <div>
@@ -160,7 +158,7 @@ export default function Sustainability() {
           </div>
       </Section>
 
-      <Section anchor="end-of-life" id="end-of-life-title" label="After use" title="Two ways back, each with its scope." tone="bg-paper">
+      <Section anchor="end-of-life" id="end-of-life-title" label="After use" title="Two ways back, each with its scope." tone="band-tide">
           <ul className="mt-10 grid gap-4 md:grid-cols-2">
             {endOfLife.map((c) => (
               <li key={c.id} data-reveal className="flex flex-col rounded-lg border border-line bg-ivory p-6 md:p-8">

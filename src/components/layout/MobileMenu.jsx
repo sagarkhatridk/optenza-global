@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { navPages, pages } from '../../data/pages'
-import { site } from '../../data/site'
 import Icon from '../ui/Icon'
 import Wordmark from '../ui/Wordmark'
 
@@ -69,7 +68,6 @@ export default function MobileMenu() {
               </li>
             ))}
           </ul>
-          <p className="label mt-12 text-ivory/80">{site.partnerStatement}</p>
         </nav>
       </dialog>
     </div>

@@ -1,8 +1,8 @@
 // Catalogue registry. To add a catalogue: create catalogues/<id>/catalogue.js, import it here, add it to the
 // list, and run the build. Routes, navigation counts, the pre-render list and enquiry options all derive from it.
-import { zerocircle } from './zerocircle/catalogue.js'
+import { seaweedPackaging } from './seaweed-packaging/catalogue.js'
 
-export const catalogues = [zerocircle]
+export const catalogues = [seaweedPackaging]
 
 export const catalogueBase = '/catalogues'
 export const cataloguePath = (c) => `${catalogueBase}/${c.id}`

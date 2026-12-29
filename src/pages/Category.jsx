@@ -4,12 +4,14 @@ import { applicationById } from '../data/applications'
 import Breadcrumbs from '../components/catalogue/Breadcrumbs'
 import ProductDrawing from '../components/catalogue/ProductDrawing'
 import ProductTable from '../components/catalogue/ProductTable'
+import CategoryGallery from '../components/catalogue/CategoryGallery'
+import TechSpecs from '../components/catalogue/TechSpecs'
 import Picture from '../components/ui/Picture'
 import EnquiryCta from '../components/sections/EnquiryCta'
 import Icon from '../components/ui/Icon'
 import { Chip, Container, Label, Swatch } from '../components/ui/primitives'
 import { enquiryHref } from '../lib/format'
-import { categoryImage } from '../lib/images'
+import { categoryGallery, categoryImage, specImage } from '../lib/images'
 
 export default function Category({ catalogueId, categoryId }) {
   const c = getCatalogue(catalogueId)
@@ -74,7 +76,6 @@ export default function Category({ catalogueId, categoryId }) {
                 className="block overflow-hidden rounded-lg"
                 imgClassName="aspect-[4/3] w-full object-cover md:aspect-[4/5]"
               />
-              <figcaption className="mt-3 text-xs text-muted">Photo: {c.partner.name}</figcaption>
             </figure>
           ) : (
             <div className="hidden justify-center md:col-span-5 md:flex" aria-hidden="true">
@@ -87,23 +88,26 @@ export default function Category({ catalogueId, categoryId }) {
         </div>
       </Container>
 
-      <section data-rule aria-labelledby="products-title" className="border-t border-line">
+      <CategoryGallery photos={categoryGallery(cat)} name={cat.name} />
+      <TechSpecs specs={cat.specs} photo={specImage(cat)} />
+
+      <section aria-labelledby="products-title" className="band-sand wave-top">
         <Container className="py-14 md:py-20">
           <h2 id="products-title" className="text-display-m">
             Products
           </h2>
           {hasPending ? (
             <p className="mt-3 max-w-prose text-sm text-muted">
-              Some sizes are being confirmed with Zerocircle and are shown as “On request”. Ask us for current details.
+              Some sizes are being confirmed with the manufacturer and are shown as “On request”. Ask us for current details.
             </p>
           ) : null}
           <div className="mt-8">
             <ProductTable category={cat} catalogue={c} />
           </div>
           <p className="mt-6 text-sm text-muted">
-            Sizes and quantities as listed in the Zerocircle 2026 catalogue. Material certifications are listed on the{' '}
+            Material certifications are listed on the{' '}
             <Link to={cataloguePath(c)} className="link">
-              catalogue page
+              Catalogue {c.number} overview
             </Link>
             .
           </p>

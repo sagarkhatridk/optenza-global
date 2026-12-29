@@ -1,5 +1,5 @@
 // Simple isometric line drawings of each product shape, generated from the product's own dimensions.
-// Our own artwork, not Zerocircle's catalogue drawings (CATALOGUE-ANALYSIS §8). Proportions follow the
+// Our own artwork, not the manufacturer's catalogue drawings (CATALOGUE-ANALYSIS §8). Proportions follow the
 // printed L × W × H where known; flagged products (dimensions null) use a neutral default for their shape.
 // Decorative: the product name and size are always given in text next to the drawing.
 

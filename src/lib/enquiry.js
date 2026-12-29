@@ -19,7 +19,7 @@ export function interestGroups() {
   const groups = []
   for (const c of catalogues) {
     groups.push({
-      label: `Catalogue ${c.number} · ${c.partner.name}`,
+      label: `Catalogue ${c.number} · ${c.title}`,
       options: [{ value: c.id, label: `The whole range (Catalogue ${c.number})` }, ...c.categories.map((cat) => ({ value: `${c.id}/${cat.id}`, label: cat.name }))],
     })
     for (const cat of c.categories)

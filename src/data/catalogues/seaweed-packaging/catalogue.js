@@ -1,17 +1,77 @@
-// Catalogue 01: Zerocircle seaweed-powered packaging.
+// Catalogue 01: seaweed-powered packaging, made by Zerocircle. On the site the manufacturer is named only in the
+// footer (Sagar, 29 Dec 2026); keep the name out of every text field below.
 // Source: "Zerocircle Catalogue New.pdf" (Product Catalogue 2026). Every product records its page (`source`).
 // Data conflicts are listed in CATALOGUE-ANALYSIS.md §6. A product's `dataFlags` names the conflicts that
 // affect it; the flagged values are stored as null here, and the site shows "On request" for them (decision D7,
 // 23 Dec 2026: keep all 27 products, hide only the flagged numbers). Never re-enter a flagged value without
-// Zerocircle's confirmation.
+// the manufacturer's confirmation.
 //
 // Fields: dimensions are outer L × W × H in cm as printed; unitsPerCarton as printed; skus { white, kraft }
 // (null = not shown: the board codes appear to name supplier mills, C7). `shape` picks our own line drawing.
 
 const WK = ['white', 'kraft']
 
-export const zerocircle = {
-  id: 'zerocircle',
+// Technical specifications from the manufacturer's public product pages (read 29 Dec 2026), word for word except
+// that the white and kraft paperboard pages are merged into one list (values per finish):
+//   trays: zerocircle.in/products/coated-food-tray · trays+: …/snack-n-dip · burger boxes: …/coated-clamshell
+//   paperboards: …/grease-resistant-paperboard-kraft and …-white · wrap: …/grease-resistant-paper-(low-gsm)
+// The low-GSM paper page shows the same photo as the catalogue's Coated Wrap and the same formats (white and kraft,
+// sheets and reels), so it is taken as the same product. Food boxes have no product page, so no specifications.
+// Left out on purpose: "SUPD exempt" (no evidence of what it rests on, CLAIMS-AUDIT) and the feature bullets
+// ("100% bio-degradable" etc.), which are not technical data. Items are [term, value] or plain text.
+// Shown on the category page as "as stated by the manufacturer"; the manufacturer is not named there.
+const formedSpecs = [
+  {
+    group: 'General',
+    items: [
+      ['Base material', 'White or kraft paper'],
+      ['Coating', 'Bio-based polymer derived from seaweed'],
+      ['Basis weight', '200–300 gsm'],
+      ['Thickness', '350–400 µm'],
+    ],
+  },
+  { group: 'Performance', items: ['Excellent barrier against oils and fats', 'Passes minimum KIT 10 on the plain surface'] },
+  { group: 'Printability', items: ['Compatible with digital printing for high-resolution branding'] },
+  { group: 'Recyclability', items: ['Recyclable within standard paper recycling streams', 'Meets industry compliance thresholds'] },
+  { group: 'Food contact', items: ['Complies with FDA & EU 10/2011 regulations for food contact'] },
+  { group: 'Compostability', items: ['Certified home compostable by TÜV Austria'] },
+]
+const sheetTail = [
+  { group: 'Printability', items: ['Compatible with offset, flexo and digital printing for high-resolution branding'] },
+  {
+    group: 'Recyclability',
+    items: ['Recyclable in standard paper recycling streams', 'Meets industry thresholds for repulpability and fibre recovery'],
+  },
+  { group: 'Food contact', items: ['Complies with FDA & EU 10/2011 regulations for food contact'] },
+]
+const paperboardSpecs = [
+  {
+    group: 'General',
+    items: [
+      ['Base substrate', 'White or kraft paperboard'],
+      ['Coating', 'Bio-based polymer derived from seaweed'],
+      ['Basis weight', 'Kraft 200–300 gsm, white 250–400 gsm (varies by substrate)'],
+      ['Thickness', 'Kraft 350–400 µm (varies by substrate); white on request'],
+    ],
+  },
+  { group: 'Performance', items: ['Excellent barrier against oils, fats and light moisture', 'Passes minimum KIT 10 on coated surface'] },
+  ...sheetTail,
+]
+const wrapSpecs = [
+  {
+    group: 'General',
+    items: [
+      ['Base substrate', 'White & kraft paper'],
+      ['Coating', 'Bio-based polymer derived from seaweed'],
+      ['Basis weight', '40–200 gsm (varies by substrate)'],
+    ],
+  },
+  { group: 'Performance', items: ['Excellent barrier against oils, fats and light moisture'] },
+  ...sheetTail,
+]
+
+export const seaweedPackaging = {
+  id: 'seaweed-packaging',
   number: '01',
   title: 'Seaweed-Powered Packaging',
   partner: {
@@ -19,14 +79,24 @@ export const zerocircle = {
     relationship: 'Authorized Channel Partner of Zerocircle',
     url: 'https://zerocircle.in/',
   },
-  // First-offering definition, word for word (CONTENT-STRATEGY §1.4). Do not edit.
+  // First-offering definition (CONTENT-STRATEGY §1.4), supplied text with its opening clause "As an Authorized
+  // Channel Partner for Zerocircle," removed, as the partner statement now sits in the footer only (29 Dec 2026).
   definition:
-    'As an Authorized Channel Partner for Zerocircle, we bring 100% plastic-free, PFAS-free, and home-compostable food packaging to international foodservice brands—proving that ocean-safe materials can match the durability of conventional packaging.',
+    'We bring 100% plastic-free, PFAS-free, and home-compostable food packaging to international foodservice brands—proving that ocean-safe materials can match the durability of conventional packaging.',
   summary:
-    'Food boxes, burger boxes, trays, wrap and paperboard coated with Zerocircle’s seaweed-based coating instead of plastic. Every product comes in white and kraft.',
+    'Food boxes, burger boxes, trays, wrap and paperboard coated with a seaweed-based coating instead of plastic. Every product comes in white and kraft.',
   material:
-    'Zerocircle replaces plastic linings with a coating made from seaweed and other natural polymers. Applied to paper and paperboard, it resists oil, grease, moisture and heat, without PFAS, and runs on existing converting lines.',
+    'The manufacturer replaces plastic linings with a coating made from seaweed and other natural polymers. Applied to paper and paperboard, it resists oil, grease, moisture and heat, without PFAS, and runs on existing converting lines.',
   customisation: 'Customisable for your needs',
+  // Highlights strip on the catalogue page (replaced the counts, Sagar 29 Dec 2026). Each line restates a claim the
+  // site already makes with its source: coating and barrier (material, above; catalogue p.4), food contact (the
+  // manufacturer's product pages, see specs), after use (TÜV home compostability and Intertek recyclability, p.4).
+  highlights: [
+    ['Coating', 'Seaweed-based, in place of plastic'],
+    ['Barrier', 'Oil, grease and moisture'],
+    ['Food contact', 'FDA & EU 10/2011'],
+    ['After use', 'Home compostable and recyclable'],
+  ],
   // This catalogue's accent (labels, section lines, card details on its own pages and cards). The house colours
   // (navy, gold, sand) never change per catalogue. `deep` is for small text on ivory/paper (≥ 4.5:1) and `color` for
   // labels on the navy band (≥ 4.5:1); npm run check:data measures both. Sea-glass: seaweed.
@@ -40,7 +110,7 @@ export const zerocircle = {
   download: null, // D4
   productPages: false,
   seo: {
-    title: 'Seaweed-powered food packaging · Zerocircle · Optenza Global',
+    title: 'Seaweed-powered food packaging · Optenza Global',
     description:
       'Plastic-free, PFAS-free, home-compostable food boxes, burger boxes, trays, wrap and paperboard in white and kraft. Enquire with Optenza Global.',
   },
@@ -55,7 +125,7 @@ export const zerocircle = {
       seo: {
         title: 'Coated food boxes, white & kraft · Optenza Global',
         description:
-          'Seaweed-coated paper food boxes for pastries, desserts and meals, in white and kraft and customisable. From the Zerocircle range.',
+          'Seaweed-coated paper food boxes for pastries, desserts and meals, in white and kraft and customisable.',
       },
       products: [
         { id: 'pastrybox-lock', name: 'ZC Nativ PastryBox', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-SL-W', kraft: 'ZC-PB-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
@@ -81,8 +151,9 @@ export const zerocircle = {
       seo: {
         title: 'Coated burger clamshells, white & kraft · Optenza Global',
         description:
-          'Seaweed-coated paper hamburger clamshells in three sizes, white and kraft, for takeaway, delivery and quick service. From the Zerocircle range.',
+          'Seaweed-coated paper hamburger clamshells in three sizes, white and kraft, for takeaway, delivery and quick service.',
       },
+      specs: formedSpecs,
       products: [
         // C1: all three sizes are printed as 9.8 × 9.8 × 7.1 cm; sizes held back until confirmed.
         { id: 'clamshell-s', name: 'ZC Nativ Clamshell', option: 'S', dimensions: null, unitsPerCarton: 500, skus: { white: 'ZC-HBB-S-W', kraft: 'ZC-HBB-S-K' }, finishes: WK, shape: 'clamshell', source: 7, dataFlags: ['C1'] },
@@ -99,8 +170,9 @@ export const zerocircle = {
       seo: {
         title: 'Coated food trays, white & kraft · Optenza Global',
         description:
-          'Seaweed-coated paper trays for snacks, sides and single meals, in white and kraft and customisable. From the Zerocircle range.',
+          'Seaweed-coated paper trays for snacks, sides and single meals, in white and kraft and customisable.',
       },
+      specs: formedSpecs,
       products: [
         { id: 'tray-series-5', name: 'ZC Nativ Tray', option: 'Series 5', dimensions: [8.5, 10.5, 3.5], unitsPerCarton: 8000, skus: { white: 'ZC-A5-W', kraft: 'ZC-A5-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: [] },
         { id: 'tray-series-7', name: 'ZC Nativ Tray', option: 'Series 7', dimensions: [5, 13, 3.5], unitsPerCarton: 4100, skus: { white: 'ZC-A7-W', kraft: 'ZC-A7-K' }, finishes: WK, shape: 'tray', source: 8, dataFlags: [] },
@@ -120,8 +192,9 @@ export const zerocircle = {
       seo: {
         title: 'Coated snack trays with dip compartment · Optenza Global',
         description:
-          'Seaweed-coated paper trays with a built-in space for dips and sauces, in white and kraft. From the Zerocircle range.',
+          'Seaweed-coated paper trays with a built-in space for dips and sauces, in white and kraft.',
       },
+      specs: formedSpecs,
       products: [
         { id: 'tray-plus-series-7', name: 'ZC Nativ Tray+', option: 'Series 7', dimensions: [9.2, 16, 4.8], unitsPerCarton: 2600, skus: { white: 'ZC-A7+1-W', kraft: 'ZC-A7+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
         { id: 'tray-plus-series-9', name: 'ZC Nativ Tray+', option: 'Series 9', dimensions: [10, 19, 4.8], unitsPerCarton: 2500, skus: { white: 'ZC-A9+1-W', kraft: 'ZC-A9+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
@@ -137,8 +210,9 @@ export const zerocircle = {
       seo: {
         title: 'Grease-resistant coated wrapping paper · Optenza Global',
         description:
-          'Seaweed-coated, grease-resistant wrapping paper in rolls and sheets, white and kraft, for wraps and handheld food. From the Zerocircle range.',
+          'Seaweed-coated, grease-resistant wrapping paper in rolls and sheets, white and kraft, for wraps and handheld food.',
       },
+      specs: wrapSpecs,
       products: [
         // C5: the catalogue gives no size, roll width or carton quantity.
         { id: 'wrap-40-rolls', name: 'ZC Nativ Wrap 40', option: 'Rolls', dimensions: null, unitsPerCarton: null, skus: { white: 'ZC-CP-W40-R', kraft: 'ZC-CP-K40-R' }, finishes: WK, shape: 'roll', source: 10, dataFlags: ['C5'] },
@@ -154,8 +228,9 @@ export const zerocircle = {
       seo: {
         title: 'Seaweed-coated paperboard rolls for converters · Optenza Global',
         description:
-          'Oil- and grease-resistant coated paperboard in white and kraft, in rolls up to 108 cm wide, for food packaging converters. From the Zerocircle range.',
+          'Oil- and grease-resistant coated paperboard in white and kraft, in rolls up to 108 cm wide, for food packaging converters.',
       },
+      specs: paperboardSpecs,
       products: [
         // C6: the finish dots on p.11 contradict the codes; the finish here follows the codes (K… / W…).
         // C7: codes not shown. C8: "250–325" has no unit in the catalogue.

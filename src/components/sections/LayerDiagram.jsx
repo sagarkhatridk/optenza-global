@@ -34,7 +34,7 @@ function Marker({ at, n }) {
     <g className="layer-mark">
       <line x1={ax} y1={ay} x2={x - 2.4} y2={y} style={{ stroke: 'var(--color-forest)' }} strokeWidth="0.35" />
       <circle cx={x} cy={y} r="2.4" style={{ fill: 'var(--color-forest)' }} />
-      <text x={x} y={y + 1.05} textAnchor="middle" fontSize="3" fill="#f4f0e6" fontFamily="Hanken Grotesk, sans-serif" fontWeight="600">
+      <text x={x} y={y + 1.05} textAnchor="middle" fontSize="3" fill="#ffffff" fontFamily="Hanken Grotesk, sans-serif" fontWeight="600">
         {n}
       </text>
     </g>

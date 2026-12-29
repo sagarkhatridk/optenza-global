@@ -11,7 +11,7 @@ export const pages = {
     component: 'Home',
     title: 'Optenza Global · Plastic-free, PFAS-free food packaging',
     description:
-      'Optenza Global: Where Optimum Sustainability Meets Natural Potency. Authorized Channel Partner of Zerocircle for seaweed-powered food packaging.',
+      'Optenza Global: Where Optimum Sustainability Meets Natural Potency. Seaweed-powered food packaging for international foodservice brands.',
   },
   catalogues: {
     path: '/catalogues',
@@ -19,7 +19,7 @@ export const pages = {
     nav: 'Catalogues',
     title: 'Catalogues · Optenza Global',
     description:
-      'Browse the material and packaging catalogues Optenza Global supplies, starting with Zerocircle seaweed-powered food packaging.',
+      'Browse the material and packaging catalogues Optenza Global supplies, starting with seaweed-powered food packaging.',
   },
   sustainability: {
     path: '/sustainability',
@@ -43,7 +43,7 @@ export const pages = {
     nav: 'Certifications',
     title: 'Certifications · Optenza Global',
     description:
-      'Third-party certifications for Zerocircle materials: home compostability, plastic-free, food contact, recyclability and FSC, with what each one covers.',
+      'Third-party certifications for the coated materials: home compostability, plastic-free, food contact, recyclability and FSC, with what each one covers.',
   },
   about: {
     path: '/about',
@@ -57,7 +57,7 @@ export const pages = {
     path: '/contact',
     component: 'Contact',
     title: 'Enquire · Optenza Global',
-    description: 'Send an enquiry about seaweed-powered food packaging from the Zerocircle range.',
+    description: 'Send an enquiry about seaweed-powered food packaging.',
   },
   privacy: {
     path: '/privacy',

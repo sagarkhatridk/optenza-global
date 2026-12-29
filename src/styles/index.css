@@ -10,8 +10,10 @@
 */
 @theme {
   --color-*: initial;
-  --color-ivory: #f4f0e6;
-  --color-paper: #fbf9f4;
+  --color-ivory: #ffffff;
+  --color-paper: #ffffff;
+  --color-tide: #e3edf4; /* section band: pale sea */
+  --color-sand: #f2e8d8; /* section band and footer: kraft tint */
   --color-graphite: #121a26; /* navy-black: body text, footer */
   --color-muted: #4b5566;
   --color-forest: #0b2545; /* logo navy: headings, buttons, dark bands */
@@ -67,7 +69,7 @@
 
 @layer base {
   html {
-    background: var(--color-ivory);
+    background: var(--color-paper); /* the lightest surface, so the tide/sand/navy bands stand apart */
     color: var(--color-graphite);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
@@ -330,4 +332,28 @@
 }
 @keyframes fade-in {
   from { opacity: 0; }
+}
+
+/* Section bands ("tide bands", 29 Dec 2026): sections alternate between ivory, pale sea (tide), kraft tint (sand) and
+   navy, so each one reads as its own block. Unlayered on purpose: these must beat the colour utilities they remap.
+   .wave-top gives a band a soft wave along its top edge, in its own colour, rising into the section above.
+   Contrast (measured): muted 6.4:1 on tide, 6.1:1 on sand; seaglass-deep 4.9:1 on tide, 4.7:1 on sand. */
+.band-tide { background-color: var(--color-tide); }
+.band-sand { background-color: var(--color-sand); }
+.band-navy { background-color: var(--color-forest); color: var(--color-ivory); }
+.band-navy :is(h1, h2, h3, h4, .text-graphite, .text-forest) { color: var(--color-ivory); }
+.band-navy .text-muted { color: rgb(244 240 230 / 0.8); }
+.band-navy .text-seaglass-deep { color: var(--color-seaglass); }
+.band-navy .text-kraft-deep { color: var(--color-kraft); }
+.band-navy :is(.border-line, .border-line-strong) { border-color: rgb(244 240 230 / 0.25); }
+.wave-top { position: relative; }
+.wave-top::after {
+  content: '';
+  position: absolute;
+  inset: -31px 0 auto 0;
+  height: 32px;
+  background-color: inherit;
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16C120 4 240 4 360 16S600 28 720 16 960 4 1080 16 1320 28 1440 16V32H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 1440px 32px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16C120 4 240 4 360 16S600 28 720 16 960 4 1080 16 1320 28 1440 16V32H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 1440px 32px;
 }

@@ -5,3 +5,13 @@ import manifest from '../assets/images/manifest.json'
 
 export const image = (name) => manifest[name] ?? null
 export const categoryImage = (category) => image(`cat-${category.id}`)
+
+// Gallery photos for a category: every manifest entry named `gal-<category id>-NN`, in name order.
+export const categoryGallery = (category) =>
+  Object.keys(manifest)
+    .filter((n) => new RegExp(`^gal-${category.id}-\\d+$`).test(n)) // exact id: 'coated-trays' must not match 'coated-trays-plus'
+    .sort()
+    .map((n) => manifest[n])
+
+// The photo behind a category's technical specifications: `spec-<category id>`.
+export const specImage = (category) => image(`spec-${category.id}`)

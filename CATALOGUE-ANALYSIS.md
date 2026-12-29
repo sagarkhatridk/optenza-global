@@ -193,6 +193,8 @@ Zerocircle's products page also marks the **Clamshell**, **Snack n Dip** (= Tray
 
 **Recommendation:** these figures are better buyer information than anything in the catalogue, but they come from a different source and were published for one product. **Don't put them on the site until Zerocircle or Optenza confirm they apply to the catalogue range.** Once confirmed, they belong in a "Material specifications" block on each category page.
 
+**Update 29 Dec 2026:** the manufacturer now publishes a specification list on each product page (trays, Snack n Dip, clamshell, paperboard white and kraft, low-GSM paper), so the one-product concern no longer applies. At Sagar's request these lists are shown on the category pages as "as stated by the manufacturer" (data: `specs` in the catalogue file). Food boxes have no product page and show none. "SUPD exempt" is still left out.
+
 ---
 
 ## 8. Images in the catalogue

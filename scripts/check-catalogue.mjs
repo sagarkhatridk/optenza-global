@@ -12,7 +12,7 @@ const err = (where, msg) => errors.push(`${where}: ${msg}`)
 const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
   .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0)
 const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) }
-const HOUSE = { ivory: '#f4f0e6', paper: '#fbf9f4', band: '#0b2545' }
+const HOUSE = { ivory: '#ffffff', paper: '#ffffff', band: '#0b2545' }
 
 for (const c of catalogues) {
   const ids = new Set()

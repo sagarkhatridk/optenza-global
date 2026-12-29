@@ -24,9 +24,7 @@ import NameIdeals from '../components/sections/NameIdeals'
 // line (see COPY-REGISTER.md). Supplied texts come from data/brand.js; counts and finishes are computed.
 const catalogue = catalogues[0]
 const stats = catalogueStats(catalogue)
-const cover = image(catalogue.images?.cover)
-const coverSmall = image(`${catalogue.images?.cover}-wide`) // 4:3 crop of the cover for phones (layout is 4:3 there)
-const polymer = image('zc-polymer-pour') // Zerocircle website (Sagar, 23 Dec); see CREDITS.md
+const polymer = image('zc-polymer-pour') // manufacturer's website photo (Sagar, 23 Dec); see CREDITS.md
 const everyCategoryInBothFinishes = catalogue.categories.every((cat) => {
   const f = new Set(cat.products.flatMap((p) => p.finishes))
   return f.has('white') && f.has('kraft')
@@ -56,7 +54,8 @@ export default function Home() {
         className="relative isolate -mt-18 overflow-hidden pt-18 bg-[linear-gradient(160deg,var(--hero-a)_0%,var(--hero-b)_55%,var(--hero-c)_100%)]"
       >
         <WaterCaustics className="absolute inset-0 -z-10 h-full w-full" />
-        <Container className="grid gap-10 pt-14 pb-16 md:grid-cols-12 md:items-center md:pt-20 md:pb-24">
+        <Container className="grid gap-10 pt-14 pb-48 md:min-h-[min(88vh,54rem)] md:grid-cols-12 md:items-center md:pt-20 md:pb-24">
+          {/* No photo here: the underwater scene is the visual (cut-out product photos were tried 29 Dec and looked pasted on). */}
           <div className="md:col-span-7">
             <Label tone="forest" className="mb-6">Optenza Global · Export house · India</Label>
             <h1 id="hero-title" tabIndex={-1} data-route-focus className="text-display-xl">
@@ -76,33 +75,17 @@ export default function Home() {
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button to={cataloguePath(catalogue)} arrow>
-                Explore Catalogue {catalogue.number}
+                Explore seaweed packaging
               </Button>
               <Button to={pages.contact.path} variant="secondary">
                 Send an enquiry
               </Button>
             </div>
           </div>
-          {cover ? (
-            <figure className="md:col-span-5">
-              <Picture
-                image={cover}
-                small={coverSmall}
-                smallSizes="calc(100vw - 2.5rem)"
-                priority
-                sizes="(min-width: 768px) 36rem, 92vw"
-                className="hero-media block overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(30,58,47,0.45)]"
-                imgClassName="aspect-[4/3] w-full object-cover md:aspect-[4/5]"
-              />
-              <figcaption className="mt-3 text-xs text-graphite/70">
-                {catalogue.partner.name} coated tray, from Catalogue {catalogue.number}
-              </figcaption>
-            </figure>
-          ) : null}
         </Container>
       </section>
 
-      {/* 2. Partner band */}
+      {/* 2. Partner band (removed 29 Dec, restored the same day at Sagar's request) */}
       <section aria-labelledby="partner-title" className="on-dark bg-forest text-ivory">
         <Container className="grid gap-6 py-12 md:grid-cols-12 md:items-center md:py-16">
           <h2 id="partner-title" className="font-display text-display-m text-ivory md:col-span-6">
@@ -133,7 +116,7 @@ export default function Home() {
       </Container>
 
       {/* 4. The problem */}
-      <section data-rule aria-labelledby="problem-title" className="border-t border-line bg-paper">
+      <section aria-labelledby="problem-title" className="band-tide wave-top">
         <Container className="py-20 md:py-28">
           <SectionHead id="problem-title" label="The problem" title="The plastic you don't see.">
             <p className="mt-6 text-lead text-muted">
@@ -164,7 +147,6 @@ export default function Home() {
           {polymer ? (
             <figure data-parallax className="mt-10">
               <Picture image={polymer} sizes="(min-width: 768px) 36rem, 92vw" className="block overflow-hidden rounded-lg" imgClassName="aspect-[16/9] w-full object-cover" />
-              <figcaption className="mt-3 text-xs text-muted">Photo: {catalogue.partner.name}</figcaption>
             </figure>
           ) : null}
         </div>
@@ -187,11 +169,11 @@ export default function Home() {
       </Container>
 
       {/* 6. Catalogue 01 */}
-      <section data-rule aria-labelledby="catalogue-title" className="border-t border-line bg-paper">
+      <section aria-labelledby="catalogue-title" className="band-sand wave-top">
         <Container className="py-20 md:py-28">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <SectionHead id="catalogue-title" label={`Catalogue ${catalogue.number} · ${catalogue.partner.name}`} title={catalogue.title}>
+              <SectionHead id="catalogue-title" label={`Catalogue ${catalogue.number}`} title={catalogue.title}>
                 <p className="mt-6 text-lead text-muted">{catalogue.definition}</p>
               </SectionHead>
             </div>
@@ -268,12 +250,12 @@ export default function Home() {
       </Container>
 
       {/* 8. Certifications */}
-      <section data-rule aria-labelledby="certs-title" className="border-t border-line bg-paper">
+      <section aria-labelledby="certs-title" className="band-tide wave-top">
         <Container className="grid gap-10 py-20 md:grid-cols-12 md:py-28">
           <div className="md:col-span-4">
             <SectionHead id="certs-title" label="Certifications" title="Claims you can check.">
               <p className="mt-6 text-muted">
-                Zerocircle&rsquo;s materials carry third-party certifications. Each one covers a specific material or
+                The materials in this range carry third-party certifications. Each one covers a specific material or
                 product, and we show you which.
               </p>
             </SectionHead>
@@ -288,11 +270,11 @@ export default function Home() {
       </section>
 
       {/* 9. Why Optenza */}
-      <Container as="section" aria-labelledby="why-title" className="py-20 md:py-28">
+      <section aria-labelledby="why-title" className="on-dark band-navy wave-top">
+      <Container className="py-20 md:py-28">
         <SectionHead id="why-title" label="Why Optenza" title="Why source through Optenza Global." />
-        <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-8 md:grid-cols-3">
           {[
-            ['An authorized channel', `Optenza Global is an ${site.partnerStatement}.`],
             ['One point of contact', 'For questions on the range, finishes and customisation.'],
             everyCategoryInBothFinishes
               ? ['White and kraft', `All ${stats.categories} categories in the catalogue come in both finishes.`]
@@ -309,9 +291,10 @@ export default function Home() {
             ))}
         </ol>
       </Container>
+      </section>
 
       {/* 10. Rooted in India */}
-      <section data-rule aria-labelledby="india-title" className="border-t border-line">
+      <section aria-labelledby="india-title" className="band-sand wave-top">
         <Container className="grid gap-8 py-20 md:grid-cols-12 md:py-28">
           <div className="md:col-span-5">
             <Label>Global trade</Label>

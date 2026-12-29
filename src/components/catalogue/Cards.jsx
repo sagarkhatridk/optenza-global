@@ -63,7 +63,7 @@ export function CatalogueCard({ catalogue }) {
     >
       <div className="p-6 md:col-span-7 md:p-10">
         <Label>
-          Catalogue {catalogue.number} · {catalogue.partner.name}
+          Catalogue {catalogue.number}
         </Label>
         <h2 className="mt-4 text-display-m">{catalogue.title}</h2>
         <p className="mt-4 max-w-prose text-muted">{catalogue.summary}</p>

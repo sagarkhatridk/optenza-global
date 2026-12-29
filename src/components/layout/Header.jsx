@@ -51,7 +51,7 @@ export default function Header() {
       data-overlay={pathname === '/' || undefined}
       data-scrolled={scrolled || undefined}
       data-hidden={hidden || undefined}
-      className="site-header sticky top-0 z-40 border-b border-line bg-ivory/95 supports-[backdrop-filter]:bg-ivory/85 supports-[backdrop-filter]:backdrop-blur-md">
+      className="site-header sticky top-0 z-40 border-b border-line bg-paper/95 supports-[backdrop-filter]:bg-paper/85 supports-[backdrop-filter]:backdrop-blur-md">
       <div className="page-x mx-auto flex h-18 max-w-page items-center justify-between gap-6">
         <Link to="/" className="shrink-0 rounded-sm">
           <Wordmark />

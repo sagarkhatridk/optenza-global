@@ -11,7 +11,7 @@ const LAYERS = [
   { token: 'wave-haze', alpha: 0.32, amp: 0.13, len: 520, speed: 0.42, offset: 0.12, phase: 1.3 }, // haze, back
   { token: 'wave-mid', alpha: 0.65, amp: 0.105, len: 330, speed: -0.6, offset: 0.26, phase: 4.1 },
   { token: 'forest', alpha: 0.88, amp: 0.09, len: 260, speed: 0.75, offset: 0.36, phase: 2.2 }, // band colour
-  { token: 'graphite', alpha: 1, amp: 0.08, len: 300, speed: 0.95, offset: 0.46, phase: 0 }, // front = footer colour
+  { token: 'sand', alpha: 1, amp: 0.08, len: 300, speed: 0.95, offset: 0.46, phase: 0 }, // front = footer colour (sand shore)
 ]
 // Colours come from the palette in index.css (--color-<token>), so a palette change needs no edit here.
 const tokenRgba = (token, alpha) => {
