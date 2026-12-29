@@ -2,7 +2,7 @@
   "cat-coated-food-boxes": {
     "width": 1080,
     "height": 1080,
-    "alt": "Kraft Zerocircle food boxes holding pastries",
+    "alt": "Kraft coated food boxes holding pastries",
     "sources": {
       "avif": [
         {
@@ -147,7 +147,7 @@
   "cat-coated-trays": {
     "width": 1386,
     "height": 2076,
-    "alt": "White coated trays holding tacos",
+    "alt": "A white coated tray holding a grain bowl, with a kraft tray beside it",
     "sources": {
       "avif": [
         {
@@ -297,10 +297,1540 @@
       ]
     }
   },
+  "gal-coated-paperboards-01": {
+    "width": 1600,
+    "height": 934,
+    "alt": "Kraft coated paperboard sheets fanned out on a pale surface",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-01-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-01-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-01-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-01-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-01-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-01-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-01-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-01-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-01-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-01-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-paperboards-02": {
+    "width": 1600,
+    "height": 933,
+    "alt": "White coated paperboard sheets overlapping under leaf shadows",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-02-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-02-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-02-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-02-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-02-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-02-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-02-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-02-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-02-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-02-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-paperboards-03": {
+    "width": 1600,
+    "height": 934,
+    "alt": "A kraft paperboard sheet folded into a tent beside a flat sheet",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-03-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-03-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-03-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-03-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-03-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-03-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-03-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-03-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-03-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-03-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-paperboards-04": {
+    "width": 1600,
+    "height": 835,
+    "alt": "A hand fanning white coated paperboard sheets against a green backdrop",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-04-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-04-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-04-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-04-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-04-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-04-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-04-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-04-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-04-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-04-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-paperboards-05": {
+    "width": 1600,
+    "height": 934,
+    "alt": "Overlapping white coated paperboard sheets on a green backdrop",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-05-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-05-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-05-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-05-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-05-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-paperboards-05-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-paperboards-05-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-paperboards-05-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-paperboards-05-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-paperboards-05-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-01": {
+    "width": 1600,
+    "height": 934,
+    "alt": "A white coated tray printed 'coated with seaweed', filled with roasted vegetables and red quinoa",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-01-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-01-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-01-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-01-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-01-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-01-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-01-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-01-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-01-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-01-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-02": {
+    "width": 1600,
+    "height": 933,
+    "alt": "A kraft coated tray filled with roasted vegetables and red quinoa, on a pale table",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-02-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-02-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-02-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-02-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-02-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-02-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-02-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-02-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-02-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-02-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-03": {
+    "width": 1600,
+    "height": 835,
+    "alt": "A hand taking a crinkle-cut fry from a white coated tray marked 'Plastic-Free'",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-03-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-03-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-03-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-03-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-03-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-03-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-03-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-03-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-03-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-03-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-04": {
+    "width": 1600,
+    "height": 934,
+    "alt": "An empty kraft coated tray resting on dark rocks outdoors",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-04-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-04-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-04-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-04-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-04-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-04-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-04-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-04-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-04-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-04-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-05": {
+    "width": 1600,
+    "height": 934,
+    "alt": "Two empty kraft coated trays, one long and one square, on a tree stump",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-05-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-05-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-05-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-05-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-05-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-05-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-05-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-05-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-05-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-05-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-plus-01": {
+    "width": 1600,
+    "height": 1068,
+    "alt": "A kraft tray with a dip compartment holding dumplings with red chutney",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-01-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-01-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-01-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-01-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-01-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-01-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-01-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-01-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-01-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-01-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-plus-02": {
+    "width": 1600,
+    "height": 934,
+    "alt": "A white and a kraft tray with dip compartments stacked on a wooden ledge outdoors",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-02-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-02-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-02-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-02-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-02-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-02-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-02-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-02-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-02-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-02-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-plus-03": {
+    "width": 1600,
+    "height": 934,
+    "alt": "An empty white tray with a dip compartment, printed 'coated with seaweed', on a green backdrop",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-03-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-03-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-03-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-03-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-03-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-03-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-03-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-03-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-03-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-03-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-plus-04": {
+    "width": 1600,
+    "height": 835,
+    "alt": "A hand balancing an empty kraft tray with a dip compartment",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-04-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-04-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-04-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-04-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-04-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-04-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-04-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-04-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-04-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-04-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-trays-plus-05": {
+    "width": 1600,
+    "height": 933,
+    "alt": "An empty kraft tray with a dip compartment in low light",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-05-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-05-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-05-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-05-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-05-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-trays-plus-05-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-trays-plus-05-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-trays-plus-05-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-trays-plus-05-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-trays-plus-05-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-wrap-01": {
+    "width": 1600,
+    "height": 933,
+    "alt": "White and kraft coated wrap sheets, some rolled, on a warm backdrop",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-01-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-01-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-01-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-01-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-01-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-01-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-01-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-01-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-01-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-01-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-wrap-02": {
+    "width": 1600,
+    "height": 934,
+    "alt": "Stacked white and kraft coated wrap sheets, close up",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-02-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-02-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-02-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-02-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-02-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-02-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-02-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-02-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-02-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-02-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-wrap-03": {
+    "width": 1600,
+    "height": 934,
+    "alt": "White coated wrap sheets laid on soil outdoors",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-03-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-03-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-03-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-03-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-03-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-03-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-03-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-03-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-03-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-03-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-wrap-04": {
+    "width": 1600,
+    "height": 835,
+    "alt": "Kraft and white coated wrap sheets fanned on a green backdrop",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-04-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-04-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-04-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-04-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-04-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-wrap-04-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-wrap-04-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-wrap-04-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-wrap-04-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-wrap-04-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-hamburger-boxes-01": {
+    "width": 1600,
+    "height": 934,
+    "alt": "An open kraft clamshell holding a burger",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-01-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-01-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-01-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-01-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-01-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-01-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-01-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-01-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-01-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-01-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-hamburger-boxes-02": {
+    "width": 1600,
+    "height": 934,
+    "alt": "A kraft clamshell open around a burger, seen from above",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-02-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-02-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-02-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-02-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-02-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-02-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-02-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-02-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-02-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-02-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-hamburger-boxes-03": {
+    "width": 1600,
+    "height": 934,
+    "alt": "An open white clamshell marked 'Plastic-Free'",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-03-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-03-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-03-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-03-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-03-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-03-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-03-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-03-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-03-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-03-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-hamburger-boxes-04": {
+    "width": 1600,
+    "height": 934,
+    "alt": "A closed kraft clamshell on a pale surface",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-04-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-04-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-04-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-04-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-04-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-04-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-04-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-04-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-04-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-04-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-hamburger-boxes-05": {
+    "width": 1600,
+    "height": 934,
+    "alt": "A half-open kraft clamshell resting on blue rocks",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-05-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-05-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-05-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-05-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-05-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-05-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-05-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-05-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-05-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-05-1600.webp"
+        }
+      ]
+    }
+  },
+  "gal-hamburger-boxes-06": {
+    "width": 1600,
+    "height": 934,
+    "alt": "A white clamshell printed 'coated with seaweed' on leafy ground",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-06-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-06-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-06-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-06-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-06-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-hamburger-boxes-06-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-hamburger-boxes-06-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-hamburger-boxes-06-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-hamburger-boxes-06-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-hamburger-boxes-06-1600.webp"
+        }
+      ]
+    }
+  },
+  "spec-coated-paperboards": {
+    "width": 1600,
+    "height": 933,
+    "alt": "Drops of liquid beading on kraft coated paperboard",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "spec-coated-paperboards-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-paperboards-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-paperboards-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-paperboards-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-paperboards-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "spec-coated-paperboards-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-paperboards-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-paperboards-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-paperboards-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-paperboards-1600.webp"
+        }
+      ]
+    }
+  },
+  "spec-coated-trays-plus": {
+    "width": 1600,
+    "height": 934,
+    "alt": "An empty kraft tray with a dip compartment on a pale backdrop",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "spec-coated-trays-plus-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-trays-plus-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-trays-plus-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-trays-plus-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-trays-plus-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "spec-coated-trays-plus-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-trays-plus-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-trays-plus-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-trays-plus-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-trays-plus-1600.webp"
+        }
+      ]
+    }
+  },
+  "spec-coated-trays": {
+    "width": 1600,
+    "height": 933,
+    "alt": "An empty white coated tray marked 'Plastic-Free'",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "spec-coated-trays-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-trays-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-trays-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-trays-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-trays-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "spec-coated-trays-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-trays-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-trays-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-trays-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-trays-1600.webp"
+        }
+      ]
+    }
+  },
+  "spec-coated-wrap": {
+    "width": 1600,
+    "height": 966,
+    "alt": "A micrometer measuring the thickness of a kraft coated wrap sheet",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "spec-coated-wrap-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-wrap-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-wrap-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-wrap-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-wrap-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "spec-coated-wrap-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "spec-coated-wrap-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "spec-coated-wrap-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "spec-coated-wrap-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "spec-coated-wrap-1600.webp"
+        }
+      ]
+    }
+  },
+  "spec-hamburger-boxes": {
+    "width": 1600,
+    "height": 966,
+    "alt": "An empty kraft clamshell, open, on a pale backdrop",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "spec-hamburger-boxes-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "spec-hamburger-boxes-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "spec-hamburger-boxes-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "spec-hamburger-boxes-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "spec-hamburger-boxes-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "spec-hamburger-boxes-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "spec-hamburger-boxes-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "spec-hamburger-boxes-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "spec-hamburger-boxes-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "spec-hamburger-boxes-1600.webp"
+        }
+      ]
+    }
+  },
   "zc-box-stack": {
     "width": 1600,
     "height": 1020,
-    "alt": "White and kraft Zerocircle takeaway boxes stacked against a tree trunk outdoors",
+    "alt": "White and kraft coated takeaway boxes stacked against a tree trunk outdoors",
     "sources": {
       "avif": [
         {
@@ -402,7 +1932,7 @@
   "zc-cover-wide": {
     "width": 1315,
     "height": 986,
-    "alt": "A kraft Zerocircle tray filled with red and green berries, resting on a log outdoors",
+    "alt": "A kraft coated tray filled with red and green berries, resting on a log outdoors",
     "sources": {
       "avif": [
         {
@@ -453,7 +1983,7 @@
   "zc-cover": {
     "width": 1315,
     "height": 1754,
-    "alt": "A kraft Zerocircle tray filled with red and green berries, resting on a log outdoors",
+    "alt": "A kraft coated tray filled with red and green berries, resting on a log outdoors",
     "sources": {
       "avif": [
         {
