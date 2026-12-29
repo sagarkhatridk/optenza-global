@@ -37,7 +37,7 @@ export default function Category({ catalogueId, categoryId }) {
         <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:items-center">
           <div className="md:col-span-7">
             <Label>
-              Catalogue {c.number} · {String(index + 1).padStart(2, '0')} of {String(c.categories.length).padStart(2, '0')}
+              Catalogue {c.number}
             </Label>
             <h1 tabIndex={-1} data-route-focus className="mt-5 text-display-l">
               {cat.name}

@@ -26,13 +26,13 @@ const photo = (name) => {
 }
 
 const STATIC = {
-  '/': { eyebrow: 'Export house · India', heading: site.promise, image: 'zc-cover' },
-  '/catalogues': { eyebrow: 'Catalogues', heading: 'Materials and packaging made by nature', image: 'zc-cover' },
+  '/': { eyebrow: 'Export house · India', heading: site.promise, image: 'cover-seaweed-packaging' },
+  '/catalogues': { eyebrow: 'Catalogues', heading: 'Materials and packaging made by nature', image: 'cover-seaweed-packaging' },
   '/sustainability': { eyebrow: 'Sustainability', heading: 'Seaweed coating and PFAS-free packaging', image: 'zc-seaweed-polymer' },
   '/applications': { eyebrow: 'Applications', heading: 'Packaging by application', image: 'zc-box-stack' },
   '/certifications': { eyebrow: 'Certifications', heading: 'What each certification covers', image: 'zc-coating-brush' },
   '/about': { eyebrow: 'About', heading: 'An export house rooted in India', image: 'zc-polymer-pour' },
-  '/contact': { eyebrow: 'Enquire', heading: 'Tell us what you pack', image: 'zc-cover' },
+  '/contact': { eyebrow: 'Enquire', heading: 'Tell us what you pack', image: 'cover-seaweed-packaging' },
   '/privacy': { eyebrow: 'Privacy', heading: 'How this website handles your information', image: null },
 }
 

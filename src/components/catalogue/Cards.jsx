@@ -2,11 +2,9 @@ import { Link } from 'react-router'
 import ProductDrawing from './ProductDrawing'
 import Picture from '../ui/Picture'
 import Icon from '../ui/Icon'
-import { Label } from '../ui/primitives'
-import { accentStyle, cataloguePath, categoryPath, catalogueStats } from '../../data/catalogues/index.js'
+import { accentStyle, cataloguePath, categoryPath } from '../../data/catalogues/index.js'
 import { image, categoryImage } from '../../lib/images'
 
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
 /** Category tile: the category photo (or our drawing if there is none), name, lead, computed product count. */
 export function CategoryCard({ catalogue, category, index }) {
@@ -39,7 +37,6 @@ export function CategoryCard({ catalogue, category, index }) {
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="text-display-s">{category.name}</h3>
-          <span className="shrink-0 text-sm text-muted">{plural(category.products.length, 'product', 'products')}</span>
         </div>
         <p className="mt-2 flex-1 text-muted">{category.lead}</p>
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-forest">
@@ -53,7 +50,6 @@ export function CategoryCard({ catalogue, category, index }) {
 
 /** Catalogue entry on /catalogues. */
 export function CatalogueCard({ catalogue }) {
-  const stats = catalogueStats(catalogue)
   const cover = image(catalogue.images?.cover)
   return (
     <Link
@@ -62,15 +58,8 @@ export function CatalogueCard({ catalogue }) {
       className="group grid overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-200 ease-soft hover:border-forest md:grid-cols-12"
     >
       <div className="p-6 md:col-span-7 md:p-10">
-        <Label>
-          Catalogue {catalogue.number}
-        </Label>
-        <h2 className="mt-4 text-display-m">{catalogue.title}</h2>
+        <h2 className="text-display-m">{catalogue.title}</h2>
         <p className="mt-4 max-w-prose text-muted">{catalogue.summary}</p>
-        <p className="mt-6 text-sm text-graphite">
-          {plural(stats.categories, 'category', 'categories')} · {plural(stats.products, 'product', 'products')} · White
-          &amp; kraft
-        </p>
         <span className="mt-8 inline-flex items-center gap-2 font-medium text-forest">
           Browse the catalogue
           <Icon name="arrowRight" size={18} className="transition-transform duration-200 ease-soft group-hover:translate-x-1" />
@@ -86,9 +75,6 @@ export function CatalogueCard({ catalogue }) {
             imgClassName="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
           />
         ) : null}
-        <span className="absolute right-6 bottom-4 font-display text-[6rem] leading-none text-paper/90 drop-shadow md:text-[8rem]">
-          {catalogue.number}
-        </span>
       </div>
     </Link>
   )

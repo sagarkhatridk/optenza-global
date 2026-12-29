@@ -103,7 +103,7 @@ export const seaweedPackaging = {
   accent: { color: '#8db3a8', deep: '#2f5e57' },
   // Photos from the catalogue PDF, used as Optenza is an authorised partner (Sagar, 23 Dec 2026; CREDITS.md).
   // Names refer to src/assets/images/manifest.json. Category photos are found by convention: cat-<category id>.
-  images: { cover: 'zc-cover', material: 'zc-coating-brush' },
+  images: { cover: 'cover-seaweed-packaging', material: 'zc-coating-brush' },
   // Material-level claims from catalogue p.4. Shown on the catalogue page with their scope; not on category
   // pages, because the catalogue does not say which products each one covers (CATALOGUE-ANALYSIS §5, D9).
   certifications: ['tuv-home', 'wur-plastic-free', 'intertek-food', 'intertek-recycle', 'fsc'],

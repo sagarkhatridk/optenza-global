@@ -294,9 +294,10 @@
   transform: translateY(-100%);
 }
 .site-header[data-overlay]:not([data-scrolled]) {
-  background-color: transparent;
+  /* Over the hero film: a frosted white strip, so the links stay readable on its darker frames. */
+  background-color: rgb(255 255 255 / 0.78);
   border-color: transparent;
-  backdrop-filter: none;
+  backdrop-filter: blur(14px);
 }
 
 @keyframes hero-word {

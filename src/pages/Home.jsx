@@ -5,7 +5,7 @@ import { pages } from '../data/pages'
 import { nameIdeals, belief, rootedInIndia } from '../data/brand'
 import RegulationList from '../components/sections/RegulationList'
 import { applications } from '../data/applications'
-import { catalogues, cataloguePath, categoryPath, catalogueStats } from '../data/catalogues/index.js'
+import { catalogues, cataloguePath, categoryPath } from '../data/catalogues/index.js'
 import Button from '../components/ui/Button'
 import Icon from '../components/ui/Icon'
 import { Container, Label, Chip } from '../components/ui/primitives'
@@ -15,7 +15,7 @@ import CertificationList from '../components/sections/CertificationList'
 import EnquiryCta from '../components/sections/EnquiryCta'
 import { enquiryHref } from '../lib/format'
 import LayerDiagram from '../components/sections/LayerDiagram'
-import WaterCaustics from '../components/effects/WaterCaustics'
+import HeroVideo from '../components/effects/HeroVideo'
 import Picture from '../components/ui/Picture'
 import { image, categoryImage } from '../lib/images'
 import NameIdeals from '../components/sections/NameIdeals'
@@ -23,12 +23,7 @@ import NameIdeals from '../components/sections/NameIdeals'
 // Home scroll story (WEBSITE-BLUEPRINT §6.1). Copy: CONTENT-STRATEGY §4 drafts, pending Sagar's approval line by
 // line (see COPY-REGISTER.md). Supplied texts come from data/brand.js; counts and finishes are computed.
 const catalogue = catalogues[0]
-const stats = catalogueStats(catalogue)
 const polymer = image('zc-polymer-pour') // manufacturer's website photo (Sagar, 23 Dec); see CREDITS.md
-const everyCategoryInBothFinishes = catalogue.categories.every((cat) => {
-  const f = new Set(cat.products.flatMap((p) => p.finishes))
-  return f.has('white') && f.has('kraft')
-})
 
 // From the catalogue's material description (catalogue.material).
 const properties = ['Oil & grease resistance', 'Moisture resistance', 'Heat resistance', 'PFAS-free']
@@ -48,14 +43,16 @@ function SectionHead({ id, label, title, children, tone }) {
 export default function Home() {
   return (
     <>
-      {/* 1. Hero: our water-light shader behind the content; the CSS gradient is the no-WebGL/no-JS fallback. */}
+      {/* 1. Hero: a looping film behind the content (poster frame without JS or with reduced motion); the CSS gradient shows until it loads. */}
       <section
         aria-labelledby="hero-title"
         className="relative isolate -mt-18 overflow-hidden pt-18 bg-[linear-gradient(160deg,var(--hero-a)_0%,var(--hero-b)_55%,var(--hero-c)_100%)]"
       >
-        <WaterCaustics className="absolute inset-0 -z-10 h-full w-full" />
+        <HeroVideo className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        {/* White wash behind the text so it reads over every frame of the film (top on phones, left on larger screens). */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.93)_0%,rgba(255,255,255,0.88)_58%,rgba(255,255,255,0)_86%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.88)_40%,rgba(255,255,255,0.25)_62%,rgba(255,255,255,0)_74%)]" />
         <Container className="grid gap-10 pt-14 pb-48 md:min-h-[min(88vh,54rem)] md:grid-cols-12 md:items-center md:pt-20 md:pb-24">
-          {/* No photo here: the underwater scene is the visual (cut-out product photos were tried 29 Dec and looked pasted on). */}
+          {/* No photo card: the film is the visual (cut-out product photos were tried 29 Dec and looked pasted on). */}
           <div className="md:col-span-7">
             <Label tone="forest" className="mb-6">Optenza Global · Export house · India</Label>
             <h1 id="hero-title" tabIndex={-1} data-route-focus className="text-display-xl">
@@ -177,9 +174,6 @@ export default function Home() {
                 <p className="mt-6 text-lead text-muted">{catalogue.definition}</p>
               </SectionHead>
             </div>
-            <p className="text-muted md:col-span-5 md:text-right">
-              {stats.categories} categories · {stats.products} products · White &amp; kraft
-            </p>
           </div>
           {/* Phones: compact rows, so six full cards don't add ~3,000px to the page. Larger screens: the cards. */}
           <ul className="mt-10 divide-y divide-line border-y border-line sm:hidden">
@@ -193,9 +187,6 @@ export default function Home() {
                   )}
                   <span className="flex-1">
                     <span className="block font-display text-xl text-forest">{cat.name}</span>
-                    <span className="text-sm text-muted">
-                      {cat.products.length} {cat.products.length === 1 ? 'product' : 'products'}
-                    </span>
                   </span>
                   <Icon name="arrowRight" size={18} className="text-forest" />
                 </Link>
@@ -273,12 +264,9 @@ export default function Home() {
       <section aria-labelledby="why-title" className="on-dark band-navy wave-top">
       <Container className="py-20 md:py-28">
         <SectionHead id="why-title" label="Why Optenza" title="Why source through Optenza Global." />
-        <ol className="mt-12 grid gap-8 md:grid-cols-3">
+        <ol className="mt-12 grid gap-8 md:grid-cols-2">
           {[
             ['One point of contact', 'For questions on the range, finishes and customisation.'],
-            everyCategoryInBothFinishes
-              ? ['White and kraft', `All ${stats.categories} categories in the catalogue come in both finishes.`]
-              : null,
             ['Customisable', `${catalogue.customisation}, as the catalogue puts it. Tell us what you need.`],
           ]
             .filter(Boolean)

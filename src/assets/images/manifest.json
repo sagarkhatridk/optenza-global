@@ -297,6 +297,57 @@
       ]
     }
   },
+  "cover-seaweed-packaging": {
+    "width": 1600,
+    "height": 1600,
+    "alt": "A kraft takeaway box, a white tray and a kraft burger box on pale stone by the sea, with seaweed fronds",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "cover-seaweed-packaging-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "cover-seaweed-packaging-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "cover-seaweed-packaging-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "cover-seaweed-packaging-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "cover-seaweed-packaging-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "cover-seaweed-packaging-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "cover-seaweed-packaging-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "cover-seaweed-packaging-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "cover-seaweed-packaging-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "cover-seaweed-packaging-1600.webp"
+        }
+      ]
+    }
+  },
   "gal-coated-paperboards-01": {
     "width": 1600,
     "height": 934,

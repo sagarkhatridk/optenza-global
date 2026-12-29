@@ -74,7 +74,6 @@ export default function Applications() {
                           <Link to={categoryPath(catalogue, cat)} className="group flex items-center justify-between gap-4 py-3">
                             <span className="font-display text-xl text-forest">{cat.name}</span>
                             <span className="flex items-center gap-2 text-sm text-muted">
-                              {cat.products.length} {cat.products.length === 1 ? 'product' : 'products'}
                               <Icon name="arrowRight" size={16} className="text-forest transition-transform duration-200 group-hover:translate-x-1" />
                             </span>
                           </Link>
