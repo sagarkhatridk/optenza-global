@@ -17,7 +17,7 @@ export const pages = {
     path: '/catalogues',
     component: 'CataloguesIndex',
     nav: 'Catalogues',
-    title: 'Catalogues · Optenza Global',
+    title: 'Sustainable packaging catalogues · Optenza Global',
     description:
       'Browse the material and packaging catalogues Optenza Global supplies, starting with seaweed-powered food packaging.',
   },
@@ -41,7 +41,7 @@ export const pages = {
     path: '/certifications',
     component: 'Certifications',
     nav: 'Certifications',
-    title: 'Certifications · Optenza Global',
+    title: 'Packaging certifications explained · Optenza Global',
     description:
       'Third-party certifications for the coated materials: home compostability, plastic-free, food contact, recyclability and FSC, with what each one covers.',
   },
@@ -56,8 +56,9 @@ export const pages = {
   contact: {
     path: '/contact',
     component: 'Contact',
-    title: 'Enquire · Optenza Global',
-    description: 'Send an enquiry about seaweed-powered food packaging.',
+    title: 'Enquire about seaweed-coated packaging · Optenza Global',
+    description:
+      'Send Optenza Global an enquiry about seaweed-powered food packaging: the products you need, your quantities and where they ship to.',
   },
   privacy: {
     path: '/privacy',

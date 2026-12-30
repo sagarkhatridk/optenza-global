@@ -4,7 +4,8 @@
 import { site } from '../data/site.js'
 import { getCatalogue, getCategory, catalogueBase, cataloguePath, categoryPath } from '../data/catalogues/index.js'
 
-const abs = (p) => site.url + (p === '/' ? '/' : p)
+// Trailing slash: GitHub Pages serves /about/ and 301-redirects /about, so absolute URLs use the final form.
+const abs = (p) => site.url + (p === '/' ? '/' : p.replace(/\/?$/, '/'))
 const orgId = `${site.url}/#organization`
 
 function organization() {

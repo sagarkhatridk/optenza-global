@@ -13,9 +13,9 @@ Product and material photos are **Zerocircle's**: most from its *Product Catalog
 
 | File (`public/images/`) | Source | Shows | Used on |
 |---|---|---|---|
-| `zc-cover-*` | p.1 (cover) | Kraft tray with berries, outdoors | Home hero, catalogue card |
+| `zc-cover-*` | p.1 (cover) | Kraft tray with berries, outdoors | No longer used (retired 30 Dec 2026; source in `assets-src/images/retired/`) |
 | `public/og/*.jpg` | the photos above | Share images we composed (our layout and text beside one of the photos above, no credit line since 29 Dec 2026) | Link previews |
-| `zc-cover-wide-*` | p.1 (cover), 4:3 centre crop | Same photo, cropped by us for phones | Home hero on phones |
+| `zc-cover-wide-*` | p.1 (cover), 4:3 centre crop | Same photo, cropped by us for phones | No longer used (retired 30 Dec 2026) |
 | `zc-box-stack-*` | zerocircle.in (home page) | White and kraft takeaway boxes stacked outdoors | Applications: Delivery & takeaway |
 | `zc-polymer-pour-*` | zerocircle.in (home page) | Gloved hand pouring polymer granules | Home: material section |
 | `zc-seaweed-polymer-*` | zerocircle.in (blog) | Dried seaweed beside polymer granules | About: partnership |

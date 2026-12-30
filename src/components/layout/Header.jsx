@@ -71,7 +71,9 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button to={pages.contact.path} className="hidden sm:inline-flex">
+          {/* Shown on phones too (main call to action); hidden only below 360px, where logo + button + menu overflow.
+              The menu also lists Enquire. `!` because the Button's own inline-flex would win otherwise. */}
+          <Button to={pages.contact.path} className="max-[359px]:hidden!">
             Enquire
           </Button>
           <MobileMenu />

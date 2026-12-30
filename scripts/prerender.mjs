@@ -1,7 +1,7 @@
 // Pre-renders every route to static HTML after `vite build` and `vite build --ssr` (see package.json "build").
 // - dist/<route>/index.html for each path in src/data/pages.js, including the generated catalogue routes
 // - dist/404.html for unknown URLs (GitHub Pages serves it with a 404 status)
-// - dist/robots.txt, and dist/sitemap.xml only once site.indexable is true
+// - dist/robots.txt and dist/sitemap.xml (robots.txt names the sitemap only once site.indexable is true)
 // Each page gets its own <title>, description, canonical, Open Graph tags and, while the site is a
 // preview, a noindex robots tag. The client hydrates this HTML (src/main.jsx).
 import fs from 'node:fs'
@@ -48,7 +48,8 @@ function ogImage(page) {
 }
 
 function head(page, urlPath) {
-  const url = site.url + (urlPath === '/' ? '/' : urlPath)
+  // Trailing slash: GitHub Pages serves /about/ and 301-redirects /about; a canonical must not point at a redirect.
+  const url = site.url + (urlPath === '/' ? '/' : urlPath + '/')
   const img = ogImage(page)
   const ld = structuredData(page)
   return [
@@ -56,6 +57,7 @@ function head(page, urlPath) {
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
     site.indexable ? null : '<meta name="robots" content="noindex, nofollow" />',
+    site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}" />` : null,
     page.path === '*' ? null : `<link rel="canonical" href="${esc(url)}" />`,
     '<meta property="og:type" content="website" />',
     `<meta property="og:site_name" content="${esc(site.name)}" />`,
@@ -100,8 +102,11 @@ async function write(file, urlPath, page) {
       return `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset}" imagesizes="${sizes}"${m ? ` media="${m}"` : ''} fetchpriority="high" />\n    `
     })
     .join('')
+  // A hero film's poster frame is the LCP element on the home page: preload it at high priority too.
+  const poster = app.match(/<video[^>]*\sposter="([^"]+)"/)?.[1]
+  const posterPreload = poster ? `<link rel="preload" as="image" href="${poster}" fetchpriority="high" />\n    ` : ''
   const html = template
-    .replace('<link rel="preload"', imagePreload + '<link rel="preload"')
+    .replace('<link rel="preload"', posterPreload + imagePreload + '<link rel="preload"')
     .replace('<!--head-->', head(page, urlPath))
     .replace('<!--app-->', app)
   fs.mkdirSync(path.dirname(file), { recursive: true })
@@ -119,15 +124,15 @@ await write(path.join(dist, '404.html'), '/404', pageForPath('/404'))
 written.push(['404.html', 0])
 
 // robots.txt: crawlable either way, so crawlers can read the noindex tag on preview builds.
+// sitemap.xml is always built (canonical URLs, trailing slash); robots.txt points to it only once the site is
+// indexable, so search engines aren't handed a list of noindex pages.
 const robots = ['User-agent: *', 'Allow: /']
-if (site.indexable) {
-  robots.push(`Sitemap: ${site.url}/sitemap.xml`)
-  const urls = prerenderPaths.map((p) => `  <url><loc>${esc(site.url + (p === '/' ? '/' : p))}</loc></url>`).join('\n')
-  fs.writeFileSync(
-    path.join(dist, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
-  )
-}
+const urls = prerenderPaths.map((p) => `  <url><loc>${esc(site.url + (p === '/' ? '/' : p + '/'))}</loc></url>`).join('\n')
+fs.writeFileSync(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+)
+if (site.indexable) robots.push(`Sitemap: ${site.url}/sitemap.xml`)
 fs.writeFileSync(path.join(dist, 'robots.txt'), robots.join('\n') + '\n')
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })

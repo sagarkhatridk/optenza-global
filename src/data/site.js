@@ -18,6 +18,9 @@ export const site = {
   logo: '/brand/logo.png',
   // false = every page carries noindex. Switch only on Sagar's approval (Phase 9).
   indexable: false,
+  // Google Search Console HTML-tag verification code (the content="…" value). null until Sagar adds the property;
+  // not needed if the domain is verified by DNS instead.
+  googleVerification: null,
 
   contact: {
     email: null, // D6
