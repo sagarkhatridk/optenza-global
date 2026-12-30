@@ -9,7 +9,7 @@ import { enquiryMode } from '../lib/enquiry'
 // fonts and images are served from the site itself). The hosting line follows GitHub's own documentation
 // ("the visitor's IP address is logged and stored for security purposes", read 23 Dec 2026). The enquiry section
 // follows enquiryMode, so it stays true when D5 changes. Needs a legal review before launch (COPY-REGISTER).
-export const PRIVACY_UPDATED = '23 December 2026'
+export const PRIVACY_UPDATED = '30 December 2026'
 
 function Block({ id, title, children }) {
   return (
@@ -24,6 +24,7 @@ function Block({ id, title, children }) {
 
 export default function Privacy() {
   const mailto = enquiryMode === 'mailto'
+  const whatsapp = enquiryMode === 'whatsapp'
   return (
     <>
       <PageIntro label="Privacy" title="Privacy" lead={`How ${site.name} handles information on this website. In short: no cookies, no tracking, and enquiries are used only to answer you.`} />
@@ -53,7 +54,18 @@ export default function Privacy() {
               email, country and message, and optionally your role, the products you are interested in and an estimated
               quantity. We don&rsquo;t ask for a phone number, an address or payment details.
             </p>
-            {mailto ? (
+            {whatsapp ? (
+              <p>
+                Sending the form opens WhatsApp with your enquiry written out as a message to our business number,{' '}
+                {site.contact.whatsapp}. Nothing is sent until you press send in WhatsApp. When you do, the message is
+                delivered by WhatsApp (a Meta service, under{' '}
+                <ExternalLink href="https://www.whatsapp.com/legal/privacy-policy" className="text-base">
+                  its own privacy policy
+                </ExternalLink>
+                ), and we also see your phone number and WhatsApp profile name. We use what you send only to answer your
+                enquiry and to follow up on it.
+              </p>
+            ) : mailto ? (
               <p>
                 Sending the form opens your own email app with the enquiry filled in, addressed to {site.contact.email}.
                 Nothing is sent until you press send in your email app. We use what you send only to answer your enquiry
@@ -68,7 +80,12 @@ export default function Privacy() {
           </Block>
 
           <Block id="rights" title="Your choices">
-            {mailto ? (
+            {whatsapp ? (
+              <p>
+                To ask what we hold about you, or to have it corrected or deleted, message us on WhatsApp at{' '}
+                {site.contact.whatsapp}.
+              </p>
+            ) : mailto ? (
               <p>
                 To ask what we hold about you, or to have it corrected or deleted, write to{' '}
                 <a className="link" href={`mailto:${site.contact.email}`}>

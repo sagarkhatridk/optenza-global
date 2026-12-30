@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { whatsappHref } from '../../lib/whatsapp'
 import { pages } from '../../data/pages'
 import { site } from '../../data/site'
 import Wordmark from '../ui/Wordmark'
@@ -60,6 +61,12 @@ export default function Footer() {
               </p>
             )}
             {contact.phone ? <p className="mt-2 text-graphite/85">{contact.phone}</p> : null}
+            {contact.whatsapp ? (
+              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="mt-2 block text-graphite/85 hover:text-forest hover:underline">
+                WhatsApp {contact.whatsapp}
+                <span className="sr-only"> (opens WhatsApp)</span>
+              </a>
+            ) : null}
             {contact.address ? <p className="mt-2 text-graphite/85">{contact.address}</p> : null}
           </div>
         </div>

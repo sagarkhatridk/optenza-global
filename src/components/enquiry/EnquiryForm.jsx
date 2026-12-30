@@ -3,14 +3,14 @@ import { Link, useLocation } from 'react-router'
 import { site } from '../../data/site'
 import { pages } from '../../data/pages'
 import { countries } from '../../data/countries'
-import { enquiryMode, roles, interestGroups, parseInterest, validate, submitEnquiry, MESSAGE_MIN } from '../../lib/enquiry'
+import { enquiryMode, roles, interestGroups, parseInterest, validate, submitEnquiry, whatsappHref, MESSAGE_MIN } from '../../lib/enquiry'
 import Icon from '../ui/Icon'
 
 // Enquiry form (WEBSITE-BLUEPRINT §7). Accessible by default: every field has a visible label, errors are text
 // (summary with links at the top, plus a message under each field), and focus moves to the summary on a failed
 // submit. Pre-fill: ?interest=<catalogue>/<category>/<product> (from enquiryHref) selects the product.
-// Without JavaScript: in 'mailto' mode the form posts to the visitor's email app; in 'closed' mode the submit button
-// stays disabled, so no data can leave the page as a query string.
+// Without JavaScript: in 'mailto' mode the form posts to the visitor's email app; in 'whatsapp' and 'closed' mode the
+// submit button stays disabled, so no data can leave the page as a query string (the Contact page also links WhatsApp).
 const GROUPS = interestGroups()
 
 function Field({ id, label, optional, hint, error, children }) {
@@ -77,9 +77,10 @@ export default function EnquiryForm() {
   const errorList = Object.entries(errors)
 
   const mailto = enquiryMode === 'mailto'
+  const whatsapp = enquiryMode === 'whatsapp'
   return (
     <div>
-      {!mailto && !result ? (
+      {enquiryMode === 'closed' && !result ? (
         <p className="mb-8 rounded-lg border border-kraft/60 bg-paper p-4 text-sm">
           <strong className="font-medium">Enquiries through this form open soon.</strong> Until then, nothing you enter here
           is sent.
@@ -105,7 +106,18 @@ export default function EnquiryForm() {
 
       {result ? (
         <div ref={resultRef} tabIndex={-1} role="status" className="mb-8 rounded-lg border border-seaglass-deep bg-paper p-5 outline-none focus-visible:ring-2 focus-visible:ring-forest">
-          {result === 'mailto' ? (
+          {result === 'whatsapp' ? (
+            <>
+              <p className="font-medium text-forest">WhatsApp should now open with your enquiry written out.</p>
+              <p className="mt-1 text-sm text-muted">
+                Press send there to reach us. If nothing opened,{' '}
+                <a className="link" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                  message us on WhatsApp at {site.contact.whatsapp}
+                </a>
+                .
+              </p>
+            </>
+          ) : result === 'mailto' ? (
             <>
               <p className="font-medium text-forest">Your email app should now open with your enquiry.</p>
               <p className="mt-1 text-sm text-muted">
@@ -229,7 +241,7 @@ export default function EnquiryForm() {
             disabled={!mailto && !hydrated}
             className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 font-medium text-ivory transition-colors hover:bg-forest-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Send enquiry
+            {whatsapp ? 'Send on WhatsApp' : 'Send enquiry'}
             <Icon name="arrowRight" size={18} />
           </button>
         </div>

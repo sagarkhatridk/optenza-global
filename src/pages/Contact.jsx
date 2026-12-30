@@ -1,12 +1,12 @@
 import { site } from '../data/site'
 import { PageIntro, Container, Label } from '../components/ui/primitives'
 import EnquiryForm from '../components/enquiry/EnquiryForm'
-import { enquiryMode } from '../lib/enquiry'
+import { enquiryMode, whatsappHref } from '../lib/enquiry'
 
 // Contact / Enquiry (WEBSITE-BLUEPRINT §6.10, §7). Contact details come only from site.js (null until D6); no
 // details are invented. "What happens next" stays neutral until Optenza commits to a process or response time.
 export default function Contact() {
-  const { email, phone } = site.contact
+  const { email, phone, whatsapp } = site.contact
   return (
     <>
       <PageIntro
@@ -29,8 +29,8 @@ export default function Contact() {
                 <span className="font-medium text-forest">1. We read your enquiry</span> and the products you picked.
               </li>
               <li>
-                <span className="font-medium text-forest">2. We reply by email</span> with options from the range, and the
-                questions we need answered.
+                <span className="font-medium text-forest">2. We reply</span> with options from the range, and the questions we
+                need answered.
               </li>
             </ol>
           </section>
@@ -39,8 +39,16 @@ export default function Contact() {
             <h2 id="direct-title" className="sr-only">
               Direct contact
             </h2>
-            {email || phone ? (
+            {email || phone || whatsapp ? (
               <ul className="mt-4 space-y-2">
+                {whatsapp ? (
+                  <li>
+                    <a className="link" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                      WhatsApp {whatsapp}
+                      <span className="sr-only"> (opens WhatsApp)</span>
+                    </a>
+                  </li>
+                ) : null}
                 {email ? (
                   <li>
                     <a className="link" href={`mailto:${email}`}>
@@ -54,6 +62,12 @@ export default function Contact() {
               <p className="mt-4 text-muted">Direct contact details will be published here.</p>
             )}
           </section>
+          {enquiryMode === 'whatsapp' ? (
+            <p className="text-sm text-muted">
+              Sending the form opens WhatsApp with your enquiry written out as a message. Nothing is sent until you press
+              send there.
+            </p>
+          ) : null}
           {enquiryMode === 'mailto' ? (
             <p className="text-sm text-muted">Sending the form opens your email app with the enquiry filled in. Nothing is sent until you press send there.</p>
           ) : null}

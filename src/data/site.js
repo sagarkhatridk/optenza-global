@@ -25,7 +25,7 @@ export const site = {
   contact: {
     email: null, // D6
     phone: null, // D6
-    whatsapp: null, // D6
+    whatsapp: '+91 95109 27921', // supplied by Sagar 30 Dec 2026 for enquiries (D6, partly)
     address: null, // D6
   },
   legal: {

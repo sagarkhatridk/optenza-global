@@ -19,6 +19,8 @@ function organization() {
     logo: site.url + site.logo,
   }
   if (site.contact.email) org.email = site.contact.email
+  if (site.contact.whatsapp)
+    org.contactPoint = { '@type': 'ContactPoint', contactType: 'sales', telephone: site.contact.whatsapp.replace(/\s/g, '') }
   return org
 }
 

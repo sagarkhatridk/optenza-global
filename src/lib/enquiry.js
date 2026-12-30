@@ -2,13 +2,16 @@
 // (decision D5) without touching the UI.
 //   'closed' : no business email confirmed yet. The form validates, sends nothing and says so.
 //   'mailto' : site.contact.email is set. The visitor's email app opens with the enquiry filled in.
+//   'whatsapp': site.contact.whatsapp is set (takes priority). WhatsApp opens with the enquiry as a ready message.
 // A form service or serverless endpoint would be a third mode; it needs D5 and a Privacy update first.
 import { site } from '../data/site'
+import { whatsappHref } from './whatsapp'
 import { catalogues } from '../data/catalogues/index.js'
 import { applications } from '../data/applications'
 import { countries } from '../data/countries'
 
-export const enquiryMode = site.contact.email ? 'mailto' : 'closed'
+export const enquiryMode = site.contact.whatsapp ? 'whatsapp' : site.contact.email ? 'mailto' : 'closed'
+export { whatsappHref }
 
 export const roles = ['Importer', 'Distributor', 'Foodservice brand', 'Hospitality group', 'Packaging converter', 'Other']
 
@@ -58,7 +61,7 @@ export function validate(d) {
   return e
 }
 
-/** The enquiry as plain text (used for the email body). */
+/** The enquiry as plain text (the email body or WhatsApp message). */
 export function formatEnquiry(d) {
   const country = countries.find(([code]) => code === d.country)?.[1] ?? ''
   return [
@@ -79,10 +82,20 @@ export function formatEnquiry(d) {
 
 /**
  * Sends (or, in 'closed' mode, deliberately does not send) a validated enquiry.
- * Returns { status: 'closed' | 'mailto' | 'ignored' }.
+ * Returns { status: 'closed' | 'mailto' | 'whatsapp' | 'ignored' }.
  */
 export function submitEnquiry(d) {
   if (d.website) return { status: 'ignored' } // honeypot filled: a bot. Pretend nothing happened.
+  if (enquiryMode === 'whatsapp') {
+    const href = whatsappHref(`Hello Optenza Global, I'd like to make an enquiry.\n\n${formatEnquiry(d)}`)
+    // Called from the submit handler (a user action), so browsers allow the new tab. Not opened with the 'noopener'
+    // feature: with it window.open always returns null, so the fallback would also navigate this page away.
+    // The opener link is cut by hand instead. Only if the tab really is blocked does this page go to WhatsApp.
+    const w = window.open(href, '_blank')
+    if (w) w.opener = null
+    else window.location.href = href
+    return { status: 'whatsapp' }
+  }
   if (enquiryMode !== 'mailto') return { status: 'closed' }
   const subject = `Enquiry from ${d.company.trim()}${d.interest ? `: ${interestLabel(d.interest)}` : ''}`
   const href = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formatEnquiry(d))}`
