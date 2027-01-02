@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { accentStyle, catalogueBase, cataloguePath, categoryPath, getCatalogue } from '../data/catalogues/index.js'
+import { accentStyle, cataloguePath, categoryPath, getCatalogue } from '../data/catalogues/index.js'
 import { applicationById } from '../data/applications'
 import Breadcrumbs from '../components/catalogue/Breadcrumbs'
 import ProductDrawing from '../components/catalogue/ProductDrawing'
@@ -29,8 +29,8 @@ export default function Category({ catalogueId, categoryId }) {
       <Container className="pt-10 pb-12 md:pt-14 md:pb-16">
         <Breadcrumbs
           items={[
-            { label: 'Catalogues', to: catalogueBase },
-            { label: c.title, to: cataloguePath(c) },
+            { label: 'Home', to: '/' },
+            { label: 'Products', to: cataloguePath(c) },
             { label: cat.name },
           ]}
         />

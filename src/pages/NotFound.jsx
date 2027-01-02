@@ -1,3 +1,4 @@
+import { productsNav } from '../data/pages'
 import Button from '../components/ui/Button'
 import { Container, PageIntro } from '../components/ui/primitives'
 
@@ -13,8 +14,8 @@ export default function NotFound() {
         <Button to="/" arrow>
           Go to the homepage
         </Button>
-        <Button to="/catalogues" variant="secondary">
-          Browse the catalogues
+        <Button to={productsNav.path} variant="secondary">
+          Browse the products
         </Button>
       </Container>
     </>

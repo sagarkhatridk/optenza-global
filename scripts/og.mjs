@@ -27,7 +27,6 @@ const photo = (name) => {
 
 const STATIC = {
   '/': { eyebrow: 'Export house · India', heading: site.promise, image: 'cover-seaweed-packaging' },
-  '/catalogues': { eyebrow: 'Catalogues', heading: 'Materials and packaging made by nature', image: 'cover-seaweed-packaging' },
   '/sustainability': { eyebrow: 'Sustainability', heading: 'Seaweed coating and PFAS-free packaging', image: 'zc-seaweed-polymer' },
   '/applications': { eyebrow: 'Applications', heading: 'Packaging by application', image: 'zc-box-stack' },
   '/certifications': { eyebrow: 'Certifications', heading: 'What each certification covers', image: 'zc-coating-brush' },

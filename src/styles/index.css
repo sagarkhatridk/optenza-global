@@ -215,30 +215,46 @@
     transition: fill 250ms var(--ease-soft);
   }
 
-  @supports (animation-timeline: view()) {
-    [data-reveal] {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 180px;
-    }
-    [data-reveal]:nth-child(2) { animation-range: entry 40px entry 220px; }
-    [data-reveal]:nth-child(3) { animation-range: entry 80px entry 260px; }
-    /* An anchor jump aligns the element's transformed box; if it is still mid-rise the heading would then slide
-       24px up under the header. The jump target (and the reveal around it) stays at rest. */
-    [data-reveal]:target,
-    [data-reveal]:has(:target) {
-      animation: none;
-    }
-    [data-reveal='image'] {
-      animation-name: reveal-image;
-      animation-range: entry 0px entry 320px;
-    }
-    [data-reveal='image'] img {
-      animation: reveal-image-scale linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 320px;
-    }
+  /* Scroll reveal (ScrollReveal.jsx adds .rv to blocks below the fold, then .rv-in as each enters the viewport).
+     Time-based, so it always completes; only JS ever adds .rv, so nothing is hidden without it. */
+  .rv {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms var(--ease-soft),
+      transform 800ms var(--ease-soft),
+      clip-path 900ms var(--ease-soft);
+  }
+  .rv.rv-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Photos: a short upward wipe with a slight settle of the picture inside. */
+  .rv[data-reveal='image'] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(18% 0 0 0);
+  }
+  .rv[data-reveal='image'].rv-in {
+    clip-path: inset(0 0 0 0);
+  }
+  .rv[data-reveal='image'] img {
+    transform: scale(1.06);
+    transition: transform 1100ms var(--ease-soft);
+  }
+  .rv[data-reveal='image'].rv-in img {
+    transform: none;
+  }
+  /* An anchor jump or keyboard focus must never land on something still hidden. */
+  .rv:target,
+  .rv:has(:target),
+  .rv:focus-within {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
 
+  @supports (animation-timeline: view()) {
     [data-rule] {
       position: relative;
     }
@@ -284,6 +300,20 @@
       animation-range: cover 38% cover 50%;
     }
   }
+}
+
+/* Lead panel (LeadPopup.jsx): slides up when shown. The reduced-motion rule above cuts the transition to nothing. */
+.lead-panel {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 300ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+.lead-panel.is-shown {
+  opacity: 1;
+  transform: none;
+}
+@media print {
+  .lead-panel { display: none; }
 }
 
 /* Header states (unlayered, so they win over the header's Tailwind utilities). */

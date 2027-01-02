@@ -2,7 +2,7 @@
 // Rules: facts from site.js and the catalogue data only. No address, contact or sameAs until they are
 // confirmed (D6, D10), no Product offers or reviews (none exist), no FAQPage.
 import { site } from '../data/site.js'
-import { getCatalogue, getCategory, catalogueBase, cataloguePath, categoryPath } from '../data/catalogues/index.js'
+import { getCatalogue, getCategory, cataloguePath, categoryPath } from '../data/catalogues/index.js'
 
 // Trailing slash: GitHub Pages serves /about/ and 301-redirects /about, so absolute URLs use the final form.
 const abs = (p) => site.url + (p === '/' ? '/' : p.replace(/\/?$/, '/'))
@@ -53,13 +53,13 @@ export function structuredData(page) {
 
   if (page.kind === 'catalogue') {
     const c = getCatalogue(page.catalogueId)
-    graph.push(breadcrumbs([['Catalogues', catalogueBase], [c.title, cataloguePath(c)]]))
+    graph.push(breadcrumbs([['Home', '/'], ['Products', cataloguePath(c)]]))
     graph.push(itemList(`${c.title}: categories`, c.categories.map((cat) => [cat.name, abs(categoryPath(c, cat))])))
   }
   if (page.kind === 'category') {
     const c = getCatalogue(page.catalogueId)
     const cat = getCategory(page.catalogueId, page.categoryId)
-    graph.push(breadcrumbs([['Catalogues', catalogueBase], [c.title, cataloguePath(c)], [cat.name, categoryPath(c, cat)]]))
+    graph.push(breadcrumbs([['Home', '/'], ['Products', cataloguePath(c)], [cat.name, categoryPath(c, cat)]]))
     graph.push(itemList(`${cat.name}: products`, cat.products.map((p) => [p.option ? `${p.name}, ${p.option}` : p.name, `${abs(categoryPath(c, cat))}#${p.id}`])))
   }
   return { '@context': 'https://schema.org', '@graph': graph }

@@ -3,6 +3,8 @@ import { Outlet, useLocation } from 'react-router'
 import Header from './Header'
 import Footer from './Footer'
 import RouteEffects from './RouteEffects'
+import LeadPopup from './LeadPopup'
+import ScrollReveal from '../effects/ScrollReveal'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -32,6 +34,8 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <ScrollReveal />
+      <LeadPopup />
     </>
   )
 }

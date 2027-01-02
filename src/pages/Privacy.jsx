@@ -9,7 +9,7 @@ import { enquiryMode } from '../lib/enquiry'
 // fonts and images are served from the site itself). The hosting line follows GitHub's own documentation
 // ("the visitor's IP address is logged and stored for security purposes", read 23 Dec 2026). The enquiry section
 // follows enquiryMode, so it stays true when D5 changes. Needs a legal review before launch (COPY-REGISTER).
-export const PRIVACY_UPDATED = '30 December 2026'
+export const PRIVACY_UPDATED = '2 January 2027'
 
 function Block({ id, title, children }) {
   return (
@@ -45,6 +45,11 @@ export default function Privacy() {
                 GitHub&rsquo;s explanation
               </ExternalLink>
             </p>
+            <p>
+              After you scroll down a page, a small panel offers to send a quick enquiry on WhatsApp. When you close it, the
+              site remembers that in your browser&rsquo;s session storage (not a cookie) so it doesn&rsquo;t appear again;
+              the note stays on your device and is deleted when you close the tab.
+            </p>
             <p>Links to other websites (for example the sources of regulation summaries) are covered by those sites&rsquo; own policies.</p>
           </Block>
 
@@ -52,11 +57,11 @@ export default function Privacy() {
             <p>
               The <Link to={pages.contact.path} className="link">enquiry form</Link> asks for your name, company, business
               email, country and message, and optionally your role, the products you are interested in and an estimated
-              quantity. We don&rsquo;t ask for a phone number, an address or payment details.
+              quantity. The quick enquiry panel asks only for your name and a short message. We don&rsquo;t ask for a phone number, an address or payment details.
             </p>
             {whatsapp ? (
               <p>
-                Sending the form opens WhatsApp with your enquiry written out as a message to our business number,{' '}
+                Sending either one opens WhatsApp with your enquiry written out as a message to our business number,{' '}
                 {site.contact.whatsapp}. Nothing is sent until you press send in WhatsApp. When you do, the message is
                 delivered by WhatsApp (a Meta service, under{' '}
                 <ExternalLink href="https://www.whatsapp.com/legal/privacy-policy" className="text-base">

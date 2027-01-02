@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App, { pageName, pageSource } from './App'
 
-export { pages, prerenderPaths, pageForPath } from './data/pages'
+export { pages, prerenderPaths, pageForPath, redirects } from './data/pages'
 export { site } from './data/site'
 export { pageSource }
 export { structuredData, jsonLd } from './lib/structuredData'

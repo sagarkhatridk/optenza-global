@@ -1,6 +1,6 @@
 import { lazy } from 'react'
-import { Route, Routes } from 'react-router'
-import { allPages } from './data/pages'
+import { Navigate, Route, Routes } from 'react-router'
+import { allPages, redirects } from './data/pages'
 import Layout from './components/layout/Layout'
 
 // Every page is its own chunk, so a visitor downloads only the code for the page they open. The pre-renderer
@@ -43,6 +43,9 @@ export default function App({ components = lazyPages }) {
             <Route key={p.path} path={p.path} element={element(p, components)} />
           ),
         )}
+        {Object.entries(redirects).map(([from, to]) => (
+          <Route key={from} path={from} element={<Navigate to={to} replace />} />
+        ))}
         {Styleguide ? <Route path="/_styleguide" element={<Styleguide />} /> : null}
       </Route>
     </Routes>

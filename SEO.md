@@ -6,12 +6,12 @@ Last checked 30 Dec 2026 on the `navy-gold` build. Measured with our own page au
 
 | Item | Status |
 |---|---|
-| sitemap.xml | Built on every build: 15 pages, final URLs with trailing slash. robots.txt names it only once the site is indexable. |
+| sitemap.xml | Built on every build: 14 pages, final URLs with trailing slash. robots.txt names it only once the site is indexable. |
 | robots.txt | Built. Allows everything, so crawlers can read the `noindex` tag while the site is a preview. |
 | Canonical tags | On every page. Fixed 30 Dec: they now end in `/` (GitHub Pages redirects `/about` to `/about/`, and a canonical must not point at a redirect). Same fix for `og:url`, the sitemap and the schema URLs. |
-| Meta titles | Unique on all 15 pages, 24–63 characters. Catalogues, Certifications and Enquire titles rewritten 30 Dec to name what buyers search for. |
-| Meta descriptions | Unique on all 15 pages, 73–151 characters. Enquire description rewritten 30 Dec. |
-| One H1 per page | Yes, on all 15 pages (the build fails if a page has no H1). |
+| Meta titles | Unique on all 14 pages, 24–63 characters. Certifications and Enquire titles rewritten 30 Dec to name what buyers search for. |
+| Meta descriptions | Unique on all 14 pages, 73–151 characters. Enquire description rewritten 30 Dec. |
+| One H1 per page | Yes, on all 14 pages (the build fails if a page has no H1). |
 | Heading hierarchy | No skipped levels on any page. |
 | Image alt text | Every content image has alt text; decorative images have empty alt on purpose. |
 | Schema markup | Organization on every page; WebSite on home; BreadcrumbList and ItemList on catalogue and category pages. No contact or address fields until supplied (D6). |
@@ -20,7 +20,7 @@ Last checked 30 Dec 2026 on the `navy-gold` build. Measured with our own page au
 | Core Web Vitals (lab) | Home: LCP 2.0 s (was 4.2 s before the 30 Dec poster preload), CLS 0. Inner pages: performance 96–100, LCP 0.8–1.3 s, CLS 0. Home blocking time varies 0.3–2 s between runs on this PC, mostly browser work outside our scripts. Real-user data appears in Search Console only after launch. |
 | Mobile | No sideways overflow at 320, 360, 390, 768 or 1024 px on any page (a 320 px header overflow was fixed 30 Dec). Accessibility 100. |
 | HTTPS | Enforced on GitHub Pages for both domains; http redirects to https. |
-| URL slugs | Short, lowercase, hyphenated (`/catalogues/seaweed-packaging/coated-trays/`). The old `/catalogues/zerocircle` URL is gone. |
+| URL slugs | Short, lowercase, hyphenated (`/products/seaweed-packaging/coated-trays/`). Since 2 Jan 2027 products live under `/products/`; `/products/`, `/catalogues/` and every old `/catalogues/...` address forward to the new page (redirect pages with noindex and a canonical). The Catalogues overview page was removed. |
 | og:image | A 1200×630 share image per page (`npm run og`). |
 | Search Console | Not done: needs the final domain, launch approval and Sagar's Google account (steps below). |
 | Backlinks | Plan below; nothing can be done in code. |
@@ -31,7 +31,7 @@ Last checked 30 Dec 2026 on the `navy-gold` build. Measured with our own page au
 2. Set `site.indexable: true`. That removes `noindex` from every page and adds the sitemap line to robots.txt.
 3. Merge `navy-gold` into `master` and push (deploys the live site). Delete the preview repo afterwards so the two copies don't compete.
 4. Search Console: add a **Domain property** for the final domain and verify it with the DNS TXT record Google gives you (in Hostinger's DNS panel). That covers every subdomain and both http and https. If you prefer the HTML-tag method, put the code in `site.googleVerification` and rebuild.
-5. In Search Console, submit `https://<domain>/sitemap.xml` and request indexing for the home page and the catalogue page.
+5. In Search Console, submit `https://<domain>/sitemap.xml` and request indexing for the home page and the products page.
 6. After two to four weeks, check the Pages report (indexed or not, and why) and Core Web Vitals (real-user data).
 
 ## Backlink strategy

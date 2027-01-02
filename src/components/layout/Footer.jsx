@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
 import { whatsappHref } from '../../lib/whatsapp'
-import { pages } from '../../data/pages'
+import { pages, productsNav } from '../../data/pages'
 import { site } from '../../data/site'
 import Wordmark from '../ui/Wordmark'
 import { Rule } from '../ui/primitives'
 import WaterSurface from '../effects/WaterSurface'
 
-const explore = ['catalogues', 'sustainability', 'applications', 'certifications'].map((k) => pages[k])
+const explore = [productsNav, ...['sustainability', 'applications', 'certifications'].map((k) => pages[k])]
 const company = [pages.about, { ...pages.contact, nav: 'Enquire' }, { ...pages.privacy, nav: 'Privacy' }]
 
 function FooterLinks({ title, items }) {

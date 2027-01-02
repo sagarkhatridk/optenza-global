@@ -2,11 +2,11 @@ import { Link } from 'react-router'
 import ProductDrawing from './ProductDrawing'
 import Picture from '../ui/Picture'
 import Icon from '../ui/Icon'
-import { accentStyle, cataloguePath, categoryPath } from '../../data/catalogues/index.js'
-import { image, categoryImage } from '../../lib/images'
+import { accentStyle, categoryPath } from '../../data/catalogues/index.js'
+import { categoryImage } from '../../lib/images'
 
 
-/** Category tile: the category photo (or our drawing if there is none), name, lead, computed product count. */
+/** Category tile: the category photo (or our drawing if there is none), name and lead (the product count was removed 29 Dec). */
 export function CategoryCard({ catalogue, category, index }) {
   const photo = categoryImage(category)
   const first = category.products[0]
@@ -43,38 +43,6 @@ export function CategoryCard({ catalogue, category, index }) {
           View products
           <Icon name="arrowRight" size={16} className="transition-transform duration-200 ease-soft group-hover:translate-x-1" />
         </span>
-      </div>
-    </Link>
-  )
-}
-
-/** Catalogue entry on /catalogues. */
-export function CatalogueCard({ catalogue }) {
-  const cover = image(catalogue.images?.cover)
-  return (
-    <Link
-      to={cataloguePath(catalogue)}
-      style={accentStyle(catalogue)}
-      className="group grid overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-200 ease-soft hover:border-forest md:grid-cols-12"
-    >
-      <div className="p-6 md:col-span-7 md:p-10">
-        <h2 className="text-display-m">{catalogue.title}</h2>
-        <p className="mt-4 max-w-prose text-muted">{catalogue.summary}</p>
-        <span className="mt-8 inline-flex items-center gap-2 font-medium text-forest">
-          Browse the catalogue
-          <Icon name="arrowRight" size={18} className="transition-transform duration-200 ease-soft group-hover:translate-x-1" />
-        </span>
-      </div>
-      <div className="relative min-h-64 md:col-span-5" aria-hidden="true">
-        {cover ? (
-          <Picture
-            image={cover}
-            alt=""
-            sizes="(min-width: 768px) 36rem, 100vw"
-            className="absolute inset-0 block"
-            imgClassName="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
-          />
-        ) : null}
       </div>
     </Link>
   )

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { accentStyle, catalogueBase, getCatalogue } from '../data/catalogues/index.js'
+import { accentStyle, getCatalogue } from '../data/catalogues/index.js'
 import { CategoryCard } from '../components/catalogue/Cards'
 import Breadcrumbs from '../components/catalogue/Breadcrumbs'
 import CertificationList from '../components/sections/CertificationList'
@@ -16,7 +16,7 @@ export default function Catalogue({ id }) {
   return (
     <div style={accentStyle(c)}>
       <Container className="pt-10 pb-14 md:pt-14 md:pb-20">
-        <Breadcrumbs items={[{ label: 'Catalogues', to: catalogueBase }, { label: c.title }]} />
+        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Products' }]} />
         <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12">
           <div className="md:col-span-8">
             <Label>

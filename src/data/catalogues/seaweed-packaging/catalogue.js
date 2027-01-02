@@ -115,31 +115,24 @@ export const seaweedPackaging = {
       'Plastic-free, PFAS-free, home-compostable food boxes, burger boxes, trays, wrap and paperboard in white and kraft. Enquire with Optenza Global.',
   },
 
+  // Order as Sagar set it (2 Jan 2027): Trays+ first, Food Boxes fourth.
   categories: [
     {
-      id: 'coated-food-boxes',
-      name: 'Coated Food Boxes',
-      lead: 'Boxes for food on the move, from pastries and desserts to full meals. Built to hold shape and presentation from kitchen to customer.',
-      madeFor: ['cafes-bakeries', 'delivery-takeaway'],
-      shape: 'tuck-box',
+      id: 'coated-trays-plus',
+      name: 'Coated Trays+',
+      lead: 'Trays with a built-in compartment for dips and sauces, keeping flavours separate and servings tidy.',
+      madeFor: ['snacks-sides-dips', 'quick-service'],
+      shape: 'tray-plus',
       seo: {
-        title: 'Coated food boxes, white & kraft · Optenza Global',
+        title: 'Coated snack trays with dip compartment · Optenza Global',
         description:
-          'Seaweed-coated paper food boxes for pastries, desserts and meals, in white and kraft and customisable.',
+          'Seaweed-coated paper trays with a built-in space for dips and sauces, in white and kraft.',
       },
+      specs: formedSpecs,
       products: [
-        { id: 'pastrybox-lock', name: 'ZC Nativ PastryBox', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-SL-W', kraft: 'ZC-PB-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
-        { id: 'pastrybox-flex', name: 'ZC Nativ PastryBox', option: 'Flex', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-CL-W', kraft: 'ZC-PB-CL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
-        { id: 'dessertpack-lock', name: 'ZC Nativ DessertPack', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-DR-SL-W', kraft: 'ZC-DR-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C3', 'C9'] },
-        { id: 'dessertpack-flex', name: 'ZC Nativ DessertPack', option: 'Flex', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-DR-CL-W', kraft: 'ZC-DR-CL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C3', 'C9'] },
-        // C2: printed as 9 × 28 × 6.5 cm, identical to the WrapPack; held back until confirmed.
-        { id: 'mealpack-db', name: 'ZC Nativ MealPack', option: null, dimensions: null, unitsPerCarton: 500, skus: { white: 'ZC-DB-W', kraft: 'ZC-DB-K' }, finishes: WK, shape: 'long-box', source: 5, dataFlags: ['C2'] },
-        { id: 'wrappack', name: 'ZC Nativ WrapPack', option: null, dimensions: [9, 28, 6.5], unitsPerCarton: 500, skus: { white: 'ZC-RB-W', kraft: 'ZC-RB-K' }, finishes: WK, shape: 'long-box', source: 5, dataFlags: [] },
-        { id: 'mealpack-pt', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 17, 6], unitsPerCarton: 500, skus: { white: 'ZC-PT-W', kraft: 'ZC-PT-K' }, finishes: WK, shape: 'tray', source: 6, dataFlags: ['C2'] },
-        { id: 'mealpack-cb', name: 'ZC Nativ MealPack', option: null, dimensions: [10.5, 16, 7.3], unitsPerCarton: 500, skus: { white: 'ZC-CB-W', kraft: 'ZC-CB-K' }, finishes: WK, shape: 'tuck-box', source: 6, dataFlags: ['C2'] },
-        { id: 'mealpack-mb-s', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 17, 6.5], unitsPerCarton: 300, skus: { white: 'ZC-MB-S-W', kraft: 'ZC-MB-S-K' }, finishes: WK, shape: 'lidded-box', source: 6, dataFlags: ['C2'] },
-        { id: 'mealpack-mb-m', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 21, 6], unitsPerCarton: 300, skus: { white: 'ZC-MB-M-W', kraft: 'ZC-MB-M-K' }, finishes: WK, shape: 'lidded-box', source: 6, dataFlags: ['C2'] },
-        { id: 'sw-pack', name: 'ZC Nativ SW Pack', option: null, dimensions: [11, 4.5, 12.5], unitsPerCarton: 300, skus: { white: 'ZC-SW-W', kraft: 'ZC-SW-K' }, finishes: WK, shape: 'wedge', source: 6, dataFlags: [] },
+        { id: 'tray-plus-series-7', name: 'ZC Nativ Tray+', option: 'Series 7', dimensions: [9.2, 16, 4.8], unitsPerCarton: 2600, skus: { white: 'ZC-A7+1-W', kraft: 'ZC-A7+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
+        { id: 'tray-plus-series-9', name: 'ZC Nativ Tray+', option: 'Series 9', dimensions: [10, 19, 4.8], unitsPerCarton: 2500, skus: { white: 'ZC-A9+1-W', kraft: 'ZC-A9+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
+        { id: 'tray-plus-series-14', name: 'ZC Nativ Tray+', option: 'Series 14', dimensions: [12, 19, 4.8], unitsPerCarton: 2100, skus: { white: 'ZC-A14+1-W', kraft: 'ZC-A14+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
       ],
     },
     {
@@ -184,21 +177,29 @@ export const seaweedPackaging = {
       ],
     },
     {
-      id: 'coated-trays-plus',
-      name: 'Coated Trays+',
-      lead: 'Trays with a built-in compartment for dips and sauces, keeping flavours separate and servings tidy.',
-      madeFor: ['snacks-sides-dips', 'quick-service'],
-      shape: 'tray-plus',
+      id: 'coated-food-boxes',
+      name: 'Coated Food Boxes',
+      lead: 'Boxes for food on the move, from pastries and desserts to full meals. Built to hold shape and presentation from kitchen to customer.',
+      madeFor: ['cafes-bakeries', 'delivery-takeaway'],
+      shape: 'tuck-box',
       seo: {
-        title: 'Coated snack trays with dip compartment · Optenza Global',
+        title: 'Coated food boxes, white & kraft · Optenza Global',
         description:
-          'Seaweed-coated paper trays with a built-in space for dips and sauces, in white and kraft.',
+          'Seaweed-coated paper food boxes for pastries, desserts and meals, in white and kraft and customisable.',
       },
-      specs: formedSpecs,
       products: [
-        { id: 'tray-plus-series-7', name: 'ZC Nativ Tray+', option: 'Series 7', dimensions: [9.2, 16, 4.8], unitsPerCarton: 2600, skus: { white: 'ZC-A7+1-W', kraft: 'ZC-A7+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
-        { id: 'tray-plus-series-9', name: 'ZC Nativ Tray+', option: 'Series 9', dimensions: [10, 19, 4.8], unitsPerCarton: 2500, skus: { white: 'ZC-A9+1-W', kraft: 'ZC-A9+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
-        { id: 'tray-plus-series-14', name: 'ZC Nativ Tray+', option: 'Series 14', dimensions: [12, 19, 4.8], unitsPerCarton: 2100, skus: { white: 'ZC-A14+1-W', kraft: 'ZC-A14+1-K' }, finishes: WK, shape: 'tray-plus', source: 9, dataFlags: [] },
+        { id: 'pastrybox-lock', name: 'ZC Nativ PastryBox', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-SL-W', kraft: 'ZC-PB-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
+        { id: 'pastrybox-flex', name: 'ZC Nativ PastryBox', option: 'Flex', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-CL-W', kraft: 'ZC-PB-CL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
+        { id: 'dessertpack-lock', name: 'ZC Nativ DessertPack', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-DR-SL-W', kraft: 'ZC-DR-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C3', 'C9'] },
+        { id: 'dessertpack-flex', name: 'ZC Nativ DessertPack', option: 'Flex', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-DR-CL-W', kraft: 'ZC-DR-CL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C3', 'C9'] },
+        // C2: printed as 9 × 28 × 6.5 cm, identical to the WrapPack; held back until confirmed.
+        { id: 'mealpack-db', name: 'ZC Nativ MealPack', option: null, dimensions: null, unitsPerCarton: 500, skus: { white: 'ZC-DB-W', kraft: 'ZC-DB-K' }, finishes: WK, shape: 'long-box', source: 5, dataFlags: ['C2'] },
+        { id: 'wrappack', name: 'ZC Nativ WrapPack', option: null, dimensions: [9, 28, 6.5], unitsPerCarton: 500, skus: { white: 'ZC-RB-W', kraft: 'ZC-RB-K' }, finishes: WK, shape: 'long-box', source: 5, dataFlags: [] },
+        { id: 'mealpack-pt', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 17, 6], unitsPerCarton: 500, skus: { white: 'ZC-PT-W', kraft: 'ZC-PT-K' }, finishes: WK, shape: 'tray', source: 6, dataFlags: ['C2'] },
+        { id: 'mealpack-cb', name: 'ZC Nativ MealPack', option: null, dimensions: [10.5, 16, 7.3], unitsPerCarton: 500, skus: { white: 'ZC-CB-W', kraft: 'ZC-CB-K' }, finishes: WK, shape: 'tuck-box', source: 6, dataFlags: ['C2'] },
+        { id: 'mealpack-mb-s', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 17, 6.5], unitsPerCarton: 300, skus: { white: 'ZC-MB-S-W', kraft: 'ZC-MB-S-K' }, finishes: WK, shape: 'lidded-box', source: 6, dataFlags: ['C2'] },
+        { id: 'mealpack-mb-m', name: 'ZC Nativ MealPack', option: null, dimensions: [14, 21, 6], unitsPerCarton: 300, skus: { white: 'ZC-MB-M-W', kraft: 'ZC-MB-M-K' }, finishes: WK, shape: 'lidded-box', source: 6, dataFlags: ['C2'] },
+        { id: 'sw-pack', name: 'ZC Nativ SW Pack', option: null, dimensions: [11, 4.5, 12.5], unitsPerCarton: 300, skus: { white: 'ZC-SW-W', kraft: 'ZC-SW-K' }, finishes: WK, shape: 'wedge', source: 6, dataFlags: [] },
       ],
     },
     {

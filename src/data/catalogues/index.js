@@ -4,7 +4,8 @@ import { seaweedPackaging } from './seaweed-packaging/catalogue.js'
 
 export const catalogues = [seaweedPackaging]
 
-export const catalogueBase = '/catalogues'
+// Products live under /products (was /catalogues until 2 Jan 2027; old URLs redirect, see redirects in pages.js).
+export const catalogueBase = '/products'
 export const cataloguePath = (c) => `${catalogueBase}/${c.id}`
 export const categoryPath = (c, cat) => `${cataloguePath(c)}/${cat.id}`
 

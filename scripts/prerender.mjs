@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url'
 const root = path.resolve(import.meta.dirname, '..')
 const dist = path.join(root, 'dist')
 const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href)
-const { render, prerenderPaths, pageForPath, pageSource, structuredData, jsonLd, BASE, site } = ssr
+const { render, prerenderPaths, pageForPath, redirects, pageSource, structuredData, jsonLd, BASE, site } = ssr
 
 // Vite's client manifest maps each source module to its built chunk. Each page's chunk (and the shared chunks
 // it imports) gets a modulepreload link, so the browser fetches it alongside the main script.
@@ -122,6 +122,30 @@ for (const p of prerenderPaths) {
 }
 await write(path.join(dist, '404.html'), '/404', pageForPath('/404'))
 written.push(['404.html', 0])
+
+// Redirect pages for old or bare addresses (GitHub Pages has no server redirects): an instant meta refresh plus
+// script, noindex, and a canonical to the target so search engines consolidate on the new URL.
+for (const [from, to] of Object.entries(redirects)) {
+  if (prerenderPaths.includes(from)) throw new Error(`redirect ${from} would overwrite a real page`)
+  const target = `${BASE}${to.slice(1)}/`
+  const html = `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<title>Redirecting · ${esc(site.name)}</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="${esc(site.url + to + '/')}" />
+<meta http-equiv="refresh" content="0; url=${esc(target)}" />
+<script>location.replace(${JSON.stringify(target)} + location.hash)</script>
+</head>
+<body><p>This page has moved to <a href="${esc(target)}">${esc(site.url + to + '/')}</a>.</p></body>
+</html>
+`
+  const file = path.join(dist, from.slice(1), 'index.html')
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, html)
+  written.push([`${from} → ${to}`, 0])
+}
 
 // robots.txt: crawlable either way, so crawlers can read the noindex tag on preview builds.
 // sitemap.xml is always built (canonical URLs, trailing slash); robots.txt points to it only once the site is

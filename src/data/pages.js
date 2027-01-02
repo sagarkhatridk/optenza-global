@@ -3,7 +3,7 @@
 // Used by the router (App.jsx), the pre-renderer (scripts/prerender.mjs), RouteEffects and the sitemap.
 // Catalogue and category routes are generated from src/data/catalogues (catalogueRoutes()).
 // Titles and descriptions: drafts from CONTENT-STRATEGY §12, pending copy approval.
-import { catalogueRoutes } from './catalogues/index.js'
+import { catalogues, catalogueRoutes, cataloguePath, categoryPath } from './catalogues/index.js'
 
 export const pages = {
   home: {
@@ -12,14 +12,6 @@ export const pages = {
     title: 'Optenza Global · Plastic-free, PFAS-free food packaging',
     description:
       'Optenza Global: Where Optimum Sustainability Meets Natural Potency. Seaweed-powered food packaging for international foodservice brands.',
-  },
-  catalogues: {
-    path: '/catalogues',
-    component: 'CataloguesIndex',
-    nav: 'Catalogues',
-    title: 'Sustainable packaging catalogues · Optenza Global',
-    description:
-      'Browse the material and packaging catalogues Optenza Global supplies, starting with seaweed-powered food packaging.',
   },
   sustainability: {
     path: '/sustainability',
@@ -74,7 +66,23 @@ export const pages = {
   },
 }
 
-export const navPages = ['catalogues', 'sustainability', 'applications', 'certifications', 'about'].map((k) => pages[k])
+// "Products" opens the product range directly (the Catalogues overview page was removed on 2 Jan 2027, at Sagar's
+// request). With one range it is that range's page; a Products overview can return when a second range arrives.
+export const productsNav = { path: cataloguePath(catalogues[0]), nav: 'Products' }
+export const navPages = [productsNav, ...['sustainability', 'applications', 'certifications', 'about'].map((k) => pages[k])]
+
+// Old or bare addresses that forward to a page. The pre-renderer writes a small redirect page for each (GitHub Pages
+// has no server redirects), and the app redirects them too.
+export const redirects = {
+  '/products': productsNav.path,
+  '/catalogues': productsNav.path,
+  ...Object.fromEntries(
+    catalogues.flatMap((c) => [
+      [`/catalogues/${c.id}`, cataloguePath(c)],
+      ...c.categories.map((cat) => [`/catalogues/${c.id}/${cat.id}`, categoryPath(c, cat)]),
+    ]),
+  ),
+}
 
 const generated = catalogueRoutes().map((r) => ({ ...r, component: r.kind === 'catalogue' ? 'Catalogue' : 'Category' }))
 /** Every route, static pages first (with their key), then the generated catalogue routes. */
