@@ -12,8 +12,8 @@ export const site = {
   shortDescription:
     'An export house rooted in India, connecting international businesses with materials and packaging made by nature, not by plastic.',
 
-  // Preview URL until the final domain is decided (D10). Canonicals are built from this one value.
-  url: 'https://optenza-global.actoelevate.com',
+  // Final domain (D10), decided 2 Jan 2027. Canonicals, sitemap, share tags and schema are built from this one value.
+  url: 'https://www.optenzaglobal.com', // Vercel, main address (apex forwards to www), set 2 Jan 2027
   // Logo supplied by Optenza (23 Dec 2026, D3). Master: brand/optenza-logo.png; web files: npm run logo.
   logo: '/brand/logo.png',
   // false = every page carries noindex. Switch only on Sagar's approval (Phase 9).
