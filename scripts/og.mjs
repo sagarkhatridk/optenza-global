@@ -38,12 +38,12 @@ const STATIC = {
 function spec(p) {
   if (p.kind === 'catalogue') {
     const c = getCatalogue(p.catalogueId)
-    return { eyebrow: `Catalogue ${c.number}`, heading: c.title, image: c.images.cover, accent: c.accent.deep }
+    return { eyebrow: 'Products', heading: c.title, image: c.images.cover, accent: c.accent.deep }
   }
   if (p.kind === 'category') {
     const c = getCatalogue(p.catalogueId)
     const cat = getCategory(p.catalogueId, p.categoryId)
-    return { eyebrow: `Catalogue ${c.number}`, heading: cat.name, image: `cat-${cat.id}`, accent: c.accent.deep }
+    return { eyebrow: 'Products', heading: cat.name, image: `cat-${cat.id}`, accent: c.accent.deep }
   }
   return STATIC[p.path]
 }

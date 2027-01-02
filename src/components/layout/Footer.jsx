@@ -39,17 +39,36 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Wordmark />
             <p className="mt-6 max-w-sm font-display text-display-s text-forest">{site.promise}</p>
-            <p className="label mt-8 text-seaglass-deep">{site.partnerStatement}</p>
+            <p className="label mt-8 text-seaglass-deep">
+              {site.partner && site.partnerStatement.endsWith(site.partner.name) ? (
+                <>
+                  {site.partnerStatement.slice(0, -site.partner.name.length)}
+                  <a
+                    href={site.partner.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-forest"
+                  >
+                    {site.partner.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </>
+              ) : (
+                site.partnerStatement
+              )}
+            </p>
           </div>
           <div className="grid grid-cols-2 gap-8 md:col-span-4">
             <FooterLinks title="Explore" items={explore} />
             <FooterLinks title="Company" items={company} />
           </div>
-          <div className="md:col-span-3">
+          <div className="min-w-0 md:col-span-3">
             <h2 className="label font-sans text-seaglass-deep">Contact</h2>
             {contact.email ? (
               <a href={`mailto:${contact.email}`} className="mt-4 block text-graphite/85 hover:text-forest hover:underline">
-                {contact.email}
+                {/* Break after the @ when the column is narrow (768 px), not mid-word. */}
+                {contact.email.split('@')[0]}@<wbr />
+                {contact.email.split('@')[1]}
               </a>
             ) : (
               <p className="mt-4 text-graphite/85">

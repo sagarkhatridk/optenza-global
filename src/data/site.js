@@ -8,6 +8,8 @@ export const site = {
   brandLine: 'Optenza Global: Where Optimum Sustainability Meets Natural Potency.',
   promise: 'Where Optimum Sustainability Meets Natural Potency.',
   partnerStatement: 'Authorized Channel Partner of Zerocircle',
+  // Linked from the partner name in the footer (Sagar, 2 Jan 2027).
+  partner: { name: 'Zerocircle', url: 'https://zerocircle.in/' },
 
   shortDescription:
     'An export house rooted in India, connecting international businesses with materials and packaging made by nature, not by plastic.',
@@ -22,8 +24,11 @@ export const site = {
   // not needed if the domain is verified by DNS instead.
   googleVerification: null,
 
+  // Web3Forms access key: every enquiry is also emailed to Optenza (lib/notify.js). null = no email copy.
+  forms: { web3formsKey: '45207efb-cdac-47fd-8614-c19b81ec4b61' }, // form registered to the sales recipient (public by design)
+
   contact: {
-    email: null, // D6
+    email: 'sales@optenzaglobal.com', // alias set up by Sagar, 2 Jan 2027 (D6, partly)
     phone: null, // D6
     whatsapp: '+91 95109 27921', // supplied by Sagar 30 Dec 2026 for enquiries (D6, partly)
     address: null, // D6

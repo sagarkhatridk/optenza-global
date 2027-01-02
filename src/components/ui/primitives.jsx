@@ -8,7 +8,7 @@ export function Container({ as: Tag = 'div', className = '', children, ...rest }
   )
 }
 
-/** Small uppercase label above headings ("Catalogue 01", "Export house · India"). */
+/** Small uppercase label above headings ("Products", "Export house · India"). */
 export function Label({ as: Tag = 'p', tone = 'accent', className = '', children }) {
   const colour = { accent: 'text-seaglass-deep', forest: 'text-forest', kraft: 'text-kraft-deep', muted: 'text-muted', light: 'text-seaglass' }[tone]
   return <Tag className={`label ${colour} ${className}`}>{children}</Tag>

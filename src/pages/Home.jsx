@@ -165,12 +165,12 @@ export default function Home() {
         </figure>
       </Container>
 
-      {/* 6. Catalogue 01 */}
+      {/* 6. The product range */}
       <section aria-labelledby="catalogue-title" className="band-sand wave-top">
         <Container className="py-20 md:py-28">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <SectionHead id="catalogue-title" label={`Catalogue ${catalogue.number}`} title={catalogue.title}>
+              <SectionHead id="catalogue-title" label="Products" title={catalogue.title}>
                 <p className="mt-6 text-lead text-muted">{catalogue.definition}</p>
               </SectionHead>
             </div>

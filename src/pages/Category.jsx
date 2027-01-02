@@ -37,7 +37,7 @@ export default function Category({ catalogueId, categoryId }) {
         <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:items-center">
           <div className="md:col-span-7">
             <Label>
-              Catalogue {c.number}
+              Products
             </Label>
             <h1 tabIndex={-1} data-route-focus className="mt-5 text-display-l">
               {cat.name}
@@ -108,7 +108,7 @@ export default function Category({ catalogueId, categoryId }) {
           <p className="mt-6 text-sm text-muted">
             Material certifications are listed on the{' '}
             <Link to={cataloguePath(c)} className="link">
-              Catalogue {c.number} overview
+              products overview
             </Link>
             .
           </p>

@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { site } from '../../data/site'
 import { pages } from '../../data/pages'
 import { countries } from '../../data/countries'
-import { enquiryMode, roles, interestGroups, parseInterest, validate, submitEnquiry, whatsappHref, MESSAGE_MIN } from '../../lib/enquiry'
+import { enquiryMode, roles, interestGroups, parseInterest, validate, submitEnquiry, sendEnquiry, whatsappHref, MESSAGE_MIN } from '../../lib/enquiry'
 import Icon from '../ui/Icon'
 
 // Enquiry form (WEBSITE-BLUEPRINT §7). Accessible by default: every field has a visible label, errors are text
@@ -45,6 +45,7 @@ export default function EnquiryForm() {
   const [requestCatalogue, setRequestCatalogue] = useState(false)
   const [errors, setErrors] = useState({})
   const [result, setResult] = useState(null)
+  const [sending, setSending] = useState(false)
   const summaryRef = useRef(null)
   const resultRef = useRef(null)
 
@@ -56,15 +57,33 @@ export default function EnquiryForm() {
     if (p.requestCatalogue) setRequestCatalogue(true)
   }, [search])
 
-  const onSubmit = (ev) => {
+  const onSubmit = async (ev) => {
     ev.preventDefault()
-    const fd = new FormData(ev.currentTarget)
+    if (sending) return
+    const form = ev.currentTarget
+    const fd = new FormData(form)
     const data = { ...Object.fromEntries(fd), consent: fd.get('consent') === 'yes', requestCatalogue }
     const found = validate(data)
     setErrors(found)
     if (Object.keys(found).length) {
       setResult(null)
       requestAnimationFrame(() => summaryRef.current?.focus())
+      return
+    }
+    if (enquiryMode === 'email') {
+      setSending(true)
+      setResult(null)
+      const r = await sendEnquiry(data)
+      setSending(false)
+      const status = r.status === 'ignored' ? 'email' : r.status
+      setResult(status)
+      // Sent: clear the form. Failed: keep what they typed so they can try again.
+      if (status === 'email') {
+        form.reset()
+        setInterest('')
+        setRequestCatalogue(false)
+      }
+      requestAnimationFrame(() => resultRef.current?.focus())
       return
     }
     const r = submitEnquiry(data)
@@ -105,8 +124,48 @@ export default function EnquiryForm() {
       ) : null}
 
       {result ? (
-        <div ref={resultRef} tabIndex={-1} role="status" className="mb-8 rounded-lg border border-seaglass-deep bg-paper p-5 outline-none focus-visible:ring-2 focus-visible:ring-forest">
-          {result === 'whatsapp' ? (
+        <div ref={resultRef} tabIndex={-1} role="status" className={`mb-8 rounded-lg bg-paper p-5 outline-none focus-visible:ring-2 focus-visible:ring-forest ${result === 'email-failed' ? 'border-2 border-error' : 'border border-seaglass-deep'}`}>
+          {result === 'email' ? (
+            <>
+              <p className="font-medium text-forest">Thank you. Your enquiry has been sent.</p>
+              <p className="mt-1 text-sm text-muted">
+                Our sales team will reply to the email address you gave.
+                {site.contact.whatsapp ? (
+                  <>
+                    {' '}Prefer to chat?{' '}
+                    <a className="link" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                      Message us on WhatsApp at {site.contact.whatsapp}
+                    </a>
+                    .
+                  </>
+                ) : null}
+              </p>
+            </>
+          ) : result === 'email-failed' ? (
+            <>
+              <p className="font-medium text-error">Sorry, your enquiry couldn&rsquo;t be sent.</p>
+              <p className="mt-1 text-sm text-muted">
+                Your details are still in the form, so please try again in a moment. Or reach us directly
+                {site.contact.email ? (
+                  <>
+                    {' '}at{' '}
+                    <a className="link" href={`mailto:${site.contact.email}`}>
+                      {site.contact.email}
+                    </a>
+                  </>
+                ) : null}
+                {site.contact.whatsapp ? (
+                  <>
+                    {' '}or on{' '}
+                    <a className="link" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                      WhatsApp {site.contact.whatsapp}
+                    </a>
+                  </>
+                ) : null}
+                .
+              </p>
+            </>
+          ) : result === 'whatsapp' ? (
             <>
               <p className="font-medium text-forest">WhatsApp should now open with your enquiry written out.</p>
               <p className="mt-1 text-sm text-muted">
@@ -238,10 +297,11 @@ export default function EnquiryForm() {
         <div>
           <button
             type="submit"
-            disabled={!mailto && !hydrated}
+            disabled={(!mailto && !hydrated) || sending}
+            aria-busy={sending || undefined}
             className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 font-medium text-ivory transition-colors hover:bg-forest-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {whatsapp ? 'Send on WhatsApp' : 'Send enquiry'}
+            {sending ? 'Sending…' : whatsapp ? 'Send on WhatsApp' : 'Send enquiry'}
             <Icon name="arrowRight" size={18} />
           </button>
         </div>

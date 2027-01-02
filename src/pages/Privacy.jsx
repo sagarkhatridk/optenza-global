@@ -6,7 +6,7 @@ import ExternalLink from '../components/ui/ExternalLink'
 import { enquiryMode } from '../lib/enquiry'
 
 // Privacy notice. Describes only what this site actually does (checked: no cookies, no third-party requests;
-// fonts and images are served from the site itself). The hosting line follows GitHub's own documentation
+// fonts and images are served from the site itself). The hosting line describes Vercel (hosting since 2 Jan 2027)
 // ("the visitor's IP address is logged and stored for security purposes", read 23 Dec 2026). The enquiry section
 // follows enquiryMode, so it stays true when D5 changes. Needs a legal review before launch (COPY-REGISTER).
 export const PRIVACY_UPDATED = '2 January 2027'
@@ -23,8 +23,10 @@ function Block({ id, title, children }) {
 }
 
 export default function Privacy() {
+  const email = enquiryMode === 'email'
   const mailto = enquiryMode === 'mailto'
   const whatsapp = enquiryMode === 'whatsapp'
+  const panelWhatsapp = !!site.contact.whatsapp // the quick panel hands over to WhatsApp whenever a number is set
   return (
     <>
       <PageIntro label="Privacy" title="Privacy" lead={`How ${site.name} handles information on this website. In short: no cookies, no tracking, and enquiries are used only to answer you.`} />
@@ -40,9 +42,10 @@ export default function Privacy() {
               all served from this website itself; nothing is loaded from other services.
             </p>
             <p>
-              The site is hosted on GitHub Pages. GitHub logs the IP address of every visitor for security purposes.{' '}
-              <ExternalLink href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" className="text-base">
-                GitHub&rsquo;s explanation
+              The site is hosted on Vercel, which processes visitors&rsquo; IP addresses and request logs to deliver and
+              secure the site.{' '}
+              <ExternalLink href="https://vercel.com/legal/privacy-policy" className="text-base">
+                Vercel&rsquo;s privacy policy
               </ExternalLink>
             </p>
             <p>
@@ -59,10 +62,32 @@ export default function Privacy() {
               email, country and message, and optionally your role, the products you are interested in and an estimated
               quantity. The quick enquiry panel asks only for your name and a short message. We don&rsquo;t ask for a phone number, an address or payment details.
             </p>
+            {email ? (
+              <p>
+                Sending the enquiry form emails what you entered to our sales team at {site.contact.email ?? 'our business address'}.
+                It is delivered through Web3Forms, a form-to-email service (under{' '}
+                <ExternalLink href="https://web3forms.com/privacy" className="text-base">
+                  its own privacy policy
+                </ExternalLink>
+                ). We use what you send only to answer your enquiry and to follow up on it.
+              </p>
+            ) : null}
+            {email && panelWhatsapp ? (
+              <p>
+                Sending the quick enquiry panel opens WhatsApp with your message written out, addressed to our business
+                number, {site.contact.whatsapp}, and at the same moment emails a copy to our sales team through Web3Forms.
+                Nothing goes through WhatsApp until you press send there. When you do, the message is delivered by WhatsApp
+                (a Meta service, under{' '}
+                <ExternalLink href="https://www.whatsapp.com/legal/privacy-policy" className="text-base">
+                  its own privacy policy
+                </ExternalLink>
+                ), and we also see your phone number and WhatsApp profile name.
+              </p>
+            ) : null}
             {whatsapp ? (
               <p>
                 Sending either one opens WhatsApp with your enquiry written out as a message to our business number,{' '}
-                {site.contact.whatsapp}. Nothing is sent until you press send in WhatsApp. When you do, the message is
+                {site.contact.whatsapp}. Nothing goes through WhatsApp until you press send there. When you do, the message is
                 delivered by WhatsApp (a Meta service, under{' '}
                 <ExternalLink href="https://www.whatsapp.com/legal/privacy-policy" className="text-base">
                   its own privacy policy
@@ -70,7 +95,18 @@ export default function Privacy() {
                 ), and we also see your phone number and WhatsApp profile name. We use what you send only to answer your
                 enquiry and to follow up on it.
               </p>
-            ) : mailto ? (
+            ) : null}
+            {whatsapp && site.forms?.web3formsKey ? (
+              <p>
+                At the same moment, a copy of what you typed in the form is emailed to our sales team through Web3Forms, a
+                form-to-email service (under{' '}
+                <ExternalLink href="https://web3forms.com/privacy" className="text-base">
+                  its own privacy policy
+                </ExternalLink>
+                ), so your enquiry reaches us even if you don&rsquo;t send the WhatsApp message.
+              </p>
+            ) : null}
+            {whatsapp || email ? null : mailto ? (
               <p>
                 Sending the form opens your own email app with the enquiry filled in, addressed to {site.contact.email}.
                 Nothing is sent until you press send in your email app. We use what you send only to answer your enquiry
@@ -85,10 +121,19 @@ export default function Privacy() {
           </Block>
 
           <Block id="rights" title="Your choices">
-            {whatsapp ? (
+            {whatsapp || email ? (
               <p>
-                To ask what we hold about you, or to have it corrected or deleted, message us on WhatsApp at{' '}
-                {site.contact.whatsapp}.
+                To ask what we hold about you, or to have it corrected or deleted,{' '}
+                {site.contact.whatsapp ? <>message us on WhatsApp at {site.contact.whatsapp}</> : null}
+                {site.contact.email ? (
+                  <>
+                    {site.contact.whatsapp ? ' or ' : ''}write to{' '}
+                    <a className="link" href={`mailto:${site.contact.email}`}>
+                      {site.contact.email}
+                    </a>
+                  </>
+                ) : null}
+                .
               </p>
             ) : mailto ? (
               <p>

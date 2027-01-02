@@ -3,14 +3,16 @@
 //   'closed' : no business email confirmed yet. The form validates, sends nothing and says so.
 //   'mailto' : site.contact.email is set. The visitor's email app opens with the enquiry filled in.
 //   'whatsapp': site.contact.whatsapp is set (takes priority). WhatsApp opens with the enquiry as a ready message.
-// A form service or serverless endpoint would be a third mode; it needs D5 and a Privacy update first.
+//   'email'  : site.forms.web3formsKey is set (takes priority, 2 Jan 2027). The form emails the enquiry via Web3Forms
+//              (lib/notify.js) and shows whether it was accepted.
+import { sendEnquiryEmail } from './notify'
 import { site } from '../data/site'
 import { whatsappHref } from './whatsapp'
 import { catalogues } from '../data/catalogues/index.js'
 import { applications } from '../data/applications'
 import { countries } from '../data/countries'
 
-export const enquiryMode = site.contact.whatsapp ? 'whatsapp' : site.contact.email ? 'mailto' : 'closed'
+export const enquiryMode = site.forms?.web3formsKey ? 'email' : site.contact.whatsapp ? 'whatsapp' : site.contact.email ? 'mailto' : 'closed'
 export { whatsappHref }
 
 export const roles = ['Importer', 'Distributor', 'Foodservice brand', 'Hospitality group', 'Packaging converter', 'Other']
@@ -22,8 +24,8 @@ export function interestGroups() {
   const groups = []
   for (const c of catalogues) {
     groups.push({
-      label: `Catalogue ${c.number} · ${c.title}`,
-      options: [{ value: c.id, label: `The whole range (Catalogue ${c.number})` }, ...c.categories.map((cat) => ({ value: `${c.id}/${cat.id}`, label: cat.name }))],
+      label: c.title,
+      options: [{ value: c.id, label: 'The whole range' }, ...c.categories.map((cat) => ({ value: `${c.id}/${cat.id}`, label: cat.name }))],
     })
     for (const cat of c.categories)
       groups.push({ label: cat.name, options: cat.products.map((p) => ({ value: `${c.id}/${cat.id}/${p.id}`, label: productLabel(p) })) })
@@ -78,6 +80,19 @@ export function formatEnquiry(d) {
   ]
     .filter((l) => l !== null)
     .join('\n')
+}
+
+/** 'email' mode: sends the enquiry by email and resolves { status: 'email' | 'email-failed' | 'ignored' }. */
+export async function sendEnquiry(d) {
+  if (d.website) return { status: 'ignored' } // honeypot
+  const ok = await sendEnquiryEmail({
+    subject: `Website enquiry from ${d.company.trim()}${d.interest ? `: ${interestLabel(d.interest)}` : ''}`,
+    body: formatEnquiry(d),
+    name: d.name.trim(),
+    email: d.email.trim(),
+    source: 'Enquire page form',
+  })
+  return { status: ok ? 'email' : 'email-failed' }
 }
 
 /**

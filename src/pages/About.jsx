@@ -159,7 +159,7 @@ export default function About() {
       <EnquiryCta
         label="Work with us"
         title="Tell us what you pack."
-        secondary={{ to: cataloguePath(catalogue), label: `Browse Catalogue ${catalogue.number}` }}
+        secondary={{ to: cataloguePath(catalogue), label: 'Browse the products' }}
         to={pages.contact.path}
       />
     </>

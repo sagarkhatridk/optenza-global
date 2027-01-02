@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { site } from '../../data/site'
 import { whatsappHref } from '../../lib/whatsapp'
+import { notifyEnquiry } from '../../lib/notify'
 import Icon from '../ui/Icon'
 
 // Lead panel (2 Jan 2027, Sagar's request): once the visitor has scrolled past two sections of any page, a small
@@ -103,6 +104,12 @@ export default function LeadPopup() {
   function onSubmit(e) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
+    if (f.get('website')) {
+      // Honeypot filled: a bot. Act as if sent, send nothing.
+      remember()
+      setSent(true)
+      return
+    }
     const name = String(f.get('name') ?? '').trim()
     const message = String(f.get('message') ?? '').trim()
     const next = {}
@@ -114,6 +121,7 @@ export default function LeadPopup() {
       return
     }
     const text = `Hello Optenza Global, I'm ${name}.\n\n${message}\n\n(Sent from ${site.url}${path === '/' ? '/' : path + '/'})`
+    notifyEnquiry({ subject: `Website enquiry (quick panel) from ${name}`, body: text, name, source: 'Quick enquiry panel' })
     const href = whatsappHref(text)
     // Same pattern as the contact form: no 'noopener' feature (it makes window.open return null), opener cut by hand.
     const w = window.open(href, '_blank')
@@ -158,6 +166,13 @@ export default function LeadPopup() {
           </p>
           <p className="mt-1.5 text-sm text-muted">Send us a quick enquiry on WhatsApp.</p>
           <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-3 space-y-2.5 sm:mt-4 sm:space-y-3">
+            {/* Spam trap: hidden from people and screen readers; bots tend to fill it. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label>
+                Website
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
             <div>
               <label htmlFor={`${id}-name`} className="block text-sm font-medium">
                 Name

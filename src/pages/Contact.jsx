@@ -62,6 +62,11 @@ export default function Contact() {
               <p className="mt-4 text-muted">Direct contact details will be published here.</p>
             )}
           </section>
+          {enquiryMode === 'email' ? (
+            <p className="text-sm text-muted">
+              Sending the form emails your enquiry straight to our sales team, and we reply to the address you give.
+            </p>
+          ) : null}
           {enquiryMode === 'whatsapp' ? (
             <p className="text-sm text-muted">
               Sending the form opens WhatsApp with your enquiry written out as a message. Nothing is sent until you press

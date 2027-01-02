@@ -20,7 +20,7 @@ export default function Catalogue({ id }) {
         <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12">
           <div className="md:col-span-8">
             <Label>
-              Catalogue {c.number}
+              Products
             </Label>
             <h1 tabIndex={-1} data-route-focus className="mt-5 text-display-l">
               {c.title}
@@ -111,7 +111,7 @@ export default function Catalogue({ id }) {
       </section>
 
       <EnquiryCta
-        label={`Catalogue ${c.number}`}
+        label="Enquire"
         title="Ask about the range"
         text="Tell us which products you’re interested in, your quantities and destination, and whether you need white, kraft or custom branding."
         to={enquiryHref(c.id)}
