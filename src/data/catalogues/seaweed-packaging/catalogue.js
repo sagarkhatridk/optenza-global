@@ -110,9 +110,9 @@ export const seaweedPackaging = {
   download: null, // D4
   productPages: false,
   seo: {
-    title: 'Seaweed-powered food packaging · Optenza Global',
+    title: 'Seaweed-coated food packaging, B2B · Optenza Global',
     description:
-      'Plastic-free, PFAS-free, home-compostable food boxes, burger boxes, trays, wrap and paperboard in white and kraft. Enquire with Optenza Global.',
+      'Algae-based, plastic-free and PFAS-free food packaging: burger clamshells, takeaway boxes, fibre trays, wrap and coated paperboard, wholesale for foodservice and distributors.',
   },
 
   // Order as Sagar set it (2 Jan 2027): Trays+ first, Food Boxes fourth.
@@ -124,9 +124,9 @@ export const seaweedPackaging = {
       madeFor: ['snacks-sides-dips', 'quick-service'],
       shape: 'tray-plus',
       seo: {
-        title: 'Coated snack trays with dip compartment · Optenza Global',
+        title: 'PFAS-free snack trays with dip compartment · Optenza Global',
         description:
-          'Seaweed-coated paper trays with a built-in space for dips and sauces, in white and kraft.',
+          'Seaweed-coated, PFAS-free paper snack trays with a built-in space for dips and sauces, in white and kraft, for quick-service and takeaway.',
       },
       specs: formedSpecs,
       products: [
@@ -142,9 +142,9 @@ export const seaweedPackaging = {
       madeFor: ['quick-service', 'delivery-takeaway'],
       shape: 'clamshell',
       seo: {
-        title: 'Coated burger clamshells, white & kraft · Optenza Global',
+        title: 'Home-compostable burger boxes, PFAS-free · Optenza Global',
         description:
-          'Seaweed-coated paper hamburger clamshells in three sizes, white and kraft, for takeaway, delivery and quick service.',
+          'Seaweed-coated, plastic-free burger clamshell containers in three sizes, white and kraft, wholesale for takeaway, delivery and quick-service (QSR) brands.',
       },
       specs: formedSpecs,
       products: [
@@ -161,9 +161,9 @@ export const seaweedPackaging = {
       madeFor: ['snacks-sides-dips', 'quick-service'],
       shape: 'tray',
       seo: {
-        title: 'Coated food trays, white & kraft · Optenza Global',
+        title: 'Grease-resistant fibre food trays · Optenza Global',
         description:
-          'Seaweed-coated paper trays for snacks, sides and single meals, in white and kraft and customisable.',
+          'Seaweed-coated paper food trays with a grease-resistant, plastic-free barrier, for snacks, sides and single meals, in white and kraft.',
       },
       specs: formedSpecs,
       products: [
@@ -183,9 +183,9 @@ export const seaweedPackaging = {
       madeFor: ['cafes-bakeries', 'delivery-takeaway'],
       shape: 'tuck-box',
       seo: {
-        title: 'Coated food boxes, white & kraft · Optenza Global',
+        title: 'Plastic-free takeaway food boxes, B2B · Optenza Global',
         description:
-          'Seaweed-coated paper food boxes for pastries, desserts and meals, in white and kraft and customisable.',
+          'Seaweed-coated, PFAS-free paper food boxes for pastries, desserts and takeaway meals, in white and kraft, for foodservice brands and distributors.',
       },
       products: [
         { id: 'pastrybox-lock', name: 'ZC Nativ PastryBox', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-SL-W', kraft: 'ZC-PB-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
@@ -209,9 +209,9 @@ export const seaweedPackaging = {
       madeFor: ['wraps-handhelds', 'delivery-takeaway'],
       shape: 'sheets',
       seo: {
-        title: 'Grease-resistant coated wrapping paper · Optenza Global',
+        title: 'Plastic-free grease-resistant wrap paper · Optenza Global',
         description:
-          'Seaweed-coated, grease-resistant wrapping paper in rolls and sheets, white and kraft, for wraps and handheld food.',
+          'Seaweed-coated wrapping paper: a plastic-free, PFAS-free alternative to greaseproof paper, in rolls and sheets, white and kraft, for wraps and handheld food.',
       },
       specs: wrapSpecs,
       products: [
@@ -227,9 +227,9 @@ export const seaweedPackaging = {
       madeFor: ['converters'],
       shape: 'roll',
       seo: {
-        title: 'Seaweed-coated paperboard rolls for converters · Optenza Global',
+        title: 'Bio-based coated paperboard for converters · Optenza Global',
         description:
-          'Oil- and grease-resistant coated paperboard in white and kraft, in rolls up to 108 cm wide, for food packaging converters.',
+          'Paperboard with a bio-based seaweed barrier coating, oil- and grease-resistant, in white and kraft rolls up to 108 cm wide, for food packaging converters.',
       },
       specs: paperboardSpecs,
       products: [

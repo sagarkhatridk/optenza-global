@@ -9,25 +9,25 @@ export const pages = {
   home: {
     path: '/',
     component: 'Home',
-    title: 'Optenza Global · Plastic-free, PFAS-free food packaging',
+    title: 'Optenza Global · Seaweed-coated, PFAS-free food packaging',
     description:
-      'Optenza Global: Where Optimum Sustainability Meets Natural Potency. Seaweed-powered food packaging for international foodservice brands.',
+      'Where Optimum Sustainability Meets Natural Potency. Seaweed-coated, plastic-free food packaging for foodservice brands and distributors in Canada and worldwide.',
   },
   sustainability: {
     path: '/sustainability',
     component: 'Sustainability',
     nav: 'Sustainability',
-    title: 'Seaweed coating and PFAS-free packaging · Optenza Global',
+    title: 'Seaweed barrier coating, PFAS-free · Optenza Global',
     description:
-      'Why plastic linings and PFAS are being replaced, how a seaweed-based coating works, and what happens at end of life.',
+      'Why plastic linings and PFAS are being replaced, how an algae-based barrier coating works on paper packaging, and what happens at end of life.',
   },
   applications: {
     path: '/applications',
     component: 'Applications',
     nav: 'Applications',
-    title: 'Packaging by application · Optenza Global',
+    title: 'Sustainable QSR and takeaway packaging · Optenza Global',
     description:
-      'Coated packaging for cafés, bakeries, quick-service, delivery, snacks and converters, matched to the right product.',
+      'Eco-friendly coated packaging for quick-service restaurants, cafés, bakeries, delivery, snacks and converters, matched to the right product.',
   },
   certifications: {
     path: '/certifications',
@@ -44,6 +44,13 @@ export const pages = {
     title: 'About Optenza Global · Export house rooted in India',
     description:
       'The meaning behind Optenza, our philosophy, and our role as an export house connecting businesses with materials made by nature.',
+  },
+  canada: {
+    path: '/canada',
+    component: 'Canada',
+    title: 'Seaweed-coated food packaging for Canada · Optenza Global',
+    description:
+      'Plastic-free, PFAS-free burger boxes, takeaway boxes, fibre trays, wrap and coated paperboard for importers, distributors and QSR brands in Canada.',
   },
   contact: {
     path: '/contact',
