@@ -5,7 +5,7 @@ import { Container, Label } from '../ui/primitives'
 export default function EnquiryCta({
   label = 'Enquire',
   title = 'Tell us what you pack.',
-  text = "Share your product, quantities and destination. We'll come back with options from the range.",
+  text = "Share your product, quantities and destination, in Canada or anywhere else. We'll come back with options from the range.",
   to = '/contact',
   secondary,
 }) {

@@ -32,7 +32,7 @@ export default function Catalogue({ id }) {
               <p className="label text-seaglass-deep">Who makes it</p>
               <p className="mt-3 text-sm text-muted">
                 The materials and products in this catalogue are made by our manufacturing partner. Optenza Global
-                brings the range to international buyers.
+                brings the range to international buyers, with a focus on Canada.
               </p>
             </div>
           </aside>

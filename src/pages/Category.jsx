@@ -43,6 +43,7 @@ export default function Category({ catalogueId, categoryId }) {
               {cat.name}
             </h1>
             <p className="mt-6 max-w-2xl text-lead text-muted">{cat.lead}</p>
+            <p className="mt-3 max-w-2xl text-muted">Wholesale, for foodservice brands, importers and distributors in Canada and worldwide.</p>
 
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
               <div className="basis-full">

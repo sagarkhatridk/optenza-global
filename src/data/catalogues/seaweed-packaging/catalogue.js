@@ -110,9 +110,9 @@ export const seaweedPackaging = {
   download: null, // D4
   productPages: false,
   seo: {
-    title: 'Seaweed-coated food packaging, B2B · Optenza Global',
+    title: 'Seaweed-coated food packaging, Canada · Optenza Global',
     description:
-      'Algae-based, plastic-free and PFAS-free food packaging: burger clamshells, takeaway boxes, fibre trays, wrap and coated paperboard, wholesale for foodservice and distributors.',
+      'Algae-based, plastic-free, PFAS-free food packaging for Canada: burger clamshells, takeaway boxes, fibre trays, wrap and coated paperboard, wholesale B2B.',
   },
 
   // Order as Sagar set it (2 Jan 2027): Trays+ first, Food Boxes fourth.
@@ -124,9 +124,9 @@ export const seaweedPackaging = {
       madeFor: ['snacks-sides-dips', 'quick-service'],
       shape: 'tray-plus',
       seo: {
-        title: 'PFAS-free snack trays with dip compartment · Optenza Global',
+        title: 'PFAS-free snack trays with dip space, Canada · Optenza Global',
         description:
-          'Seaweed-coated, PFAS-free paper snack trays with a built-in space for dips and sauces, in white and kraft, for quick-service and takeaway.',
+          'Seaweed-coated, PFAS-free paper snack trays with a built-in space for dips and sauces, white and kraft, for quick-service and takeaway in Canada.',
       },
       specs: formedSpecs,
       products: [
@@ -142,9 +142,9 @@ export const seaweedPackaging = {
       madeFor: ['quick-service', 'delivery-takeaway'],
       shape: 'clamshell',
       seo: {
-        title: 'Home-compostable burger boxes, PFAS-free · Optenza Global',
+        title: 'Compostable burger boxes, wholesale Canada · Optenza Global',
         description:
-          'Seaweed-coated, plastic-free burger clamshell containers in three sizes, white and kraft, wholesale for takeaway, delivery and quick-service (QSR) brands.',
+          'Home-compostable, PFAS-free burger clamshell containers in three sizes, white and kraft, wholesale for takeaway, delivery and QSR brands in Canada.',
       },
       specs: formedSpecs,
       products: [
@@ -161,9 +161,9 @@ export const seaweedPackaging = {
       madeFor: ['snacks-sides-dips', 'quick-service'],
       shape: 'tray',
       seo: {
-        title: 'Grease-resistant fibre food trays · Optenza Global',
+        title: 'Grease-resistant fibre food trays, Canada · Optenza Global',
         description:
-          'Seaweed-coated paper food trays with a grease-resistant, plastic-free barrier, for snacks, sides and single meals, in white and kraft.',
+          'Seaweed-coated paper food trays with a grease-resistant, plastic-free barrier, for snacks, sides and single meals, white and kraft, for Canada.',
       },
       specs: formedSpecs,
       products: [
@@ -183,9 +183,9 @@ export const seaweedPackaging = {
       madeFor: ['cafes-bakeries', 'delivery-takeaway'],
       shape: 'tuck-box',
       seo: {
-        title: 'Plastic-free takeaway food boxes, B2B · Optenza Global',
+        title: 'Plastic-free takeaway food boxes, Canada · Optenza Global',
         description:
-          'Seaweed-coated, PFAS-free paper food boxes for pastries, desserts and takeaway meals, in white and kraft, for foodservice brands and distributors.',
+          'Seaweed-coated, PFAS-free paper food boxes for pastries, desserts and takeaway meals, white and kraft, for foodservice and distributors in Canada.',
       },
       products: [
         { id: 'pastrybox-lock', name: 'ZC Nativ PastryBox', option: 'Lock', dimensions: [9, 12.3, 9.85], unitsPerCarton: 500, skus: { white: 'ZC-PB-SL-W', kraft: 'ZC-PB-SL-K' }, finishes: WK, shape: 'tuck-box', source: 5, dataFlags: ['C9'] },
@@ -209,9 +209,9 @@ export const seaweedPackaging = {
       madeFor: ['wraps-handhelds', 'delivery-takeaway'],
       shape: 'sheets',
       seo: {
-        title: 'Plastic-free grease-resistant wrap paper · Optenza Global',
+        title: 'Plastic-free greaseproof alternative, Canada · Optenza Global',
         description:
-          'Seaweed-coated wrapping paper: a plastic-free, PFAS-free alternative to greaseproof paper, in rolls and sheets, white and kraft, for wraps and handheld food.',
+          'Seaweed-coated wrapping paper for Canada: a plastic-free, PFAS-free alternative to greaseproof paper, in rolls and sheets, white and kraft.',
       },
       specs: wrapSpecs,
       products: [
@@ -227,9 +227,9 @@ export const seaweedPackaging = {
       madeFor: ['converters'],
       shape: 'roll',
       seo: {
-        title: 'Bio-based coated paperboard for converters · Optenza Global',
+        title: 'Bio-based coated paperboard, Canada · Optenza Global',
         description:
-          'Paperboard with a bio-based seaweed barrier coating, oil- and grease-resistant, in white and kraft rolls up to 108 cm wide, for food packaging converters.',
+          'Paperboard with a bio-based seaweed barrier coating, oil- and grease-resistant, white and kraft rolls up to 108 cm wide, for converters in Canada.',
       },
       specs: paperboardSpecs,
       products: [

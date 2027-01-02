@@ -6,7 +6,7 @@ import Wordmark from '../ui/Wordmark'
 import { Rule } from '../ui/primitives'
 import WaterSurface from '../effects/WaterSurface'
 
-const explore = [productsNav, ...['sustainability', 'applications', 'certifications'].map((k) => pages[k]), { ...pages.canada, nav: 'Canada' }]
+const explore = [productsNav, ...['sustainability', 'applications', 'certifications'].map((k) => pages[k])]
 const company = [pages.about, { ...pages.contact, nav: 'Enquire' }, { ...pages.privacy, nav: 'Privacy' }]
 
 function FooterLinks({ title, items }) {

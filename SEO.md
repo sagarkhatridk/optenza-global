@@ -6,12 +6,12 @@ Last checked 30 Dec 2026 on the `navy-gold` build. Measured with our own page au
 
 | Item | Status |
 |---|---|
-| sitemap.xml | Built on every build: 15 pages, final URLs with trailing slash. robots.txt names it only once the site is indexable. |
+| sitemap.xml | Built on every build: 14 pages, final URLs with trailing slash. robots.txt names it only once the site is indexable. |
 | robots.txt | Built. Allows everything, so crawlers can read the `noindex` tag while the site is a preview. |
 | Canonical tags | On every page. Fixed 30 Dec: they now end in `/` (GitHub Pages redirects `/about` to `/about/`, and a canonical must not point at a redirect). Same fix for `og:url`, the sitemap and the schema URLs. |
-| Meta titles | Unique on all 15 pages, 24–63 characters. Certifications and Enquire titles rewritten 30 Dec to name what buyers search for. |
-| Meta descriptions | Unique on all 15 pages, 73–151 characters. Enquire description rewritten 30 Dec. |
-| One H1 per page | Yes, on all 15 pages (the build fails if a page has no H1). |
+| Meta titles | Unique on all 14 pages, 24–63 characters. Certifications and Enquire titles rewritten 30 Dec to name what buyers search for. |
+| Meta descriptions | Unique on all 14 pages, 73–151 characters. Enquire description rewritten 30 Dec. |
+| One H1 per page | Yes, on all 14 pages (the build fails if a page has no H1). |
 | Heading hierarchy | No skipped levels on any page. |
 | Image alt text | Every content image has alt text; decorative images have empty alt on purpose. |
 | Schema markup | Organization on every page; WebSite on home; BreadcrumbList and ItemList on catalogue and category pages. No contact or address fields until supplied (D6). |
@@ -25,29 +25,27 @@ Last checked 30 Dec 2026 on the `navy-gold` build. Measured with our own page au
 | Search Console | Not done: needs the final domain, launch approval and Sagar's Google account (steps below). |
 | Backlinks | Plan below; nothing can be done in code. |
 
-## Target keywords (supplied by Sagar, 2 Jan 2027)
+## Target keywords (supplied by Sagar, 2 Jan 2027; Canada is the target market)
 
-Placed in titles, descriptions, headings and body text only where the catalogue supports them. A dedicated page, `/canada/`, covers the Canada searches; category pages carry the product terms.
+No separate Canada page (Sagar, 2 Jan 2027). "Canada" is placed in the titles and descriptions of every main page and in a little visible text: the category pages ("Wholesale, for … in Canada and worldwide"), the range page ("with a focus on Canada") and the enquiry band on most pages. Product terms sit on the matching category page.
 
-| Keyword | Where | How |
-|---|---|---|
-| seaweed coated food packaging Canada; seaweed packaging supplier Canada | `/canada/` title, H1, lead; home description | "for Canada" and "in Canada": positioning, not a claim of a Canadian base |
-| algae based food packaging; seaweed barrier coating packaging | catalogue and Sustainability descriptions, `/canada/` material section | as stated: bio-based polymer derived from seaweed |
-| bio based coated paperboard Canada | Coated Paperboards title and description, `/canada/` | stated spec |
-| plastic free greaseproof paper Canada | Coated Wrap description, `/canada/` FAQ | "a plastic-free alternative to greaseproof paper": grease-resistant, not claimed as greaseproof-grade |
-| compostable burger boxes wholesale Canada | Hamburger Boxes title ("Home-compostable") and description | TÜV Austria OK compost HOME only |
-| PFAS free snack clamshells Canada | Trays+ title ("PFAS-free snack trays") | Trays+ are trays, not clamshells; PFAS-free is the manufacturer's own statement |
-| eco friendly takeaway clamshell containers | Hamburger Boxes description | |
-| biodegradable food boxes B2B Canada | `/canada/` FAQ only | not claimed: "biodegradable" is vague, the catalogue's claims are home compostable and recyclable |
-| sustainable QSR packaging suppliers Canada | Applications title, `/canada/` | |
-| fiber food trays grease resistant | Coated Trays title and description | spelt "fibre" (site is en-GB; Google matches both) |
-| B2B sustainable packaging exporters; wholesale eco packaging distributors Canada | `/canada/` "Who we work with" | |
-| CFIA compliant food packaging | `/canada/` FAQ only | not claimed: the catalogue states FDA and EU 10/2011; Canadian documents "to be confirmed" |
-| BPI certified compostable packaging Canada | `/canada/` FAQ only | not claimed: no BPI certification stated |
-| private label biodegradable packaging | `/canada/` FAQ ("private label") | printing compatibility as stated; terms per order |
-| sustainable food packaging Toronto; eco friendly packaging suppliers Vancouver; wholesale compostable packaging Montreal | `/canada/` FAQ, once | no city pages: without an office or stock there they would be doorway pages, which Google penalises |
+| Keyword | Where |
+|---|---|
+| seaweed coated food packaging Canada; seaweed packaging supplier Canada | home and range titles/descriptions |
+| algae based food packaging; seaweed barrier coating packaging | range and Sustainability title/description |
+| bio based coated paperboard Canada | Coated Paperboards |
+| plastic free greaseproof paper Canada | Coated Wrap ("plastic-free greaseproof alternative": grease-resistant, not claimed as greaseproof-grade) |
+| compostable burger boxes wholesale Canada; eco friendly takeaway clamshell containers | Hamburger Boxes (the certification is TÜV Austria home compostable) |
+| PFAS free snack clamshells Canada | Coated Trays+ as "PFAS-free snack trays" (they are trays, not clamshells) |
+| biodegradable food boxes B2B Canada | Coated Food Boxes for "food boxes, B2B, Canada"; "biodegradable" not used: not a catalogue claim |
+| sustainable QSR packaging suppliers Canada | Applications |
+| fiber food trays grease resistant | Coated Trays (spelt "fibre"; Google matches both) |
+| B2B sustainable packaging exporters; wholesale eco packaging distributors Canada | About, Contact, range and category descriptions |
+| CFIA compliant food packaging; BPI certified compostable packaging Canada | not used: the catalogue states FDA / EU 10/2011 and TÜV home compostability only |
+| private label biodegradable packaging | not used as a claim; printing compatibility is on the category specs |
+| Toronto / Vancouver / Montreal | not used: no office or stock there; city wording would be unsupported |
 
-To turn a "not claimed" row into a claim, Optenza must supply the evidence first (BPI certificate, Canadian food-contact documents, a Canadian warehouse or partner). Keywords only help once the site is indexable (launch step 2).
+Keywords only help once the site is indexable (launch step 2). Meta descriptions don't affect ranking directly (they shape the search snippet); titles and visible text do.
 
 ## Launch steps (Phase 9, on Sagar's go-ahead)
 
