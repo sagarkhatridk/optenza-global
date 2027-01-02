@@ -6,6 +6,7 @@ const restSpan = { 1: 'md:col-span-6', 2: 'md:col-span-3', 3: 'md:col-span-2' }
 
 export default function CategoryGallery({ photos, name }) {
   if (!photos.length) return null
+  if (photos.length <= 2) return <PairGallery photos={photos} name={name} />
   const [first, ...others] = photos
   const top = others.slice(0, 2)
   const rest = others.slice(2)
@@ -43,6 +44,27 @@ export default function CategoryGallery({ photos, name }) {
                 className="block overflow-hidden rounded-xl"
                 imgClassName={`${rest.length === 1 ? 'aspect-[21/9]' : 'aspect-[4/3]'} w-full object-cover`}
               />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+// One or two photos (Coated Food Boxes): side by side at equal size, so the mosaic has no empty slot.
+function PairGallery({ photos, name }) {
+  return (
+    <section data-rule aria-labelledby="gallery-title" className="border-t border-line">
+      <div className="page-x mx-auto w-full max-w-page py-14 md:py-20">
+        <h2 id="gallery-title" className="text-display-m">
+          A closer look
+        </h2>
+        <p className="mt-3 max-w-prose text-muted">{name}, from coating to finished boxes.</p>
+        <ul className="mt-10 grid gap-3 md:grid-cols-2 md:gap-4">
+          {photos.map((p) => (
+            <li key={p.sources.webp[0].file} data-reveal="image">
+              <Picture image={p} sizes="(min-width: 768px) 46vw, 92vw" className="block overflow-hidden rounded-xl" imgClassName="aspect-[4/3] w-full object-cover" />
             </li>
           ))}
         </ul>

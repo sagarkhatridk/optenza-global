@@ -348,6 +348,108 @@
       ]
     }
   },
+  "gal-coated-food-boxes-01": {
+    "width": 1293,
+    "height": 863,
+    "alt": "A brush spreading the seaweed-based coating across a flat kraft food box blank with a window",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-food-boxes-01-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-food-boxes-01-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-food-boxes-01-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-food-boxes-01-1200.avif"
+        },
+        {
+          "w": 1293,
+          "file": "gal-coated-food-boxes-01-1293.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-food-boxes-01-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-food-boxes-01-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-food-boxes-01-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-food-boxes-01-1200.webp"
+        },
+        {
+          "w": 1293,
+          "file": "gal-coated-food-boxes-01-1293.webp"
+        }
+      ]
+    }
+  },
+  "gal-coated-food-boxes-02": {
+    "width": 1600,
+    "height": 1020,
+    "alt": "White and kraft coated takeaway boxes stacked against a tree trunk outdoors",
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "file": "gal-coated-food-boxes-02-480.avif"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-food-boxes-02-640.avif"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-food-boxes-02-800.avif"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-food-boxes-02-1200.avif"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-food-boxes-02-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "file": "gal-coated-food-boxes-02-480.webp"
+        },
+        {
+          "w": 640,
+          "file": "gal-coated-food-boxes-02-640.webp"
+        },
+        {
+          "w": 800,
+          "file": "gal-coated-food-boxes-02-800.webp"
+        },
+        {
+          "w": 1200,
+          "file": "gal-coated-food-boxes-02-1200.webp"
+        },
+        {
+          "w": 1600,
+          "file": "gal-coated-food-boxes-02-1600.webp"
+        }
+      ]
+    }
+  },
   "gal-coated-paperboards-01": {
     "width": 1600,
     "height": 934,

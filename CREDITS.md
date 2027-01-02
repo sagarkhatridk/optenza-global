@@ -20,6 +20,7 @@ Product and material photos are **Zerocircle's**: most from its *Product Catalog
 | `zc-polymer-pour-*` | zerocircle.in (home page) | Gloved hand pouring polymer granules | Home: material section |
 | `zc-seaweed-polymer-*` | zerocircle.in (blog) | Dried seaweed beside polymer granules | About: partnership |
 | `zc-coating-brush-*` | p.5 | Brush applying coating to a box blank | Catalogue page, material section |
+| `gal-coated-food-boxes-NN-*` | copies of `zc-coating-brush` (p.5) and `zc-box-stack` (home page, retouched) | The only food box photos available: the manufacturer has no food box product page (checked 2 Jan 2027) | Coated Food Boxes gallery |
 | `cat-coated-food-boxes-*` | p.6 | Kraft food boxes with pastries | Category card and page |
 | `cat-hamburger-boxes-*` | p.7 | White clamshell with burger | Category card and page |
 | `cat-coated-trays-*` | p.8 | White trays with tacos | Category card and page |
